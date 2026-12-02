@@ -191,8 +191,18 @@ def type_in_search(q):
 # ---------- suite 1: 100 searches with the daily cap ON ----------
 PRODUCTS = ["Isotretam", "Furazol", "Blincorest Co", "Abrilada PFS", "Luny Lip Gloss", "Bioglita Plus", "Lipinorm", "Medilyza", "Oilcard Cream", "Viacoram", "Robin Pro Cream", "Silden", "Dormovarin", "Eupifiban", "Optaminess", "Jonity Hair Oil", "Metoclop", "Rofendium", "Tamsocinate", "Bactroform", "Pressval plus", "Vetomikacin", "E-moxclav", "Relaxospasm", "Patra Foot Scrub", "Rescuerix", "Betnovate - N", "Mirfenacin", "Ellavem Cream", "Haskyal Gel", "Newscal Lotion", "Sertagynox", "Bigril", "Ergoconazol", "Ultomiris", "Jointcerein", "Nobcare", "Sidonacyrl", "ATP Plus", "Trivatracin", "Gluxia", "Trastuza", "Ecalta", "Snatchex", "Velaback Cream", "B TWO B spray", "Ebanza Cream", "Rontigrone", "Tamsumerican", "Fexon", "Bangulant", "Taglipt", "Aubagio", "Oxidazale", "Halo Illuminiser", "Wouncure", "Spectral Dnc-N", "Itracorale", "Amophage", "Tagobiotic", "Actosept AF", "Advochol", "Diclowad", "Spectone", "Novohal Cream", "Betasynergine", "Imipramine", "Rejumas Cream", "Nasostop", "Consoler Cream", "Pentaflex Cream", "Drakon Lip Balm", "Skncel Cream", "telangimax SERUM", "Vixaport", "Pharovit iron", "Aldekol DES FF", "Carmela Cream", "Renoxacare", "Panvilon Gel", "Vinobulin", "Bendax", "Nixprazole", "Veda Hair Oil", "Nestacoran", "Ceftrofect", "Yoyo Mascara", "Raghad Shampoo", "Halolan Cream", "Empappegoal Duo", "Dreplogar Lotion", "Trichocid", "Contramal", "Lava.Nanogens.S", "Hydroferrin", "Lobana Cream", "Xemapot Spray", "Ascovalta", "Alkanazole", "Dudomez"]
 
+def type_instant(q):
+    ensure(); tapxy(540, 497, wait=3)
+    ns = dump()
+    fld = next((x for x in ns if 'EditText' in x['cls']), None)
+    if fld:
+        tapxy(fld['cx'], fld['cy'], wait=1)
+    clear_all()
+    adb('shell', 'input', 'text', shlex.quote(q.replace(' ', '%s')))
+    time.sleep(1)
+
 def search_once(q, tag):
-    type_in_search(q)
+    type_instant(q)
     t0 = time.time()
     status = 'timeout'
     rows = 0
