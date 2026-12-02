@@ -1,4 +1,4 @@
-import subprocess, re, time, os, shlex, json, urllib.request
+import subprocess, base64, re, time, os, shlex, json, urllib.request
 
 OUT = 'out'
 os.makedirs(OUT, exist_ok=True)
@@ -23,7 +23,9 @@ def shot(name):
     global n
     n += 1
     f = '%s/%02d_%s.png' % (OUT, n, name)
-    open(f, 'wb').write(adb('exec-out', 'screencap', '-p', binary=True))
+    b = adb('exec-out', 'screencap', '-p', binary=True)
+    open(f, 'wb').write(b)
+    log('B64SHOT %02d_%s %s' % (n, name, base64.b64encode(b).decode()))
     return f
 
 def dump():
@@ -325,6 +327,9 @@ def suite_register():
     time.sleep(6)
     step('reg_after_submit')
     ns = dump()
+    if find(r'already registered|already in use|مسجل|موجود بالفعل', ns=ns):
+        log('  account already registered; falling back to login')
+        return login_qa()
     if find(r'Verify|تأكيد|code|كود', ns=ns):
         log('  OTP screen shown')
         step('reg_otp_screen')
