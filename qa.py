@@ -120,7 +120,7 @@ def pwlen():
     return -1
 
 def typ_pw(pw):
-    for meth in ('esc', 'combo', 'plain'):
+    for meth in ('plain', 'plain'):
         for _ in range(30):
             key(67)
         key(123)
@@ -144,8 +144,13 @@ def typ_pw(pw):
     return False
 
 def login():
-    tap(r'name@example\.com'); typ(EMAIL); time.sleep(.5)
+    tap(r'name@example\.com')
+    for _ in range(40):
+        key(67)
+    typ(EMAIL); time.sleep(1)
+    log('  email field now:', [t for t in texts(dump()) if 'ypqa' in t or 'moata' in t])
     tap(r'Enter your password'); typ_pw(PW); time.sleep(.5)
+    log('  email after pw:', [t for t in texts(dump()) if 'ypqa' in t or 'moata' in t])
     key(4); time.sleep(1)
     step('login_filled')
     tap(r'Sign In to ypharma', wait=8)
