@@ -17,19 +17,18 @@ jobs:
           cat > run.sh <<'SH'
           set -x
           mkdir -p out
-          adb install -r app.apk
+          adb shell getprop ro.product.cpu.abilist > out/abis.txt
+          adb install -r app.apk > out/install.txt 2>&1; cat out/install.txt
           adb shell monkey -p com.ypharma.app -c android.intent.category.LAUNCHER 1
-          sleep 1; adb exec-out screencap -p > out/01_splash.png
-          sleep 2; adb exec-out screencap -p > out/02_splash2.png
-          sleep 8; adb exec-out screencap -p > out/03_home.png
-          adb shell uiautomator dump /sdcard/u.xml; adb pull /sdcard/u.xml out/u3.xml
+          for i in 1 2 3 4 5 6 7 8; do sleep 2; adb exec-out screencap -p > out/a$i.png; done
+          adb shell uiautomator dump /sdcard/u.xml; adb pull /sdcard/u.xml out/u1.xml
           adb logcat -d -s AndroidRuntime:E > out/crash.txt
           SH
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: 30
           arch: x86_64
-          target: default
+          target: google_apis
           disable-animations: true
           script: bash run.sh
       - uses: actions/upload-artifact@v4
