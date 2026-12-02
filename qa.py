@@ -381,7 +381,7 @@ if launch():
     time.sleep(3); dismiss(); ensure()
     guard(lambda: extras(MODE), 'extras')
 else:
-    log('!! login screen never appeared')
+    log('!! login screen never appeared'); step('no_login'); log('texts now:', ' | '.join(texts(dump()))[:800])
 open(OUT + '/crash.txt', 'w').write(adb('logcat', '-d', '-s', 'AndroidRuntime:E'))
 open(OUT + '/logcat_ypharma.txt', 'w').write(adb('logcat', '-d', '-t', '3000'))
 log('DONE')
