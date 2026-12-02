@@ -133,7 +133,7 @@ def typ_pw(pw):
             return True
     return False
 
-def login():
+def login(EMAIL=EMAIL, PW=PW):
     tap(r'name@example\.com')
     for _ in range(40):
         key(67)
@@ -231,23 +231,19 @@ def tour(p):
             step(p + '_lang_switch', scroll=1)
     guard(lang, 'lang')
 
+OWNER_EMAIL = 'qa-user@example.invalid'
+OWNER_PW = 'qa-user@example.invalid'
 adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
-if launch():
-    step('login_screen')
-    guard(lambda: tap(r'Continue as Guest', wait=5), 'guest')
-    tour('guest')
-else:
-    log('!! login screen never appeared')
 adb('shell', 'pm', 'clear', PKG)
 time.sleep(2)
 if launch():
-    guard(login, 'login')
+    guard(lambda: login(OWNER_EMAIL, OWNER_PW), 'login')
     for _ in range(10):
         ns = dump()
         if not find(r'Sign In to ypharma', ns):
             break
         time.sleep(2)
-    tour('user')
+    tour('owner')
 open(OUT + '/crash.txt', 'w').write(adb('logcat', '-d', '-s', 'AndroidRuntime:E'))
 open(OUT + '/logcat_ypharma.txt', 'w').write(adb('logcat', '-d', '-t', '3000'))
 log('DONE')
