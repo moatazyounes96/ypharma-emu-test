@@ -21,16 +21,16 @@ jobs:
           curl -fL -o app.apk https://ypharma.kineticegypt.com/releases/ypharma-1060.apk
           sha256sum app.apk
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          QA_EMAIL: ${{ secrets.QA2_EMAIL }}
+          QA_PW: ${{ secrets.QA2_PW }}
+          SUITE: ${{ github.event.inputs.suite }}
         with:
           api-level: 30
           arch: x86_64
           target: google_apis
           profile: pixel_4
           disable-animations: true
-          env:
-            QA_EMAIL: ${{ secrets.QA2_EMAIL }}
-            QA_PW: ${{ secrets.QA2_PW }}
-            SUITE: ${{ github.event.inputs.suite }}
           script: |
             adb install -r app.apk
             echo "SUITE=$SUITE"
