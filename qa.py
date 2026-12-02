@@ -67,15 +67,19 @@ def tap(pat, nth=0, wait=1.5):
 def tapxy(x, y, wait=1.5):
     adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(wait)
 
-def tap_scroll(pat, nth=0, wait=1.5, tries=4):
+def tap_scroll(pat, nth=0, wait=1.5, tries=6):
     for _ in range(tries):
         x = find(pat, nth=nth)
         if x:
             adb('shell', 'input', 'tap', str(x['cx']), str(x['cy'])); time.sleep(wait)
             return True
-        swipe_up(0.4); time.sleep(1)
+        swipe_up(0.25); time.sleep(1)
     log('  [tap miss]', pat)
     return False
+
+def top():
+    for _ in range(4):
+        swipe_down(0.5); time.sleep(0.8)
 
 def key(k):
     adb('shell', 'input', 'keyevent', str(k))
@@ -318,7 +322,7 @@ def suite_register():
     ns = dump()
     eds = [x for x in ns if 'EditText' in x['cls']]
     log('  register EditTexts:', [(x['text'], x['cx'], x['cy']) for x in eds])
-    tap(r'^(User|Patient|مستخدم|مريض)$', wait=1)
+    tap(r'User|مستخدم|مريض', wait=1)
     # fill in visual order using known labels
     ok_e = fill_field_by_label(r'name@example\.com', QA_EMAIL)
     ok_p = fill_field_by_label(r'^(Password|كلمة المرور)$', QA_PW, nth=0)
@@ -327,7 +331,13 @@ def suite_register():
     swipe_up(0.6); time.sleep(1)
     ok_na = fill_field_by_label(r'Name in Arabic|الاسم بالعربي', 'QA Test')
     ok_ne = fill_field_by_label(r'Name in English|الاسم بالإنجليزي', 'QA Test')
-    ok_ph = fill_field_by_label(r'Phone number|رقم الهاتف|\+20', '1000000002')
+    ok_ph = False
+    for _ in range(5):
+        if find(r'Phone number|رقم الهاتف'):
+            ok_ph = fill_field_by_label(r'Phone number|رقم الهاتف', '1000000002')
+            if ok_ph:
+                break
+        swipe_up(0.3); time.sleep(1)
     key(4); time.sleep(1)
     step('reg_filled', scroll=1)
     log('  fills: email', ok_e, 'pw', ok_p, 'confirm', ok_c, 'nameAr', ok_na, 'nameEn', ok_ne, 'phone', ok_ph)
@@ -369,6 +379,8 @@ def suite_register():
 def login_qa():
     if not launch():
         return False
+    if find(r'Syndicate|Phone number|رقم الهاتف'):
+        tap(r'^Sign In$|تسجيل الدخول', wait=2)
     step('qa_login_screen')
     if find(r'What are you looking for'):
         log('  already signed in')
@@ -468,12 +480,13 @@ def suite_settings():
     nav('Settings', wait=4); dismiss()
     step('set_top', scroll=1)
     swipe_up(0.5); time.sleep(1)
+    top(); swipe_up(0.3); time.sleep(1)
     step('set_appearance')
     ns = dump()
     log('  appearance texts:', ' | '.join(texts(ns))[:700])
     # Style: GLASS / STANDARD
     for style in [r'^Standard$', r'^Glass$']:
-        if tap(style, wait=3):
+        if tap_scroll(style, wait=3):
             step('set_style_' + style.strip('^$').lower())
     # Mode: Light / Dark / Auto
     for mode in [r'^Light|^فاتح$', r'^Dark|^داكن$', r'^Auto|^تلقائي$']:
@@ -481,14 +494,14 @@ def suite_settings():
             tag = re.sub(r'[^A-Za-z]', '', mode)
             step('set_mode_' + tag)
             nav('Medicines', wait=3); step('home_mode_' + tag, scroll=1)
-            nav('Settings', wait=3); swipe_up(0.5); time.sleep(1)
+            nav('Settings', wait=3); top(); swipe_up(0.45); time.sleep(1)
     # Background styles
     for bg in [r'^Mesh$', r'^Silk$', r'^Dots$', r'^Plain$']:
         if tap_scroll(bg, wait=3):
             tag = bg.strip('^$').lower()
             step('set_bg_' + tag)
             nav('Medicines', wait=3); step('home_bg_' + tag, scroll=1)
-            nav('Settings', wait=3); swipe_up(0.5); time.sleep(1)
+            nav('Settings', wait=3); top(); swipe_up(0.45); time.sleep(1)
     # accent colors: tap each swatch in the accent row
     ns = dump()
     acc = find(r'Accent Color|اللون المميز', ns=ns)
