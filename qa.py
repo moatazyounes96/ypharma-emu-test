@@ -113,9 +113,39 @@ for _ in range(30):
     time.sleep(1.5)
 ns = step('login_screen')
 
+def pwlen():
+    for x in dump():
+        if x['text'] and set(x['text']) == {'\u2022'}:
+            return len(x['text'])
+    return -1
+
+def typ_pw(pw):
+    for meth in ('esc', 'combo', 'plain'):
+        for _ in range(30):
+            key(67)
+        key(123)
+        for _ in range(30):
+            key(67)
+        for part in re.split(r'(!)', pw):
+            if part == '!':
+                if meth == 'esc':
+                    adb('shell', 'input', 'text', "'\\!'")
+                elif meth == 'combo':
+                    adb('shell', 'input', 'keycombination', '59', '8')
+                else:
+                    adb('shell', 'input', 'text', '!')
+            elif part:
+                adb('shell', 'input', 'text', part)
+        time.sleep(.5)
+        L = pwlen()
+        log('  pw typed via', meth, 'dots', L, 'expected', len(pw))
+        if L == len(pw):
+            return True
+    return False
+
 def login():
     tap(r'name@example\.com'); typ(EMAIL); time.sleep(.5)
-    tap(r'Enter your password'); typ(PW); time.sleep(.5)
+    tap(r'Enter your password'); typ_pw(PW); time.sleep(.5)
     key(4); time.sleep(1)
     step('login_filled')
     tap(r'Sign In to ypharma', wait=8)
