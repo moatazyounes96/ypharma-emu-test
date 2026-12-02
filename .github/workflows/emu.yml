@@ -27,11 +27,13 @@ jobs:
           target: google_apis
           profile: pixel_4
           disable-animations: true
+          env:
+            QA_EMAIL: ${{ secrets.QA2_EMAIL }}
+            QA_PW: ${{ secrets.QA2_PW }}
+            SUITE: ${{ github.event.inputs.suite }}
           script: |
             adb install -r app.apk
-            export QA_EMAIL='${{ secrets.QA2_EMAIL }}'
-            export QA_PW='${{ secrets.QA2_PW }}'
-            export SUITE='${{ github.event.inputs.suite }}'
+            echo "SUITE=$SUITE"
             python3 qa.py
       - uses: actions/upload-artifact@v4
         if: always()
