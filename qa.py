@@ -6,8 +6,8 @@ EMAIL = ''
 PW = ''
 PKG = 'com.ypharma.app'
 n = 0
-MODE = 'guest'
-CRED = None
+MODE = 'user'
+CRED = ('qa-user@example.invalid', 'tLsKmO8uTTa7CfbAAa1!')
 REP = open(OUT + '/report.txt', 'w')
 
 def log(*a):
