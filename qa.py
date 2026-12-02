@@ -103,16 +103,6 @@ def clear_field():
     for _ in range(25):
         key(67)
 
-adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
-adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
-time.sleep(1.2); shot('splash_a')
-time.sleep(1.5); shot('splash_b')
-for _ in range(30):
-    if find(r'Sign In to ypharma'):
-        break
-    time.sleep(1.5)
-ns = step('login_screen')
-
 def pwlen():
     for x in dump():
         if x['text'] and set(x['text']) == {'\u2022'}:
@@ -154,66 +144,110 @@ def login():
     key(4); time.sleep(1)
     step('login_filled')
     tap(r'Sign In to ypharma', wait=8)
-guard(login, 'login')
-for _ in range(10):
+
+def launch():
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
+    for _ in range(30):
+        if find(r'Sign In to ypharma'):
+            return True
+        time.sleep(1.5)
+    return False
+
+def listing(tag):
     ns = dump()
-    if find(r'Medicines', ns) and not find(r'Sign In to ypharma', ns):
-        break
-    time.sleep(2)
-dismiss()
-step('home_after_login', scroll=2)
-dismiss()
+    log('   [%s] clickable:' % tag, ' | '.join('%s@(%d,%d)' % ((x['text'] or x['desc'])[:25], x['cx'], x['cy']) for x in ns if x['click'])[:1500])
+    return ns
 
-for tab in ['Reminders', 'talk', 'Settings']:
-    def f(tab=tab):
-        tap('^' + tab + '$', wait=3)
-        dismiss()
-        step('tab_' + tab, scroll=3)
-    guard(f, tab)
-tap(r'^Medicines$', wait=3)
-
-def search(q, tag):
+def do_search(q, tag):
     ns = dump()
     fld = next((x for x in ns if 'EditText' in x['cls']), None)
+    if not fld:
+        tap(r'search|بحث')
+        ns = dump()
+        fld = next((x for x in ns if 'EditText' in x['cls']), None)
     if fld:
         tapxy(fld['cx'], fld['cy'])
-    else:
-        tap(r'Search')
     clear_field(); typ(q); time.sleep(.5); key(66); time.sleep(5)
-    return step('search_' + tag, scroll=2)
+    return step(tag, scroll=2)
 
-guard(lambda: search('para', 'para'), 'search para')
-for chip in ['Human Medicines', 'Supplements', 'Herbal', 'Cosmetics', 'All']:
-    def f(chip=chip):
-        if tap('^' + chip, wait=4):
-            step('chip_' + chip.replace(' ', '_'))
-    guard(f, chip)
-guard(lambda: tap(r'^All$', wait=4), 'all')
-for q, tag in [('amox', 'amox'), ('vecovartec', 'vecovartec'), ('xqzxqz', 'noresult'), ('a', 'short'), ('panadol', 'panadol')]:
-    guard(lambda q=q, tag=tag: search(q, tag), tag)
-
-guard(lambda: search('vecovartec', 'vv'), 'again')
-def details():
+def tour(p):
+    global n
+    time.sleep(3); dismiss()
+    ns = step(p + '_home', scroll=2)
+    listing(p + ' home')
     ns = dump()
-    c = [x for x in ns if re.search(r'vecovartec', x['text'] + x['desc'], re.I) and x['cy'] > 450]
-    if c:
-        tapxy(c[0]['cx'], c[0]['cy'], wait=5)
-    step('details_top', scroll=4)
-guard(details, 'details')
-def prices():
-    for _ in range(5):
-        if find(r'Pharmacy prices'):
+    nav = sorted([x for x in ns if x['click'] and x['cy'] > 2000 and (x['text'] or x['desc'])], key=lambda x: x['cx'])
+    log('  bottom nav:', [(x['text'] or x['desc']) for x in nav])
+    for x in nav:
+        def f(x=x):
+            tapxy(x['cx'], x['cy'], wait=3); dismiss()
+            step('%s_nav_%s' % (p, re.sub(r'\W+', '', (x['text'] or x['desc']))[:12] or 'x'), scroll=3)
+            listing(p + ' nav ' + (x['text'] or x['desc']))
+        guard(f, 'nav')
+    # find the tab that has a search field
+    for x in nav:
+        tapxy(x['cx'], x['cy'], wait=3)
+        if any('EditText' in y['cls'] for y in dump()):
             break
-        swipe_up(0.4)
-    if tap(r'Pharmacy prices', wait=6):
-        step('prices_sheet', scroll=2)
-        tap(r'^Close$', wait=1)
-guard(prices, 'prices')
-for _ in range(3):
-    key(4); time.sleep(1)
-step('after_back')
-guard(lambda: (tap(r'^ع$', wait=3), step('lang_switch', scroll=1)), 'lang')
-adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'System.err:W')
+    guard(lambda: do_search('para', p + '_s_para'), 'para')
+    listing(p + ' para results')
+    for q in ['amox', 'vecovartec', 'xqzxqz', 'a', 'panadol', 'باراسيتامول']:
+        guard(lambda q=q: do_search(q, p + '_s_' + ('ar' if ord(q[0]) > 1000 else q)), q)
+    guard(lambda: do_search('vecovartec', p + '_s_vv'), 'vv')
+    ns = dump()
+    # chips: clickable short labels in the upper area
+    chips = [x for x in ns if x['click'] and 250 < x['cy'] < 700 and (x['text'] or x['desc']) and len(x['text'] or x['desc']) < 22]
+    log('  chips:', [(x['text'] or x['desc']) for x in chips])
+    for x in chips[:6]:
+        def f(x=x):
+            tapxy(x['cx'], x['cy'], wait=4)
+            step('%s_chip_%s' % (p, re.sub(r'\W+', '', (x['text'] or x['desc']))[:10] or 'x'))
+        guard(f, 'chip')
+    guard(lambda: do_search('vecovartec', p + '_s_vv2'), 'vv2')
+    def details():
+        ns = dump()
+        c = [x for x in ns if re.search(r'vecovartec|فيكو', x['text'] + x['desc'], re.I) and x['cy'] > 450 and 'EditText' not in x['cls']]
+        log('  result candidates:', len(c))
+        if c:
+            tapxy(c[0]['cx'], c[0]['cy'], wait=5)
+        step(p + '_details', scroll=4)
+        listing(p + ' details')
+    guard(details, 'details')
+    def prices():
+        for _ in range(6):
+            if find(r'Pharmacy prices|prices|أسعار|الأسعار'):
+                break
+            swipe_up(0.4)
+        if tap(r'Pharmacy prices|prices|أسعار|الأسعار', wait=6):
+            step(p + '_prices_sheet', scroll=2)
+            listing(p + ' prices')
+            key(4); time.sleep(1)
+    guard(prices, 'prices')
+    for _ in range(3):
+        key(4); time.sleep(1)
+    step(p + '_after_back')
+    def lang():
+        if tap(r'^ع$|^EN$|^English$', wait=3):
+            step(p + '_lang_switch', scroll=1)
+    guard(lang, 'lang')
+
+adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
+if launch():
+    step('login_screen')
+    guard(lambda: tap(r'Continue as Guest', wait=5), 'guest')
+    tour('guest')
+else:
+    log('!! login screen never appeared')
+adb('shell', 'pm', 'clear', PKG)
+time.sleep(2)
+if launch():
+    guard(login, 'login')
+    for _ in range(10):
+        ns = dump()
+        if not find(r'Sign In to ypharma', ns):
+            break
+        time.sleep(2)
+    tour('user')
 open(OUT + '/crash.txt', 'w').write(adb('logcat', '-d', '-s', 'AndroidRuntime:E'))
 open(OUT + '/logcat_ypharma.txt', 'w').write(adb('logcat', '-d', '-t', '3000'))
 log('DONE')
