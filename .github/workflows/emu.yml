@@ -13,7 +13,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Get APK
         run: |
-          curl -fL -o app.apk https://ypharma.kineticegypt.com/releases/ypharma-1059.apk
+          curl -fL -o app.apk https://ypharma.kineticegypt.com/releases/ypharma-1060.apk
           sha256sum app.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
