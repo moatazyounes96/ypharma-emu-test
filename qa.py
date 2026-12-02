@@ -6,8 +6,8 @@ EMAIL = ''
 PW = ''
 PKG = 'com.ypharma.app'
 n = 0
-MODE = 'user'
-CRED = ('qa-user@example.invalid', 'tLsKmO8uTTa7CfbAAa1!')
+MODE = 'guest'
+CRED = None
 REP = open(OUT + '/report.txt', 'w')
 
 def log(*a):
@@ -249,19 +249,21 @@ def tour(p):
 
 adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
 adb('shell', 'pm', 'clear', PKG); time.sleep(2)
+def nodes(tag):
+    ns = dump()
+    log('-- nodes', tag)
+    for x in ns:
+        log('   %s | t=%r d=%r | c=%s f=%s | %s' % (x['cls'].split('.')[-1], x['text'][:30], x['desc'][:30], x['click'], x['focused'], x['b']))
 if launch():
-    step('login_screen')
-    if MODE == 'guest':
-        guard(lambda: tap(r'Continue as Guest', wait=6), 'guest')
-    else:
-        guard(lambda: login(CRED[0], CRED[1]), 'login')
-        for _ in range(10):
-            if not find(r'Sign In to ypharma'):
-                break
-            time.sleep(2)
-    tour(MODE)
-else:
-    log('!! login screen never appeared')
-open(OUT + '/crash.txt', 'w').write(adb('logcat', '-d', '-s', 'AndroidRuntime:E'))
+    guard(lambda: tap(r'Continue as Guest', wait=6), 'guest')
+    time.sleep(3)
+    nodes('home')
+    tapxy(540, 497, wait=3); shot('after_tap'); nodes('after tap')
+    for c in chunks('para'):
+        adb('shell', 'input', 'text', c); time.sleep(.5)
+    time.sleep(4); shot('typed'); nodes('typed')
+    key(66); time.sleep(6); shot('enter'); nodes('enter')
+    adb('shell', 'dumpsys', 'input_method')
+    open(OUT + '/ime.txt', 'w').write(adb('shell', 'dumpsys', 'input_method'))
 open(OUT + '/logcat_ypharma.txt', 'w').write(adb('logcat', '-d', '-t', '3000'))
 log('DONE')
