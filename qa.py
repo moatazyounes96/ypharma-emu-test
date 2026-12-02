@@ -6,8 +6,8 @@ EMAIL = ''
 PW = ''
 PKG = 'com.ypharma.app'
 n = 0
-MODE = 'user'
-CRED = ('qa-user@example.invalid', 'tLsKmO8uTTa7CfbAAa1!')
+MODE = 'guest'
+CRED = None
 REP = open(OUT + '/report.txt', 'w')
 
 def log(*a):
@@ -283,120 +283,97 @@ def ensure():
 def tapt(pat, wait=3):
     return tap(pat, wait=wait)
 
+def type_verified(q, tries=3):
+    for _ in range(tries):
+        ns = dump()
+        fld = next((x for x in ns if 'EditText' in x['cls']), None)
+        if fld:
+            tapxy(fld['cx'], fld['cy'], wait=1)
+        clear_all(); typ_slow(q); time.sleep(2.5)
+        got = None
+        for x in dump():
+            if 'EditText' in x['cls']:
+                got = x['text']
+        log('  typed field =', repr(got), 'wanted', repr(q))
+        if got and got.strip() == q:
+            return True
+    return False
+
 def extras(p):
-    log('#### EXTRAS v2 for', p)
+    log('#### EXTRAS v3 for', p)
     def details():
-        ensure(); run_search('vecovartec', p + '_d_search')
+        ensure(); tapxy(540, 497, wait=3)
+        if not type_verified('vecovartec'):
+            log('  typing failed')
+        step(p + '_d_search')
+        key(66); time.sleep(5)
         key(4); time.sleep(1.5)
         step(p + '_d_kbd_closed')
-        if tapt(r'^Vecovartec$', wait=6) or tapt(r'^Vecovartec', wait=6):
-            step(p + '_d_details', scroll=5)
-            listing(p + ' details')
-            for _ in range(8):
-                if find(r'[Pp]rices?|\u0623\u0633\u0639\u0627\u0631|[Pp]harmac'):
-                    break
-                swipe_up(0.4)
-            step(p + '_d_looking_for_prices')
-            if tapt(r'[Pp]harmacy [Pp]rices|[Cc]ompare|[Pp]rices|\u0623\u0633\u0639\u0627\u0631', wait=6):
-                step(p + '_d_prices_sheet', scroll=2)
-                listing(p + ' prices')
-                key(4); time.sleep(1.5)
+        tapxy(540, 800, wait=6)
+        log('  after tapping first card, texts:', ' | '.join(texts(dump()))[:700])
+        step(p + '_d_details', scroll=6)
+        listing(p + ' details')
+        for _ in range(8):
+            if find(r'[Pp]rices?|\u0623\u0633\u0639\u0627\u0631|[Pp]harmac|[Cc]hefaa|DrugEye'):
+                break
+            swipe_up(0.4)
+        step(p + '_d_prices_area')
+        if tapt(r'[Pp]harmacy [Pp]rices|[Cc]ompare|[Pp]rices|\u0623\u0633\u0639\u0627\u0631', wait=6):
+            step(p + '_d_prices_sheet', scroll=2)
+            listing(p + ' prices')
             key(4); time.sleep(1.5)
-            log('  back from details ->', 'results' if find(r'Human medicines|EGP') else 'other: ' + fg())
-            step(p + '_d_back_from_details')
-        else:
-            log('  could not tap Vecovartec card')
+        key(4); time.sleep(1.5)
+        log('  back from details ->', 'results' if find(r'Human medicines|EGP') else 'other')
+        step(p + '_d_back_from_details')
     guard(details, 'details')
-    def history():
-        ensure(); home()
-        step(p + '_h_home')
-        if tapt(r'^amox$', wait=5):
-            step(p + '_h_tap_recent_chip')
-            key(4); time.sleep(1); key(4); time.sleep(1.5)
-        ensure()
-        if tapt(r'^Clear$', wait=3):
-            step(p + '_h_cleared')
-    guard(history, 'history')
+    def dosecalc():
+        ensure(); swipe_up(0.5)
+        step(p + '_c_home_scrolled')
+        ns = dump()
+        t = [x for x in ns if re.search(r'^Dose calc', x['text'] or '')]
+        log('  dose calc node:', [(x['cx'], x['cy']) for x in t])
+        if t and t[0]['cy'] < 1900:
+            tapxy(t[0]['cx'], t[0]['cy'], wait=4)
+        step(p + '_c_dosecalc', scroll=1)
+        log('  dosecalc texts:', ' | '.join(texts(dump()))[:600])
+        eds = [x for x in dump() if 'EditText' in x['cls']]
+        log('  edit fields:', len(eds))
+        for k, x in enumerate(eds):
+            tapxy(x['cx'], x['cy'], wait=1); clear_all(); typ_slow(['70', '500', '15'][k % 3]); time.sleep(1)
+            key(4); time.sleep(.8)
+        step(p + '_c_dosecalc_filled')
+        tapt(r'Calculate|Compute|Result|Calc', wait=5)
+        step(p + '_c_dosecalc_result', scroll=2)
+        log('  dosecalc result texts:', ' | '.join(texts(dump()))[:600])
+    guard(dosecalc, 'dosecalc')
     def addDose():
         ensure(); nav('Reminders'); time.sleep(2)
         tapxy(957, 1820, wait=4)
-        log('  foreground after FAB:', fg())
-        step(p + '_r_add_form', scroll=2)
-        listing(p + ' add form')
-        nodes = dump()
-        log('  form texts:', ' | '.join(texts(nodes))[:600])
-        eds = [x for x in nodes if 'EditText' in x['cls']]
-        log('  edit fields:', len(eds))
-        if eds:
-            tapxy(eds[0]['cx'], eds[0]['cy'], wait=1); clear_all(); typ_slow('Paracetamol'); time.sleep(2)
-            step(p + '_r_add_typed')
-            key(4); time.sleep(1)
-        tapt(r'^Paracetamol$|^Paracetamol', wait=3)
-        step(p + '_r_add_picked', scroll=2)
-        log('  after-pick texts:', ' | '.join(texts(dump()))[:600])
-        for pat in (r'^(Save|Add|Done|Confirm|Create|Schedule)', r'Save|Add dose|Schedule'):
-            if tapt(pat, wait=4):
-                break
-        step(p + '_r_add_after_save', scroll=1)
-        nav('Reminders'); time.sleep(2)
-        step(p + '_r_reminders_after')
-    guard(addDose, 'addDose')
-    def tool(label, vals, btn):
-        ensure()
-        for _ in range(3):
-            swipe_up(0.5)
-        if not tapt(r'^' + label, wait=4):
-            log('  tile not found', label); return
-        step('%s_t_%s' % (p, re.sub(r'\W', '', label)), scroll=1)
-        listing(p + ' ' + label)
-        log('  tool texts:', ' | '.join(texts(dump()))[:500])
         eds = [x for x in dump() if 'EditText' in x['cls']]
-        log('  edit fields:', len(eds))
-        for x, v in zip(eds, vals):
-            tapxy(x['cx'], x['cy'], wait=1); clear_all(); typ_slow(v); time.sleep(2)
-            step('%s_t_%s_typed' % (p, re.sub(r'\W', '', label)))
+        if eds:
+            tapxy(eds[0]['cx'], eds[0]['cy'], wait=1); clear_all(); typ_slow('MyTestMed'); time.sleep(1.5)
             key(4); time.sleep(1)
-            tapt(r'^' + v.capitalize() + r'|^' + v, wait=3)
-            step('%s_t_%s_picked' % (p, re.sub(r'\W', '', label)))
-        if tapt(btn, wait=6):
-            pass
-        step('%s_t_%s_result' % (p, re.sub(r'\W', '', label)), scroll=2)
-        log('  result texts:', ' | '.join(texts(dump()))[:700])
-        key(4); time.sleep(1.5)
-    guard(lambda: tool('Interactions', ['warfarin', 'aspirin'], r'Check|Analy|Calculate|Compare'), 'inter')
-    guard(lambda: tool('Dose calc', ['paracetamol', '20'], r'Calculate|Compute|Result'), 'dosecalc')
-    guard(lambda: tool('Alternatives', ['panadol'], r'Search|Find|Show'), 'alt')
-    guard(lambda: tool('Look-alike', ['panadol'], r'Search|Find|Show'), 'look')
-    guard(lambda: tool('Storage', ['panadol'], r'Search|Find|Show'), 'storage')
-    def settings():
-        ensure(); nav('Settings'); time.sleep(2)
-        for label in ['Dark', 'Glass', 'Silk', 'Light', 'Standard', 'Mesh']:
-            if tapt(r'^' + label + '$', wait=2):
-                step('%s_s_%s' % (p, label))
-        for _ in range(3):
-            swipe_up(0.5)
-        step(p + '_s_bottom', scroll=2)
-        listing(p + ' settings bottom')
-        log('  settings texts:', ' | '.join(texts(dump()))[:700])
-    guard(settings, 'settings')
-    def rot():
-        adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0')
-        adb('shell', 'settings', 'put', 'system', 'user_rotation', '1'); time.sleep(3)
-        ensure(); step(p + '_z_landscape')
-        adb('shell', 'settings', 'put', 'system', 'user_rotation', '0'); time.sleep(3)
-    guard(rot, 'rot')
-    def backflow():
-        ensure(); tapxy(285, 675, wait=5)
-        key(4); time.sleep(2)
-        log('  back from category -> home:', bool(find(r'What are you looking for')))
-        nav('Reminders'); nav('Settings'); nav('Medicines')
-        key(4); time.sleep(2)
-        log('  back on tab ->', 'home' if find(r'What are you looking for') else fg())
-        step(p + '_z_back_on_tab')
-        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(6)
-        log('  relaunch: foreground', fg(), 'login screen:', bool(find(r'Sign In|\u062a\u0633\u062c\u064a\u0644')), 'home:', bool(find(r'What are you looking for')))
-        step(p + '_z_relaunch')
-    guard(backflow, 'backflow')
+        step(p + '_a_named')
+        for _ in range(4):
+            swipe_up(0.6)
+        step(p + '_a_bottom')
+        tapt(r'^Add Medication$', wait=5)
+        step(p + '_a_after_add', scroll=1)
+        log('  after add texts:', ' | '.join(texts(dump()))[:600])
+        nav('Reminders'); time.sleep(2)
+        step(p + '_a_reminders_after')
+        log('  reminders texts:', ' | '.join(texts(dump()))[:500])
+    guard(addDose, 'addDose')
+    def history():
+        ensure(); home()
+        step(p + '_h_home')
+        log('  recent chips present:', bool(find(r'RECENT SEARCHES')))
+        ns = dump()
+        c = [x for x in ns if re.search(r'^vecovartec$', x['text'] or '')]
+        if c:
+            tapxy(c[0]['cx'], c[0]['cy'], wait=5)
+            step(p + '_h_tap_chip')
+    guard(history, 'history')
 
 adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
 adb('shell', 'pm', 'clear', PKG); time.sleep(2)
