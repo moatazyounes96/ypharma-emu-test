@@ -1,13 +1,13 @@
-import subprocess, re, time, os, shlex, json
-import xml.etree.ElementTree as ET
+import subprocess, re, time, os, shlex, json, urllib.request
+
 OUT = 'out'
 os.makedirs(OUT, exist_ok=True)
-EMAIL = ''
-PW = ''
 PKG = 'com.ypharma.app'
 n = 0
-MODE = 'guest'
-CRED = None
+SUITE = os.environ.get('SUITE', 'all')
+QA_EMAIL = os.environ.get('QA_EMAIL', '')
+QA_PW = os.environ.get('QA_PW', '')
+OTP_URL = 'https://ypharma.kineticegypt.com/qa-otp.txt'
 REP = open(OUT + '/report.txt', 'w')
 
 def log(*a):
@@ -43,8 +43,10 @@ def dump():
             time.sleep(1)
     return []
 
+import xml.etree.ElementTree as ET
+
 def texts(ns):
-    return [ (x['text'] or x['desc']) for x in ns if (x['text'] or x['desc'])]
+    return [(x['text'] or x['desc']) for x in ns if (x['text'] or x['desc'])]
 
 def find(pat, ns=None, nth=0):
     ns = ns if ns is not None else dump()
@@ -63,14 +65,14 @@ def tap(pat, nth=0, wait=1.5):
 def tapxy(x, y, wait=1.5):
     adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(wait)
 
-def typ(s):
-    adb('shell', 'input', 'text', shlex.quote(s.replace(' ', '%s')))
-
 def key(k):
     adb('shell', 'input', 'keyevent', str(k))
 
 def swipe_up(dist=0.5):
     adb('shell', 'input', 'swipe', '540', '1700', '540', str(int(1700 - 1700 * dist)), '350'); time.sleep(1)
+
+def swipe_down(dist=0.5):
+    adb('shell', 'input', 'swipe', '540', '600', '540', str(int(600 + 1200 * dist)), '350'); time.sleep(1)
 
 def step(name, scroll=0):
     time.sleep(1)
@@ -98,77 +100,35 @@ def guard(fn, name):
     except Exception as e:
         log('!! step failed', name, repr(e))
 
-def clear_field():
-    for _ in range(25):
-        key(67)
-    key(123)
-    for _ in range(25):
-        key(67)
-
-
-def pwlen():
-    for x in dump():
-        if x['text'] and set(x['text']) == {'\u2022'}:
-            return len(x['text'])
-    return -1
-
-def chunks(v, k=3):
-    return [v[i:i+k] for i in range(0, len(v), k)]
-
 def clear_all():
     for _ in range(3):
         key(123)
         for _ in range(30):
             key(67)
 
+def chunks(v, k=3):
+    return [v[i:i+k] for i in range(0, len(v), k)]
+
 def typ_slow(v):
     for c in chunks(v):
         adb('shell', 'input', 'text', shlex.quote(c.replace(' ', '%s')))
         time.sleep(0.35)
 
-def field_text(pat):
+def pwlen():
     for x in dump():
-        if re.search(pat, x['text'] or '', re.I):
-            return x['text']
-    return None
+        if x['text'] and set(x['text']) == {'•'}:
+            return len(x['text'])
+    return -1
 
-def login(email, pw):
-    for attempt in range(4):
-        tap(r'name@example\.com|@', wait=1)
-        clear_all(); typ_slow(email); time.sleep(.8)
-        got = field_text(r'^[^ ]+@[^ ]+$')
-        ok_email = got is not None and got.lower() == email.lower()
-        log('  login attempt', attempt, 'email ok', ok_email, 'len', len(got or ''), 'expected', len(email))
-        if not ok_email:
-            continue
-        tap(r'Enter your password|^\u2022+$', wait=1)
-        clear_all(); typ_slow(pw); time.sleep(.8)
-        L = pwlen()
-        log('  pw dots', L, 'expected', len(pw))
-        if L == len(pw):
-            key(4); time.sleep(1)
-            step('login_filled')
-            tap(r'Sign In to ypharma', wait=10)
-            return True
-    return False
-
-def launch():
-    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
-    for _ in range(30):
-        if find(r'Sign In to ypharma'):
-            return True
-        time.sleep(1.5)
-    return False
+def fg():
+    o = adb('shell', 'dumpsys', 'window')
+    m = re.search(r'mCurrentFocus=.*?(\S+)\}', o)
+    return m.group(1) if m else '?'
 
 NAVX = {'Medicines': 135, 'Reminders': 405, 'talk': 675, 'Settings': 945}
 NAVY = 2054
 def nav(name, wait=3):
     tapxy(NAVX[name], NAVY, wait=wait)
-
-def listing(tag):
-    ns = dump()
-    log('   [%s] clickable:' % tag, ' | '.join('(%d,%d)' % (x['cx'], x['cy']) for x in ns if x['click'])[:900])
-    return ns
 
 def home():
     if find(r'What are you looking for'):
@@ -184,107 +144,33 @@ def home():
             adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(6)
     return bool(find(r'What are you looking for'))
 
-def run_search(q, tag):
-    home()
-    tapxy(540, 497, wait=3)
-    ns = dump()
-    fld = next((x for x in ns if 'EditText' in x['cls']), None)
-    if fld:
-        tapxy(fld['cx'], fld['cy'], wait=1.5)
-    else:
-        log('  (no EditText after tapping home search bar)')
-    clear_all(); typ_slow(q); time.sleep(3); 
-    step(tag + '_typed')
-    key(66); time.sleep(5)
-    step(tag, scroll=2)
-    listing(tag)
-
-def tour(p):
-    time.sleep(3); dismiss()
-    step(p + '_home', scroll=2)
-    for name in ['Reminders', 'talk', 'Settings']:
-        def f(name=name):
-            nav(name, wait=3); dismiss()
-            step('%s_tab_%s' % (p, name), scroll=3)
-            listing('%s tab %s' % (p, name))
-        guard(f, name)
-    nav('Medicines', wait=3)
-    for i, (x, y) in enumerate([(285, 675), (795, 675), (285, 994), (795, 994)]):
-        def f(x=x, y=y, i=i):
-            home(); tapxy(x, y, wait=5)
-            step('%s_cat%d' % (p, i), scroll=2)
-            listing('%s cat%d' % (p, i))
-        guard(f, 'cat')
-    def tools():
-        home()
-        for k in range(3):
-            swipe_up(0.5)
-        step(p + '_quicktools')
-        listing(p + ' quicktools')
-        for label in ['Dose calc', 'Interactions', 'Alternatives', 'Look-alike', 'Storage']:
-            def g(label=label):
-                home()
-                for _ in range(3):
-                    swipe_up(0.5)
-                if tap(r'^' + label, wait=4):
-                    step('%s_tool_%s' % (p, re.sub(r'\W', '', label)), scroll=2)
-                    listing('%s tool %s' % (p, label))
-            guard(g, label)
-    guard(tools, 'tools')
-    for q, tag in [('para', 'para'), ('amox', 'amox'), ('vecovartec', 'vecovartec'), ('xqzxqz', 'noresult'), ('a', 'short'), ('panadol', 'panadol')]:
-        guard(lambda q=q, tag=tag: run_search(q, '%s_s_%s' % (p, tag)), tag)
-    def details():
-        run_search('vecovartec', p + '_s_vv')
-        ns = dump()
-        c = sorted([x for x in ns if x['click'] and 500 < x['cy'] < 1900], key=lambda x: x['cy'])
-        log('  result rows:', len(c))
-        if c:
-            tapxy(c[0]['cx'], c[0]['cy'], wait=6)
-        step(p + '_details', scroll=4)
-        listing(p + ' details')
-        for _ in range(6):
-            if find(r'Pharmacy prices|prices|\u0623\u0633\u0639\u0627\u0631'):
-                break
-            swipe_up(0.4)
-        if tap(r'Pharmacy prices|prices|\u0623\u0633\u0639\u0627\u0631', wait=6):
-            step(p + '_prices_sheet', scroll=2)
-            listing(p + ' prices')
-    guard(details, 'details')
-    def lang():
-        home()
-        tapxy(985, 207, wait=3)
-        step(p + '_lang_switch', scroll=1)
-        nav('Settings'); step(p + '_lang_settings', scroll=1)
-        nav('Medicines'); tapxy(985, 207, wait=3)
-    guard(lang, 'lang')
-
-def fg():
-    o = adb('shell', 'dumpsys', 'window')
-    m = re.search(r'mCurrentFocus=.*?(\S+)\}', o)
-    return m.group(1) if m else '?'
-
-def fill_all(vals):
-    ns = dump()
-    eds = [x for x in ns if 'EditText' in x['cls']]
-    log('  edit fields:', len(eds))
-    for x, v in zip(eds, vals):
-        tapxy(x['cx'], x['cy'], wait=.8)
-        clear_all(); typ_slow(v); time.sleep(.5)
-    key(4); time.sleep(.8)
-
-def tap_any(pat, wait=3):
-    return tap(pat, wait=wait)
-
 def ensure():
     if PKG not in fg():
         adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(6)
     return home()
 
-def tapt(pat, wait=3):
-    return tap(pat, wait=wait)
+def launch():
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
+    for _ in range(30):
+        if find(r'Sign In to ypharma|What are you looking for|Continue as Guest'):
+            return True
+        time.sleep(1.5)
+    return False
 
-def type_verified(q, tries=3):
-    for _ in range(tries):
+def fresh_guest():
+    adb('shell', 'am', 'force-stop', PKG); time.sleep(1)
+    adb('shell', 'pm', 'clear', PKG); time.sleep(2)
+    if not launch():
+        return False
+    step('login_screen')
+    tap(r'Continue as Guest', wait=6)
+    time.sleep(3); dismiss(); ensure()
+    return True
+
+def type_in_search(q):
+    ensure(); tapxy(540, 497, wait=3)
+    ok = False
+    for _ in range(3):
         ns = dump()
         fld = next((x for x in ns if 'EditText' in x['cls']), None)
         if fld:
@@ -296,92 +182,320 @@ def type_verified(q, tries=3):
                 got = x['text']
         log('  typed field =', repr(got), 'wanted', repr(q))
         if got and got.strip() == q:
-            return True
-    return False
-
-def type_in_search(q):
-    ensure(); tapxy(540, 497, wait=3)
-    ok = type_verified(q)
+            ok = True
+            break
     log('  typed ok:', ok, q)
     time.sleep(2)
     return ok
 
-def extras(p):
-    log('#### CHECK 1060')
-    def f1():
-        type_in_search('xqzxqz'); key(66); time.sleep(5)
-        step('f1_noresults')
-        log('F1 texts:', ' | '.join(texts(dump()))[:500])
-        log('F1 has "No results":', bool(find(r'No results found')), ' old prompt:', bool(find(r'Search the official catalog')))
-    guard(f1, 'f1')
-    def f1b():
-        key(4); time.sleep(1.5)
-        type_in_search('a'); time.sleep(3)
-        step('f1b_oneletter')
-        log('F1b texts:', ' | '.join(texts(dump()))[:400])
-        log('F1b has "at least 2":', bool(find(r'at least 2')))
-    guard(f1b, 'f1b')
-    def f2():
-        home(); ensure()
-        step('f2_home_recent')
-        log('F2 recent has xqzxqz:', bool(find(r'xqzxqz')), ' texts:', ' | '.join(texts(dump()))[:500])
-    guard(f2, 'f2')
-    def f3():
-        ensure(); tapxy(285, 675, wait=6)
-        step('f3_human_meds', scroll=1)
-        log('F3 texts:', ' | '.join(texts(dump()))[:700])
-        key(4); time.sleep(1.5)
-    guard(f3, 'f3')
-    def f3b():
-        type_in_search('para'); key(66); time.sleep(5); key(4); time.sleep(1.5)
-        step('f3b_para_prices')
-        log('F3b texts:', ' | '.join(texts(dump()))[:600])
-    guard(f3b, 'f3b')
-    def f4():
-        ensure(); nav('Settings', wait=3)
-        step('f4_settings')
-        log('F4 catalog texts:', [t for t in texts(dump()) if 'catalog' in t.lower() or 'دليل' in t])
-        swipe_up(0.3)
-    guard(f4, 'f4')
-    def f6():
-        ensure(); swipe_up(0.5); time.sleep(1)
-        ns = dump()
-        t = [x for x in ns if re.search(r'^Dose calc', x['text'] or '')]
-        log('  dose calc node:', [(x['cx'], x['cy']) for x in t])
-        if t:
-            tapxy(t[0]['cx'], t[0]['cy'], wait=4)
-        step('f6_dosecalc', scroll=1)
-        log('F6 texts:', ' | '.join(texts(dump()))[:500])
-        log('F6 is calculator:', bool(find(r'Dose Calculator')), ' is reminders:', bool(find(r"Today's Doses")))
-        key(4); time.sleep(1.5)
-        log('F6 back ->', 'home' if find(r'What are you looking for') else 'other: ' + ' | '.join(texts(dump()))[:200])
-        nav('Reminders', wait=3)
-        log('F6b reminders tab shows Todays Doses:', bool(find(r"Today's Doses")))
-        step('f6b_reminders_tab')
-    guard(f6, 'f6')
-    def f5():
-        adb('shell', 'am', 'force-stop', PKG); time.sleep(2)
-        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(8)
-        step('f5_relaunch')
-        log('F5 after relaunch: home =', bool(find(r'What are you looking for')), ' login =', bool(find(r'Sign In to ypharma|Continue as Guest')))
-    guard(f5, 'f5')
+# ---------- suite 1: 100 searches with the daily cap ON ----------
+PRODUCTS = ["Isotretam", "Furazol", "Blincorest Co", "Abrilada PFS", "Luny Lip Gloss", "Bioglita Plus", "Lipinorm", "Medilyza", "Oilcard Cream", "Viacoram", "Robin Pro Cream", "Silden", "Dormovarin", "Eupifiban", "Optaminess", "Jonity Hair Oil", "Metoclop", "Rofendium", "Tamsocinate", "Bactroform", "Pressval plus", "Vetomikacin", "E-moxclav", "Relaxospasm", "Patra Foot Scrub", "Rescuerix", "Betnovate - N", "Mirfenacin", "Ellavem Cream", "Haskyal Gel", "Newscal Lotion", "Sertagynox", "Bigril", "Ergoconazol", "Ultomiris", "Jointcerein", "Nobcare", "Sidonacyrl", "ATP Plus", "Trivatracin", "Gluxia", "Trastuza", "Ecalta", "Snatchex", "Velaback Cream", "B TWO B spray", "Ebanza Cream", "Rontigrone", "Tamsumerican", "Fexon", "Bangulant", "Taglipt", "Aubagio", "Oxidazale", "Halo Illuminiser", "Wouncure", "Spectral Dnc-N", "Itracorale", "Amophage", "Tagobiotic", "Actosept AF", "Advochol", "Diclowad", "Spectone", "Novohal Cream", "Betasynergine", "Imipramine", "Rejumas Cream", "Nasostop", "Consoler Cream", "Pentaflex Cream", "Drakon Lip Balm", "Skncel Cream", "telangimax SERUM", "Vixaport", "Pharovit iron", "Aldekol DES FF", "Carmela Cream", "Renoxacare", "Panvilon Gel", "Vinobulin", "Bendax", "Nixprazole", "Veda Hair Oil", "Nestacoran", "Ceftrofect", "Yoyo Mascara", "Raghad Shampoo", "Halolan Cream", "Empappegoal Duo", "Dreplogar Lotion", "Trichocid", "Contramal", "Lava.Nanogens.S", "Hydroferrin", "Lobana Cream", "Xemapot Spray", "Ascovalta", "Alkanazole", "Dudomez"]
 
-adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
-adb('shell', 'pm', 'clear', PKG); time.sleep(2)
-if launch():
-    step('login_screen')
-    if MODE == 'guest':
-        guard(lambda: tap(r'Continue as Guest', wait=6), 'guest')
-    else:
-        guard(lambda: login(CRED[0], CRED[1]), 'login')
-        for _ in range(10):
-            if not find(r'Sign In to ypharma'):
+def search_once(q, tag):
+    type_in_search(q)
+    t0 = time.time()
+    status = 'timeout'
+    rows = 0
+    for _ in range(24):
+        ns = dump()
+        if find(r'Daily Search Limit Reached|نفد رصيد الاستعلامات', ns=ns):
+            status = 'blocked'
+            break
+        if find(r'No results found|لا توجد نتائج|No medicine matched', ns=ns):
+            status = 'noresults'
+            break
+        c = [x for x in ns if x['click'] and 700 < x['cy'] < 2000]
+        if c:
+            status = 'results'
+            rows = len(c)
+            break
+        time.sleep(0.5)
+    el = time.time() - t0
+    shot(tag)
+    key(4); time.sleep(1.2)
+    return status, el, rows
+
+def suite_search100():
+    results = []
+    i = 0
+    batch = 0
+    while i < 100 and batch < 6:
+        batch += 1
+        log('#### batch', batch, '(fresh device state)')
+        if not fresh_guest():
+            log('!! fresh_guest failed'); break
+        time.sleep(8)  # TierRemote fetch window
+        for j in range(20):
+            if i >= 100:
                 break
-            time.sleep(2)
+            q = PRODUCTS[i]
+            st, el, rows = search_once(q, 'b%d_%02d' % (batch, j + 1))
+            results.append(dict(idx=i + 1, q=q, status=st, sec=round(el, 1), rows=rows, batch=batch))
+            log('SEARCH %d/100 "%s" -> %s %.1fs rows~%d' % (i + 1, q, st, el, rows))
+            i += 1
+        if i < 100:
+            st, el, rows = search_once('BlockProbe', 'b%d_block' % batch)
+            log('BLOCK CHECK after 20 searches on batch %d: %s (%.1fs)' % (batch, st, el))
+            step('b%d_blocked_state' % batch)
+    json.dump(results, open(OUT + '/search100.json', 'w'), indent=1)
+    ok = [r for r in results if r['status'] == 'results']
+    log('SEARCH SUMMARY: %d searches, %d with results, %d noresults, %d blocked, %d timeout' % (
+        len(results), len(ok),
+        len([r for r in results if r['status'] == 'noresults']),
+        len([r for r in results if r['status'] == 'blocked']),
+        len([r for r in results if r['status'] == 'timeout'])))
+    if ok:
+        ts = sorted(r['sec'] for r in ok)
+        log('SEARCH TIMING: min %.1f median %.1f max %.1f' % (ts[0], ts[len(ts)//2], ts[-1]))
+
+# ---------- suite 2: register a new account, then talk ----------
+def poll_otp(max_s=360):
+    log('  polling OTP bridge', OTP_URL)
+    t0 = time.time()
+    while time.time() - t0 < max_s:
+        try:
+            with urllib.request.urlopen(OTP_URL, timeout=10) as r:
+                body = r.read().decode('utf8', 'ignore').strip()
+            m = re.search(r'\b(\d{6})\b', body)
+            if m:
+                log('  OTP received via bridge')
+                return m.group(1)
+        except Exception as e:
+            pass
+        time.sleep(10)
+    return None
+
+def fill_field_by_label(labelpat, value, nth=0):
+    ns = dump()
+    lab = find(labelpat, ns=ns, nth=nth)
+    if not lab:
+        log('  [field miss]', labelpat)
+        return False
+    eds = [x for x in ns if 'EditText' in x['cls']]
+    best = None
+    for e in eds:
+        if e['cy'] >= lab['cy'] - 30 and (best is None or abs(e['cy'] - lab['cy']) < abs(best['cy'] - lab['cy'])):
+            best = e
+    if not best and eds:
+        best = eds[0]
+    if not best:
+        return False
+    tapxy(best['cx'], best['cy'], wait=1)
+    clear_all(); typ_slow(value); time.sleep(1)
+    return True
+
+def suite_register():
+    adb('shell', 'am', 'force-stop', PKG); time.sleep(1)
+    adb('shell', 'pm', 'clear', PKG); time.sleep(2)
+    if not launch():
+        log('!! launch failed'); return False
+    step('reg_login_screen')
+    if not tap(r'Create Account|إنشاء حساب جديد', wait=3):
+        return False
+    step('reg_form_top', scroll=1)
+    ns = dump()
+    eds = [x for x in ns if 'EditText' in x['cls']]
+    log('  register EditTexts:', [(x['text'], x['cx'], x['cy']) for x in eds])
+    tap(r'^(Patient|مريض)$', wait=1)
+    # fill in visual order using known labels
+    ok_e = fill_field_by_label(r'name@example\.com', QA_EMAIL)
+    ok_p = fill_field_by_label(r'^(Password|كلمة المرور)$', QA_PW, nth=0)
+    ok_c = fill_field_by_label(r'^(Confirm|تأكيد كلمة)', QA_PW, nth=0)
+    key(4); time.sleep(1)
+    swipe_up(0.6); time.sleep(1)
+    ok_na = fill_field_by_label(r'Name in Arabic|الاسم بالعربي', 'QA Test')
+    ok_ne = fill_field_by_label(r'Name in English|الاسم بالإنجليزي', 'QA Test')
+    key(4); time.sleep(1)
+    step('reg_filled', scroll=1)
+    log('  fills: email', ok_e, 'pw', ok_p, 'confirm', ok_c, 'nameAr', ok_na, 'nameEn', ok_ne)
+    # submit
+    swipe_up(0.6); time.sleep(1)
+    if not tap(r'Create Account|إنشاء وتفعيل الحساب', nth=1, wait=8):
+        tap(r'إنشاء وتفعيل الحساب|Create Account', wait=8)
+    time.sleep(6)
+    step('reg_after_submit')
+    ns = dump()
+    if find(r'Verify|تأكيد|code|كود', ns=ns):
+        log('  OTP screen shown')
+        step('reg_otp_screen')
+        code = poll_otp()
+        if not code:
+            log('!! OTP never arrived')
+            step('reg_otp_timeout')
+            return False
+        ns = dump()
+        fld = next((x for x in ns if 'EditText' in x['cls']), None)
+        if fld:
+            tapxy(fld['cx'], fld['cy'], wait=1)
+            typ_slow(code); time.sleep(2)
+        step('reg_otp_typed')
+        tap(r'^Verify$|^تأكيد$', wait=8)
+        time.sleep(6)
+        step('reg_after_otp')
+    for _ in range(10):
+        if find(r'What are you looking for'):
+            return True
+        time.sleep(2)
+    step('reg_end_state')
+    log('  register end: home =', bool(find(r'What are you looking for')))
+    return bool(find(r'What are you looking for'))
+
+def login_qa():
+    if not launch():
+        return False
+    step('qa_login_screen')
+    if find(r'What are you looking for'):
+        log('  already signed in')
+        return True
+    for attempt in range(4):
+        tap(r'name@example\.com|@', wait=1)
+        clear_all(); typ_slow(QA_EMAIL); time.sleep(.8)
+        tap(r'Enter your password|^•+$', wait=1)
+        clear_all(); typ_slow(QA_PW); time.sleep(.8)
+        L = pwlen()
+        log('  pw dots', L, 'expected', len(QA_PW))
+        if L == len(QA_PW):
+            key(4); time.sleep(1)
+            tap(r'Sign In to ypharma', wait=10)
+            break
+    for _ in range(10):
+        if not find(r'Sign In to ypharma'):
+            break
+        time.sleep(2)
     time.sleep(3); dismiss(); ensure()
-    guard(lambda: extras(MODE), 'extras')
-else:
-    log('!! login screen never appeared'); step('no_login'); log('texts now:', ' | '.join(texts(dump()))[:800])
+    return bool(find(r'What are you looking for'))
+
+def suite_talk():
+    if not login_qa():
+        log('!! login failed'); return
+    nav('talk', wait=4); dismiss()
+    step('talk_home', scroll=2)
+    ns = dump()
+    log('  talk clickables:', [(x['text'] or x['desc'], x['cx'], x['cy']) for x in ns if x['click']][:40])
+    # create post
+    if tap(r'Write experience|اكتب تجربة', wait=3):
+        step('talk_compose')
+        fill_field_by_label(r'Drug name|اسم الدواء', 'Panadol')
+        time.sleep(3)
+        step('talk_compose_drug')
+        ns = dump()
+        hits = [x for x in ns if x['click'] and x['text'] and re.search('panadol', x['text'], re.I)]
+        if hits:
+            tapxy(hits[0]['cx'], hits[0]['cy'], wait=2)
+        else:
+            cands = [x for x in ns if x['click'] and x['text'] and 900 < x['cy'] < 1600]
+            if cands:
+                tapxy(cands[0]['cx'], cands[0]['cy'], wait=2)
+        fill_field_by_label(r'^Title$|العنوان', 'QA test post')
+        fill_field_by_label(r'^Text$|النص', 'QA test post body. Will be removed.')
+        key(4); time.sleep(1)
+        step('talk_compose_filled')
+        tap(r'^Post$|^نشر$', wait=6)
+        time.sleep(4)
+        step('talk_after_post', scroll=1)
+        log('  post visible:', bool(find(r'QA test post')), ' pending:', bool(find(r'Pending review|قيد المراجعة')))
+    # like + comment on own post
+    ns = dump()
+    title = find(r'QA test post', ns=ns)
+    if title:
+        band = [x for x in ns if x['click'] and title['cy'] < x['cy'] < title['cy'] + 320]
+        band.sort(key=lambda x: (x['cy'], x['cx']))
+        log('  card action band:', [(x['text'], x['cx'], x['cy']) for x in band])
+        if band:
+            tapxy(band[0]['cx'], band[0]['cy'], wait=3)  # like
+            step('talk_after_like')
+            ns2 = dump()
+            log('  like count texts:', [t for t in texts(ns2) if t.strip().isdigit()][:10])
+            # comments row
+            cm = [x for x in ns2 if x['click'] and title['cy'] < x['cy'] < title['cy'] + 320]
+            cm.sort(key=lambda x: (x['cy'], x['cx']))
+            if len(cm) >= 3:
+                tapxy(cm[2]['cx'], cm[2]['cy'], wait=3)
+                step('talk_comments_open')
+                fill_field_by_label(r'Write a comment|اكتب تعليق', 'QA test comment')
+                key(4); time.sleep(1)
+                tap(r'^Send$|^إرسال$', wait=5)
+                time.sleep(3)
+                step('talk_after_comment', scroll=1)
+                log('  comment visible:', bool(find(r'QA test comment')))
+    # delete affordance check
+    ns = dump()
+    log('  delete affordance present:', bool(find(r'حذف|Delete', ns=ns)))
+    # profile page on talk
+    if tap(r'Profile|الملف|حسابي', wait=3):
+        step('talk_profile', scroll=2)
+    else:
+        ns = dump()
+        cands = [x for x in ns if x['click'] and x['cy'] < 400]
+        log('  top clickables for profile:', [(x['text'], x['cx'], x['cy']) for x in cands])
+        if cands:
+            tapxy(cands[-1]['cx'], cands[-1]['cy'], wait=3)
+            step('talk_profile_try', scroll=2)
+    ns = dump()
+    log('  profile texts:', ' | '.join(texts(ns))[:600])
+    log('  my post on profile:', bool(find(r'QA test post', ns=ns)))
+
+# ---------- suite 3: settings, backgrounds, themes ----------
+def suite_settings():
+    if not fresh_guest():
+        log('!! fresh_guest failed'); return
+    nav('Settings', wait=4); dismiss()
+    step('set_top', scroll=1)
+    swipe_up(0.5); time.sleep(1)
+    step('set_appearance')
+    ns = dump()
+    log('  appearance texts:', ' | '.join(texts(ns))[:700])
+    # Style: GLASS / STANDARD
+    for style in [r'^Standard$', r'^Glass$']:
+        if tap(style, wait=3):
+            step('set_style_' + style.strip('^$').lower())
+    # Mode: Light / Dark / Auto
+    for mode in [r'^Light|^فاتح$', r'^Dark|^داكن$', r'^Auto|^تلقائي$']:
+        if tap(mode, wait=3):
+            tag = re.sub(r'[^A-Za-z]', '', mode)
+            step('set_mode_' + tag)
+            nav('Medicines', wait=3); step('home_mode_' + tag, scroll=1)
+            nav('Settings', wait=3); swipe_up(0.5); time.sleep(1)
+    # Background styles
+    for bg in [r'^Mesh$', r'^Silk$', r'^Dots$', r'^Plain$']:
+        if tap(bg, wait=3):
+            tag = bg.strip('^$').lower()
+            step('set_bg_' + tag)
+            nav('Medicines', wait=3); step('home_bg_' + tag, scroll=1)
+            nav('Settings', wait=3); swipe_up(0.5); time.sleep(1)
+    # accent colors: tap each swatch in the accent row
+    ns = dump()
+    acc = find(r'Accent Color|اللون المميز', ns=ns)
+    if acc:
+        sw = [x for x in ns if x['click'] and acc['cy'] < x['cy'] < acc['cy'] + 220]
+        sw.sort(key=lambda x: x['cx'])
+        log('  accent swatches:', [(x['cx'], x['cy']) for x in sw])
+        for k, s in enumerate(sw[:6]):
+            tapxy(s['cx'], s['cy'], wait=2)
+            step('set_accent_%d' % k)
+    # remaining buttons: scroll and probe
+    for pat, tag in [(r'Open talk|فتح talk', 'opentalk'), (r'Blocked users|المستخدمون المحظورون', 'blocked'),
+                     (r'Notifications >|الإشعارات >', 'notif'), (r'Allow notifications|السماح بالإشعارات', 'allownotif'),
+                     (r'Show unverified|إظهار المحتوى غير الموثق', 'unverified')]:
+        for _ in range(4):
+            if find(pat):
+                break
+            swipe_up(0.5)
+        if tap(pat, wait=3):
+            step('set_btn_' + tag)
+            key(4); time.sleep(1.5)
+    step('set_end', scroll=2)
+
+# ---------- main ----------
+adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
+if SUITE in ('search100', 'all'):
+    guard(suite_search100, 'search100')
+if SUITE in ('regtalk', 'register', 'all'):
+    guard(suite_register, 'register')
+if SUITE in ('regtalk', 'talk', 'all'):
+    guard(suite_talk, 'talk')
+if SUITE in ('settings', 'all'):
+    guard(suite_settings, 'settings')
 open(OUT + '/crash.txt', 'w').write(adb('logcat', '-d', '-s', 'AndroidRuntime:E'))
 open(OUT + '/logcat_ypharma.txt', 'w').write(adb('logcat', '-d', '-t', '3000'))
 log('DONE')
