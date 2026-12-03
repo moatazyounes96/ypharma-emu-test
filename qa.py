@@ -313,6 +313,8 @@ def fill_field_by_label(labelpat, value, nth=0):
 def suite_register():
     adb('shell', 'am', 'force-stop', PKG); time.sleep(1)
     adb('shell', 'pm', 'clear', PKG); time.sleep(2)
+    adb('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000')
+    adb('shell', 'svc', 'power', 'stayon', 'true')
     if not launch():
         log('!! launch failed'); return False
     step('reg_login_screen')
@@ -335,7 +337,11 @@ def suite_register():
     for lab, val, tag in FIELDS:
         ok = False
         for _attempt in range(3):
-            key(4); time.sleep(0.7)
+            if PKG not in fg():
+                log('  [recover] app backgrounded, relaunching')
+                adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(6)
+                tap(r'Create Account|إنشاء حساب جديد', wait=3); time.sleep(1)
+                tap(r'User|مستخدم|مريض', wait=1)
             for _s in range(4):
                 if find(lab):
                     break
