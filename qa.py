@@ -1361,7 +1361,7 @@ def suite_ardm():
     dismiss()
     assert_arabic('talk')
     step('ar_talk')
-    tapxy(733, 169, wait=4)
+    tapxy(350, 168, wait=4)
     time.sleep(3.5)
     assert_arabic('dm_inbox')
     ns = step('ar_dm_inbox')
@@ -1376,7 +1376,11 @@ def suite_ardm():
     else:
         log('!! no conversation row to open')
     for _ in range(3):
+        if PKG not in fg():
+            break
         key(4); time.sleep(1.2)
+    if PKG not in fg():
+        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(8)
     for nm in ('Settings', 'Notifications'):
         nav(nm, wait=4)
         time.sleep(2)
