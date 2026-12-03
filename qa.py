@@ -310,9 +310,18 @@ def fill_field_by_label(labelpat, value, nth=0):
     clear_all(); typ_slow(value); time.sleep(1)
     return True
 
+def save_logcat(tag):
+    out = adb('logcat', '-d')
+    open('%s/logcat_%s.txt' % (OUT, tag), 'w').write(out)
+    fatal = [l for l in out.splitlines() if 'AndroidRuntime' in l or 'FATAL' in l]
+    log('  logcat %s: %d lines, %d fatal-ish' % (tag, len(out.splitlines()), len(fatal)))
+    for l in fatal[:25]:
+        log('  LC', l[:200])
+
 def suite_register():
     adb('shell', 'am', 'force-stop', PKG); time.sleep(1)
     adb('shell', 'pm', 'clear', PKG); time.sleep(2)
+    adb('logcat', '-c')
     adb('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000')
     adb('shell', 'svc', 'power', 'stayon', 'true')
     if not launch():
@@ -348,7 +357,7 @@ def suite_register():
                 swipe_up(0.25); time.sleep(0.8)
             if not fill_field_by_label(lab, val):
                 continue
-            key(4); time.sleep(0.6)
+            key(111); time.sleep(0.6)
             ns2 = dump()
             eds2 = [x for x in ns2 if 'EditText' in x['cls']]
             if val == QA_PW:
@@ -359,7 +368,12 @@ def suite_register():
                 break
             log('  [verify retry]', tag)
         oks[tag] = ok
-    key(4); time.sleep(1)
+    key(111); time.sleep(1)
+    if PKG not in fg():
+        log('  [recover] app backgrounded before submit, relaunching')
+        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(6)
+        tap(r'Create Account|إنشاء حساب جديد', wait=3); time.sleep(1)
+        tap(r'User|مستخدم|مريض', wait=1)
     step('reg_filled', scroll=1)
     log('  fills:', ' '.join('%s %s' % (k, v) for k, v in oks.items()))
     # submit
@@ -368,6 +382,7 @@ def suite_register():
         tap(r'إنشاء وتفعيل الحساب|Create Account', wait=8)
     time.sleep(6)
     step('reg_after_submit')
+    save_logcat('after_submit')
     ns = dump()
     if find(r'already registered|already in use|مسجل|موجود بالفعل', ns=ns):
         log('  account already registered; falling back to login')
@@ -379,6 +394,7 @@ def suite_register():
         if not code:
             log('!! OTP never arrived')
             step('reg_otp_timeout')
+            save_logcat('otp_timeout')
             return False
         ns = dump()
         fld = next((x for x in ns if 'EditText' in x['cls']), None)
@@ -394,6 +410,7 @@ def suite_register():
             return True
         time.sleep(2)
     step('reg_end_state')
+    save_logcat('end')
     log('  register end: home =', bool(find(r'What are you looking for')))
     return bool(find(r'What are you looking for'))
 
