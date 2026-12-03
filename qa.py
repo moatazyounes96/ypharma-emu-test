@@ -546,6 +546,50 @@ def suite_settings():
             key(4); time.sleep(1.5)
     step('set_end', scroll=2)
 
+
+def open_first_result(tag):
+    ns = dump()
+    c = [x for x in ns if x['click'] and 700 < x['cy'] < 2000]
+    if not c:
+        log('  [no result card]', tag)
+        return False
+    c.sort(key=lambda x: x['cy'])
+    tapxy(c[0]['cx'], c[0]['cy'], wait=4)
+    return True
+
+def suite_ui1061():
+    if not fresh_guest():
+        log('!! fresh_guest failed'); return
+    time.sleep(6)
+    # View two drugs so the device-local Recents store has entries.
+    for q in ('panadol', 'augmentin'):
+        type_instant(q)
+        time.sleep(3)
+        if open_first_result(q):
+            step('detail_' + q)
+            key(4); time.sleep(2)
+        key(4); time.sleep(2)
+    # Blank search screen should now list recent searches and items.
+    nav('Medicines', wait=3)
+    tapxy(540, 497, wait=3)
+    step('search_blank_recents', scroll=1)
+    key(4); time.sleep(2)
+    # Category browse should float the recently viewed items to the top.
+    nav('Medicines', wait=3)
+    tapxy(540, 497, wait=3)
+    if tap(r'Human Medicines', wait=5):
+        step('category_drugs', scroll=1)
+        key(4); time.sleep(2)
+    # Guest prompt on the two previously bare-failure settings screens.
+    nav('Settings', wait=4); dismiss()
+    if tap_scroll(r'Blocked users', wait=3):
+        step('set_blocked_guest')
+        key(4); time.sleep(2)
+    nav('Settings', wait=4); dismiss()
+    if tap_scroll(r'^Notifications$', wait=3):
+        step('set_notif_guest')
+        key(4); time.sleep(2)
+
 # ---------- main ----------
 adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
 
@@ -576,6 +620,8 @@ if SUITE in ('regtalk', 'register', 'all'):
     guard(suite_register, 'register')
 if SUITE in ('regtalk', 'talk', 'all'):
     guard(suite_talk, 'talk')
+if SUITE in ('ui1061', 'all'):
+    guard(suite_ui1061, 'ui1061')
 if SUITE in ('settings', 'all'):
     guard(suite_settings, 'settings')
 open(OUT + '/crash.txt', 'w').write(adb('logcat', '-d', '-s', 'AndroidRuntime:E'))
