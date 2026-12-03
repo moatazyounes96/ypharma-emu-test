@@ -1270,3 +1270,37 @@ def suite_newui12():
 
 if SUITE in ('newui12',):
     suite_newui12()
+
+def suite_newui13():
+    """Arabic frames. Coordinates are PIXELS (tapxy takes px), taken off the 1080x2280 frames."""
+    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    if not login_qa():
+        log('!! login failed, aborting')
+        return
+    if not ensure():
+        log('!! not on home, aborting')
+        return
+    step('en_home')
+    tapxy(982, 196, wait=4)
+    time.sleep(3)
+    step('ar_home')
+    tapxy(540, 2054, wait=3)
+    time.sleep(2)
+    dismiss()
+    step('ar_talk_1')
+    for x, name in ((540, 'ar_talk_2'), (900, 'ar_talk_3'), (180, 'ar_talk_back')):
+        tapxy(x, 314, wait=3)
+        step(name)
+    tapxy(332, 630, wait=3)
+    step('ar_talk_tag_filter')
+    tapxy(97, 630, wait=3)
+    step('ar_talk_tag_all')
+    swipe_up(0.18); time.sleep(1.2)
+    step('ar_talk_poll_card')
+    adb('shell', 'input', 'tap', '733', '169')
+    time.sleep(3.5)
+    step('ar_dm_inbox')
+
+
+if SUITE in ('newui13',):
+    suite_newui13()
