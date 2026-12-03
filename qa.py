@@ -942,3 +942,14 @@ def suite_newui5():
 
 if SUITE in ('newui5',):
     suite_newui5()
+
+
+def suite_newui6():
+    if not login_qa():
+        log('!! login failed, aborting')
+        return
+    suite_newui5()
+
+
+if SUITE in ('newui6',):
+    suite_newui6()
