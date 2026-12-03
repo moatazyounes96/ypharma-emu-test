@@ -1355,7 +1355,8 @@ def suite_ardm():
     time.sleep(6)
     assert_arabic('home')
     step('ar_home')
-    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    # RTL: the bottom bar mirrors in Arabic, so left-to-right is Settings, Notifications, talk, Reminders, Medicines.
+    NAVX.update({'Settings': 108, 'Notifications': 324, 'talk': 540, 'Reminders': 756, 'Medicines': 972})
     nav('talk', wait=4)
     time.sleep(3)
     dismiss()
@@ -1391,3 +1392,4 @@ def suite_ardm():
 
 if SUITE in ('ardm',):
     suite_ardm()
+
