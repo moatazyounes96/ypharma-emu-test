@@ -15,31 +15,33 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout app source
-        uses: actions/checkout@v4
-        with:
-          repository: moatazyounes96/ypharma
-          ref: ${{ inputs.ref }}
+      - name: Fetch app source
+        run: |
+          set -e
+          git clone --depth 1 --branch "${{ inputs.ref }}" https://github.com/moatazyounes96/ypharma.git src
+          git -C src log -1 --format='%H %s'
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - name: Build debug APK
+        working-directory: src
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
       - name: Collect APK
+        working-directory: src
         run: |
           set -e
           APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -n 1)
           test -n "$APK"
-          mkdir -p out
-          cp "$APK" "out/ypharma-qa-${{ github.run_number }}.apk"
-          ls -l out
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp "$APK" "$GITHUB_WORKSPACE/out/ypharma-qa-${{ github.run_number }}.apk"
+          ls -l "$GITHUB_WORKSPACE/out"
       - name: Publish release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="qa-${{ github.run_number }}"
-          gh release create "$TAG" out/*.apk --repo "${{ github.repository }}" --title "QA build ${{ github.run_number }}" --notes "Debug APK built from ${{ inputs.ref }}"
+          gh release create "$TAG" out/*.apk --repo "${{ github.repository }}" --title "QA build ${{ github.run_number }}" --notes "Debug APK from ${{ inputs.ref }}"
