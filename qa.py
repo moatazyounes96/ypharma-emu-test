@@ -896,3 +896,14 @@ def suite_newui3():
 
 if SUITE in ('newui3',):
     suite_newui3()
+
+
+def suite_newui4():
+    if not login_qa():
+        log('!! login failed, aborting')
+        return
+    suite_newui3()
+
+
+if SUITE in ('newui4',):
+    suite_newui4()
