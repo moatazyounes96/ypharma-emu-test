@@ -548,6 +548,28 @@ def suite_settings():
 
 # ---------- main ----------
 adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
+
+def quota_card(tag):
+    ns = dump()
+    card = [t for t in texts(ns) if re.search(r"\d+\s*/\s*\d+\s*left|متبقي", t)]
+    log("  QUOTA CARD [" + tag + "]:", card if card else "(not visible)")
+    return card
+
+def suite_quota50():
+    if not fresh_guest():
+        log('!! fresh_guest failed'); return
+    nav('Settings', wait=4); dismiss()
+    step('quota_top', scroll=1)
+    quota_card('before')
+    nav('Medicines', wait=3)
+    status, el, rows = search_once('panadol', 'quota_search1')
+    log('  search panadol:', status, rows, 'rows in', round(el, 1), 's')
+    nav('Settings', wait=4); dismiss()
+    step('quota_after', scroll=1)
+    quota_card('after 1 search')
+
+if SUITE in ('quota50', 'all'):
+    guard(suite_quota50, 'quota50')
 if SUITE in ('search100', 'all'):
     guard(suite_search100, 'search100')
 if SUITE in ('regtalk', 'register', 'all'):
