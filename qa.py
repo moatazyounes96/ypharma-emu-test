@@ -907,3 +907,38 @@ def suite_newui4():
 
 if SUITE in ('newui4',):
     suite_newui4()
+
+
+def suite_newui5():
+    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    if not ensure():
+        log('!! not on home, aborting')
+        return
+    nav('talk', wait=3.5)
+    step('talk_tab')
+    ns = dump()
+    log('  talk clickables:', [(x['cx'], x['cy'], (x['text'] or x['desc'])[:20]) for x in ns if x['click']][:12])
+    nav('Settings', wait=3)
+    step('settings_tab')
+    if tap_scroll(r'الملف الشخصي|My profile|^Profile$'):
+        step('profile_tab')
+        if tap(r'^Message$|^رسالة$', wait=2.5):
+            step('profile_message')
+    else:
+        log('  [miss] profile row in settings')
+    nav('Medicines', wait=2.5)
+    ns = dump()
+    cands = [x for x in ns if x['click'] and 120 < x['cy'] < 520 and x['cx'] > 700]
+    log('  header-right:', [(c['cx'], c['cy'], (c['desc'] or c['text'])[:16]) for c in cands][:6])
+    for c in cands[:3]:
+        adb('shell', 'input', 'tap', str(c['cx']), str(c['cy']))
+        time.sleep(2.5)
+        tx = ' '.join(texts(dump()))
+        log('  after tap', c['cx'], c['cy'], '->', tx[:120])
+        if re.search(r'Messages|Message|رسالة|محادث|No messages|لا توجد', tx, re.I):
+            break
+    step('dm_inbox')
+
+
+if SUITE in ('newui5',):
+    suite_newui5()
