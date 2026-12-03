@@ -766,3 +766,66 @@ if SUITE in ('settings', 'all'):
 open(OUT + '/crash.txt', 'w').write(adb('logcat', '-d', '-s', 'AndroidRuntime:E'))
 open(OUT + '/logcat_ypharma.txt', 'w').write(adb('logcat', '-d', '-t', '3000'))
 log('DONE')
+
+def suite_signup_shot():
+    """Screenshots of the registration form, to prove the new handle field is there."""
+    adb('shell', 'am', 'force-stop', PKG); time.sleep(1)
+    adb('shell', 'pm', 'clear', PKG); time.sleep(2)
+    adb('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000')
+    adb('shell', 'svc', 'power', 'stayon', 'true')
+    if not launch():
+        log('!! launch failed'); return
+    step('signup_login_screen')
+    if not tap(r'Create Account|إنشاء حساب', wait=3):
+        log('  [signup] register entry not found'); return
+    time.sleep(1)
+    tap(r'User|مستخدم|مريض', wait=1)
+    ns = step('signup_form_top', scroll=3)
+    log('  signup EditTexts:', [(x['text'], x['cx'], x['cy']) for x in ns if 'EditText' in x['cls']])
+    log('  handle label present:', bool(find(r'Handle|اسم المستخدم')))
+    log('  handle hint present:', bool(find(r'ahmed\.pharm')))
+    if fill_field_by_label(r'ahmed\.pharm|Handle|اسم المستخدم', 'qa.handle'):
+        key(111); time.sleep(1)
+        step('signup_handle_filled')
+
+
+def suite_newui():
+    """DM inbox, one thread and the profile Message button on the new build."""
+    if not login_qa():
+        log('!! login failed'); return
+    nav('talk', wait=4); dismiss()
+    ns = step('newui_talk_home')
+    hdr = [x for x in ns if x['click'] and x['cy'] < 320]
+    log('  header clickables:', [(x['text'] or x['desc'], x['cx'], x['cy']) for x in hdr])
+    if hdr:
+        cand = sorted(hdr, key=lambda x: -x['cx'])[0]
+        log('  tapping header rightmost:', cand['cx'], cand['cy'])
+        tapxy(cand['cx'], cand['cy'], wait=3)
+    ns2 = step('newui_after_header_tap')
+    log('  after-tap texts:', ' | '.join(texts(ns2))[:600])
+    rows = [x for x in ns2 if x['click'] and x['cy'] > 300]
+    log('  after-tap clickables:', [(x['text'] or x['desc'], x['cx'], x['cy']) for x in rows][:15])
+    if rows:
+        tapxy(rows[0]['cx'], rows[0]['cy'], wait=3)
+        step('newui_thread')
+        if fill_field_by_label(r'اكتب|Write|Message', 'QA emulator hello'):
+            key(111); time.sleep(1)
+            step('newui_thread_typed')
+    key(4); time.sleep(1)
+    key(4); time.sleep(2)
+    ns3 = dump()
+    author = find(r'QA3|QA Test', ns=ns3)
+    if author:
+        tapxy(author['cx'], author['cy'], wait=4)
+        ns4 = step('newui_profile', scroll=1)
+        log('  profile texts:', ' | '.join(texts(ns4))[:700])
+        if tap(r'Message|رسالة', wait=3):
+            step('newui_profile_message_thread')
+    else:
+        log('  no QA author name on the feed to open a profile from')
+
+
+if SUITE in ('signup',):
+    suite_signup_shot()
+if SUITE in ('newui',):
+    suite_newui()
