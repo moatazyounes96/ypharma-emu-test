@@ -774,7 +774,10 @@ def suite_signup_shot():
     adb('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000')
     adb('shell', 'svc', 'power', 'stayon', 'true')
     if not launch():
-        log('!! launch failed'); return
+        log('!! launch failed')
+        save_logcat('signup_launch_fail')
+        open(OUT + '/ps_launch_fail.txt', 'w').write(adb('shell', 'ps', '-A'))
+        return
     step('signup_login_screen')
     if not tap(r'Create Account|إنشاء حساب', wait=3):
         log('  [signup] register entry not found'); return
