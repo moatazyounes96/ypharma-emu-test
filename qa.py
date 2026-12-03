@@ -1281,7 +1281,8 @@ def suite_newui13():
         log('!! not on home, aborting')
         return
     step('en_home')
-    tapxy(982, 196, wait=4)
+    if not tap(r'^ع$', wait=4):
+        tapxy(982, 196, wait=4)
     time.sleep(3)
     step('ar_home')
     tapxy(540, 2054, wait=3)
