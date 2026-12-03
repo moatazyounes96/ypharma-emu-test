@@ -18,48 +18,6 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Get APK
         run: |
-          curl -fL -o app.apk https://ypharma.kineticegypt.com/releases/ypharma-1081-qa.apk
-          sha256sum app.apk
-      - uses: reactivecircus/android-emulator-runner@v2
-        env:
-          QA_EMAIL: ${{ secrets.QA2_EMAIL }}
-          QA_PW: ${{ secrets.QA2_PW }}
-          SUITE: ${{ github.event.inputs.suite }}
-        with:
-          api-level: 30
-          arch: x86_64
-          target: google_apis
-          profile: pixel_4
-          disable-animations: true
-          script: |
-            adb install -r app.apk
-            echo "SUITE=$SUITE"
-            python3 qa.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: shots-${{ github.event.inputs.suite || 'all' }}
-          path: out
-name: emu
-on:
-  workflow_dispatch:
-    inputs:
-      suite:
-        description: 'search100 | regtalk | settings | all'
-        default: 'all'
-jobs:
-  t:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Get APK
-        run: |
           curl -fL -o app.apk https://ypharma.kineticegypt.com/releases/ypharma-1086-qa.apk
           sha256sum app.apk
       - uses: reactivecircus/android-emulator-runner@v2
