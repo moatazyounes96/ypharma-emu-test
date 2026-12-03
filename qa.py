@@ -953,3 +953,48 @@ def suite_newui6():
 
 if SUITE in ('newui6',):
     suite_newui6()
+
+
+def suite_newui7():
+    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    if not login_qa():
+        log('!! login failed, aborting')
+        return
+    if not ensure():
+        log('!! not on home, aborting')
+        return
+    tapxy(733, 169, wait=3)
+    step('dm_inbox')
+    ns = dump()
+    rows = [x for x in ns if x['click'] and 260 < x['cy'] < 1850 and (x['text'] or x['desc'])]
+    log('  inbox rows:', [(r['cx'], r['cy'], (r['text'] or r['desc'])[:24]) for r in rows][:6])
+    if rows:
+        adb('shell', 'input', 'tap', str(rows[0]['cx']), str(rows[0]['cy']))
+        time.sleep(3)
+        step('dm_thread')
+        f = find(r'Message|اكتب|رسالة')
+        if f:
+            adb('shell', 'input', 'tap', str(f['cx']), str(f['cy']))
+            time.sleep(1.5)
+            typ_slow('hello from qa')
+            time.sleep(1)
+            send = find(r'^Send$|إرسال')
+            if send:
+                adb('shell', 'input', 'tap', str(send['cx']), str(send['cy']))
+                time.sleep(2.5)
+            step('dm_thread_sent')
+        else:
+            log('  [miss] message field on thread')
+    nav('Settings', wait=3)
+    if tap(r'Open account settings|إعدادات الحساب', wait=3):
+        step('account_settings')
+        if tap(r'^Profile$|الملف الشخصي|^My profile$', wait=2.5):
+            step('profile_tab')
+            if tap(r'^Message$|^رسالة$', wait=2.5):
+                step('profile_message')
+    else:
+        log('  [miss] open account settings')
+
+
+if SUITE in ('newui7',):
+    suite_newui7()
