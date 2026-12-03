@@ -67,7 +67,7 @@ def tap(pat, nth=0, wait=1.5):
 def tapxy(x, y, wait=1.5):
     adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(wait)
 
-def tap_scroll(pat, nth=0, wait=1.5, tries=6):
+def tap_scroll(pat, nth=0, wait=1.5, tries=12):
     for _ in range(tries):
         x = find(pat, nth=nth)
         if x:
@@ -693,6 +693,16 @@ def suite_ui1061():
     if tap_scroll(r'^Notifications$', wait=3):
         step('set_notif_guest')
         key(4); time.sleep(2)
+    # Guest community feed: as a guest every post is someone else's, so no
+    # delete affordance may render on any card (52153863 proof).
+    nav('talk', wait=4); dismiss()
+    for tag, sc in (('guest_feed', 1), ('guest_feed_scrolled', 2)):
+        step(tag, scroll=sc)
+        ns = dump()
+        aff = [x for x in ns if re.search(r'\u062d\u0630\u0641|Delete|More options|\u22ee', (x['text'] or '') + ' ' + (x['desc'] or ''))]
+        log('  guest feed delete-affordance [' + tag + ']:', [(x['text'], x['desc']) for x in aff] if aff else 'NONE (correct)')
+        cards = [x for x in ns if x['click'] and (x['text'] or '')][:12]
+        log('  guest feed clickable sample [' + tag + ']:', [(x['text'], x['desc']) for x in cards])
 
 # ---------- main ----------
 adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
