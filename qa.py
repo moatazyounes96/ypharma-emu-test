@@ -394,22 +394,51 @@ def suite_register():
         tap(r'User|مستخدم|مريض', wait=1)
     step('reg_filled', scroll=1)
     log('  fills:', ' '.join('%s %s' % (k, v) for k, v in oks.items()))
+    # v13: phone digits sometimes get appended after verification. Repair before submit.
+    for _fix in range(3):
+        ns_fix = dump()
+        ph = next((x for x in ns_fix if 'EditText' in x['cls'] and (x['text'] or '').isdigit()), None)
+        if ph and ph['text'] == '1000000002':
+            break
+        log('  [phone repair] field =', repr(ph['text'] if ph else None))
+        lab = find(r'Phone number|\u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062a\u0641')
+        if not lab:
+            swipe_up(0.3); time.sleep(0.8)
+            lab = find(r'Phone number|\u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062a\u0641')
+        if not lab:
+            break
+        eds = [x for x in dump() if 'EditText' in x['cls'] and x['cy'] >= lab['cy'] - 30]
+        if not eds:
+            break
+        eds.sort(key=lambda e: abs(e['cy'] - lab['cy']))
+        tapxy(eds[0]['cx'], eds[0]['cy'], wait=1)
+        clear_all(); time.sleep(0.5)
+        still = next((x for x in dump() if 'EditText' in x['cls'] and (x['text'] or '').isdigit()), None)
+        if still:
+            log('  [phone repair] clear left', repr(still['text']))
+        typ_slow('1000000002'); time.sleep(1)
     # submit
     # v10: the submit button ("Create Account"/"إنشاء وتفعيل الحساب") is off-screen below
     # "Remember me" and shares its text with the header tab. Scroll until the SECOND
     # exact match (or a lone match low on the screen) appears, then tap its center.
     key(111); time.sleep(1.5)  # v12: close the keyboard - it covers the submit button
     submitted = False
-    for _ in range(6):
+    for _ in range(10):
         ns_sub = dump()
         btns = [x for x in ns_sub if re.search(r'^(Create Account|إنشاء وتفعيل الحساب)$', x['text'] or '', re.I)]
         if len(btns) >= 2:
             tapxy(btns[-1]['cx'], btns[-1]['cy'], wait=8); submitted = True; break
         if len(btns) == 1 and btns[0]['cy'] > 800:
             tapxy(btns[0]['cx'], btns[0]['cy'], wait=8); submitted = True; break
-        swipe_up(0.45); time.sleep(1.2)
+        swipe_up(0.3); time.sleep(1.2)
     if not submitted:
-        log('!! submit button never found after scrolls')
+        # v13 fallback: the button sits below "Remember me"; tap just under it.
+        rm = find(r'Remember me')
+        if rm:
+            log('  [submit fallback] tapping below Remember me')
+            tapxy(rm['cx'], min(rm['cy'] + 260, 1500), wait=8); submitted = True
+        else:
+            log('!! submit button never found after scrolls')
     # v12: if we are still on the form after the tap, the app rejected the submit -
     # capture the visible error text and the phone field content for diagnosis.
     time.sleep(4)
