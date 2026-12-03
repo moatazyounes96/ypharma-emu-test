@@ -167,16 +167,24 @@ def ensure():
 
 def launch():
     adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
-    for _ in range(30):
+    # v11: first launch after pm clear janks for over a minute on the 2-core
+    # software-GPU runner (observed 3.6-4.1s frames in ui1061); give it 3 minutes
+    # and relaunch if the process died quietly.
+    for i in range(60):
         if find(r'Sign In to ypharma|What are you looking for|Continue as Guest'):
             return True
-        time.sleep(1.5)
+        if i == 30 and PKG not in fg():
+            log('  launch: app process gone at 45s, relaunching')
+            adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
+        time.sleep(3)
     return False
 
 def fresh_guest():
     adb('shell', 'am', 'force-stop', PKG); time.sleep(1)
     adb('shell', 'pm', 'clear', PKG); time.sleep(2)
     if not launch():
+        step('launch_fail')
+        save_logcat('launch_fail')
         return False
     step('login_screen')
     tap(r'Continue as Guest', wait=6)
