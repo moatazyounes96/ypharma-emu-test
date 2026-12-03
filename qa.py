@@ -829,3 +829,20 @@ if SUITE in ('signup',):
     suite_signup_shot()
 if SUITE in ('newui',):
     suite_newui()
+
+_orig_newui = suite_newui
+
+
+def suite_newui2():
+    global QA_EMAIL
+    if not login_qa():
+        log('  login failed - registering a fresh account instead')
+        QA_EMAIL = QA_EMAIL.replace('@', '+n%d@' % int(time.time()), 1)
+        log('  register email:', QA_EMAIL)
+        if not suite_register():
+            log('!! register failed'); return
+    _orig_newui()
+
+
+if SUITE in ('newui2',):
+    suite_newui2()
