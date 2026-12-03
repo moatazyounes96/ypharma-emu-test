@@ -1332,20 +1332,34 @@ def assert_arabic(tag):
         raise SystemExit(1)
     log('  arabic ok at', tag, ':', ' | '.join([(x['text'] or x['desc'])[:18] for x in ar][:6]))
 
+def wait_arabic_app(tries=20):
+    for _ in range(tries):
+        if PKG in fg():
+            return True
+        time.sleep(2)
+    return False
+
 def suite_ardm():
-    """Arabic inbox and thread. The locale is set through the pref, never a toggle tap."""
-    set_arabic()
+    """Arabic inbox and thread. The locale is set through the pref, never a toggle tap.
+    Sign in first in whatever language the app opens with, then switch the pref and
+    relaunch: the login form placeholders are English-only, so signing in after the
+    switch is what failed before."""
     if not login_qa():
         log('!! login failed, aborting'); return
-    if not ensure():
-        log('!! not on home, aborting'); return
+    set_arabic()
+    time.sleep(10)
+    if not wait_arabic_app():
+        log('!! app not in foreground after the language switch'); return
+    time.sleep(6)
     assert_arabic('home')
     step('ar_home')
-    nav('talk', wait=4); dismiss(); time.sleep(2)
+    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    nav('talk', wait=4)
+    time.sleep(3)
+    dismiss()
     assert_arabic('talk')
     step('ar_talk')
-    if not tap(r'^(Chats|\u0627\u0644\u0631\u0633\u0627\u0626\u0644|Messages)$', wait=3):
-        tapxy(733, 169, wait=3)
+    tapxy(733, 169, wait=4)
     time.sleep(3.5)
     assert_arabic('dm_inbox')
     ns = step('ar_dm_inbox')
