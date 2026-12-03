@@ -117,7 +117,7 @@ def guard(fn, name):
         log('!! step failed', name, repr(e))
 
 def keyboard_open():
-    out = sh("dumpsys input_method | grep -c 'mInputShown=true'").strip()
+    out = adb('shell', 'dumpsys', 'input_method', '|', 'grep', '-c', 'mInputShown=true').strip()
     return out != "0"
 
 def dismiss_kb():
@@ -535,6 +535,14 @@ def suite_talk():
     step('talk_home', scroll=2)
     ns = dump()
     log('  talk clickables:', [(x['text'] or x['desc'], x['cx'], x['cy']) for x in ns if x['click']][:40])
+    # 52153863 proof: on the Latest feed, posts by OTHER users must not show
+    # any delete affordance. Dump every node on the feed and grep for one.
+    aff = [x for x in ns if re.search(r'\u062d\u0630\u0641|Delete|More options|\u22ee', (x['text'] or '') + ' ' + (x['desc'] or ''))]
+    log('  latest feed delete-affordance:', [(x['text'], x['desc']) for x in aff] if aff else 'NONE (correct)')
+    step('talk_latest_others', scroll=2)
+    ns2 = dump()
+    aff2 = [x for x in ns2 if re.search(r'\u062d\u0630\u0641|Delete|More options|\u22ee', (x['text'] or '') + ' ' + (x['desc'] or ''))]
+    log('  latest feed delete-affordance scrolled:', [(x['text'], x['desc']) for x in aff2] if aff2 else 'NONE (correct)')
     # create post
     if tap(r'Write experience|اكتب تجربة', wait=3):
         step('talk_compose')
@@ -686,10 +694,12 @@ def suite_ui1061():
         key(4); time.sleep(2)
     # Guest prompt on the two previously bare-failure settings screens.
     nav('Settings', wait=4); dismiss()
+    step('settings_guest_top', scroll=1)
     if tap_scroll(r'Blocked users', wait=3):
         step('set_blocked_guest')
         key(4); time.sleep(2)
     nav('Settings', wait=4); dismiss()
+    step('settings_guest_notif', scroll=1)
     if tap_scroll(r'^Notifications$', wait=3):
         step('set_notif_guest')
         key(4); time.sleep(2)
