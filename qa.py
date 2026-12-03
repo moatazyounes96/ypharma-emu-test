@@ -1305,3 +1305,60 @@ def suite_newui13():
 
 if SUITE in ('newui13',):
     suite_newui13()
+
+def set_arabic():
+    """Arabic without touching the language toggle: write the app's own pref.
+    yp_settings / yp_language = arabic (I18n.kt, object AppSettings)."""
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
+    time.sleep(8)
+    adb('shell', 'am', 'force-stop', PKG); time.sleep(2)
+    xml = ('<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n'
+           '<map>\n    <string name="yp_language">arabic</string>\n</map>\n')
+    with open('/tmp/yp_settings.xml', 'w') as f:
+        f.write(xml)
+    adb('push', '/tmp/yp_settings.xml', '/data/local/tmp/yp_settings.xml')
+    adb('shell', 'run-as', PKG, 'mkdir', '-p', 'shared_prefs')
+    out = adb('shell', 'run-as', PKG, 'cp', '/data/local/tmp/yp_settings.xml', 'shared_prefs/yp_settings.xml')
+    got = adb('shell', 'run-as', PKG, 'cat', 'shared_prefs/yp_settings.xml')
+    log('  prefs written:', ('yp_language' in got), out.strip()[:120])
+
+def assert_arabic(tag):
+    ns = dump()
+    ar = [x for x in ns if re.search(r'[\u0600-\u06FF]', (x['text'] or '') + ' ' + (x['desc'] or ''))]
+    if not ar:
+        log('!! NOT ARABIC at', tag, '- aborting before any capture')
+        shot('locale_check_failed')
+        log('  texts:', ' | '.join(texts(ns))[:400])
+        raise SystemExit(1)
+    log('  arabic ok at', tag, ':', ' | '.join([(x['text'] or x['desc'])[:18] for x in ar][:6]))
+
+def suite_ardm():
+    """Arabic inbox and thread. The locale is set through the pref, never a toggle tap."""
+    set_arabic()
+    if not login_qa():
+        log('!! login failed, aborting'); return
+    if not ensure():
+        log('!! not on home, aborting'); return
+    assert_arabic('home')
+    step('ar_home')
+    nav('talk', wait=4); dismiss(); time.sleep(2)
+    assert_arabic('talk')
+    step('ar_talk')
+    if not tap(r'^(Chats|\u0627\u0644\u0631\u0633\u0627\u0626\u0644|Messages)$', wait=3):
+        tapxy(733, 169, wait=3)
+    time.sleep(3.5)
+    assert_arabic('dm_inbox')
+    ns = step('ar_dm_inbox')
+    rows = [x for x in ns if x['click'] and x['cy'] > 320 and (x['text'] or x['desc'])]
+    log('  inbox clickables:', [(x['text'] or x['desc'])[:24] for x in rows][:10])
+    if rows:
+        adb('shell', 'input', 'tap', str(rows[0]['cx']), str(rows[0]['cy']))
+        time.sleep(4)
+        assert_arabic('dm_thread')
+        step('ar_dm_thread')
+        step('ar_dm_thread_more', scroll=1)
+    else:
+        log('!! no conversation row to open')
+
+if SUITE in ('ardm',):
+    suite_ardm()
