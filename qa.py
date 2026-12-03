@@ -801,7 +801,7 @@ def suite_signup_shot():
         step('signup_handle_filled')
     # The avatar block now sits at the very bottom of the form, above the Create Account button.
     key(111); time.sleep(1)
-    step('signup_form_bottom', scroll=5)
+    step('signup_form_bottom', scroll=9)
 
 
 def suite_newui():
