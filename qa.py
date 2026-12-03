@@ -1065,3 +1065,99 @@ def suite_newui8():
 
 if SUITE in ('newui8',):
     suite_newui8()
+
+
+def suite_newui10():
+    """Talk home frames: bottom bar both states, three feed tabs, hashtag chips,
+    poll card, DM inbox + thread, then the same home in Arabic."""
+    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    if not login_qa():
+        log('!! login failed, aborting')
+        return
+    if not ensure():
+        log('!! not on home, aborting')
+        return
+    step('nav_talk_unselected')
+    nav('talk', wait=5); dismiss()
+    step('talk_for_you')
+    ns = dump()
+    log('  header clickables:', [(c['cx'], c['cy'], (c['text'] or c['desc'])[:20]) for c in ns if c['click'] and c['cy'] < 340][:20])
+    for label, name in ((r'^Following$', 'talk_following'),
+                        (r'^Trending$', 'talk_trending'),
+                        (r'^For you$', 'talk_back_foryou')):
+        if tap(label, wait=5):
+            step(name)
+        else:
+            log('  [miss] feed tab', label)
+    ns = dump()
+    chips = [x for x in ns if re.search(r'#', (x['text'] or '') + ' ' + (x['desc'] or ''))]
+    log('  tag chips:', [(c['cx'], c['cy'], (c['text'] or c['desc'])[:20]) for c in chips][:8])
+    hit = None
+    for c in chips:
+        if re.search(r'صداع|باراسيتامول', (c['text'] or '') + ' ' + (c['desc'] or '')):
+            hit = c
+            break
+    if hit:
+        adb('shell', 'input', 'tap', str(hit['cx']), str(hit['cy']))
+        time.sleep(4)
+        step('talk_tag_filter')
+        if tap(r'^All$|^الكل$', wait=4):
+            step('talk_tag_all')
+    else:
+        log('  [miss] hashtag chip')
+    swipe_up(0.18); time.sleep(1.2)
+    step('talk_poll_card')
+    # DM inbox from the header, skipping the profile avatar
+    nav('talk', wait=4); dismiss()
+    for x, y in ((856, 169), (733, 169)):
+        adb('shell', 'input', 'tap', str(x), str(y))
+        time.sleep(3.5)
+        ns2 = dump()
+        txt = ' | '.join(texts(ns2))[:240]
+        log('  after header tap', x, y, '|', txt)
+        if find(r'Edit account|Verify your account', ns=ns2) or find(r'For you', ns=ns2):
+            key(4); time.sleep(2)
+            continue
+        step('dm_inbox')
+        rows = [x2 for x2 in ns2 if x2['click'] and 260 < x2['cy'] < 1900 and (x2['text'] or x2['desc'])]
+        log('  inbox rows:', [(r['cx'], r['cy'], (r['text'] or r['desc'])[:24]) for r in rows][:6])
+        if rows:
+            adb('shell', 'input', 'tap', str(rows[0]['cx']), str(rows[0]['cy']))
+            time.sleep(3.5)
+            step('dm_thread')
+        break
+    # ---- Arabic pass ----
+    nav('Settings', wait=3.5); dismiss()
+    step('settings_top', scroll=1)
+    for _ in range(6):
+        if find(r'^Language$|^اللغة$'):
+            break
+        swipe_up(0.45); time.sleep(1.2)
+    if tap(r'^Language$|^اللغة$', wait=3):
+        step('settings_language')
+        if tap(r'^العربية$', wait=4):
+            time.sleep(3)
+            step('settings_after_arabic')
+        else:
+            log('  [miss] Arabic option')
+    else:
+        log('  [miss] language row')
+    nav('talk', wait=5); dismiss()
+    step('ar_talk_for_you')
+    ns = dump()
+    log('  ar texts:', ' | '.join(texts(ns))[:500])
+    for label, name in ((r'^تتابعهم$', 'ar_talk_following'),
+                        (r'^الأكثر تفاعلاً$', 'ar_talk_trending'),
+                        (r'^لك$', 'ar_talk_back_foryou')):
+        if tap(label, wait=5):
+            step(name)
+        else:
+            log('  [miss] ar feed tab', label)
+    swipe_up(0.18); time.sleep(1.2)
+    step('ar_talk_poll_card')
+    nav('Medicines', wait=4)
+    step('ar_nav_talk_unselected')
+
+
+if SUITE in ('newui10',):
+    suite_newui10()
