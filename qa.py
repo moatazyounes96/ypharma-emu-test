@@ -1236,3 +1236,37 @@ def suite_newui11():
 
 if SUITE in ('newui11',):
     suite_newui11()
+
+def suite_newui12():
+    """Arabic frames by coordinate: language toggle, three tabs, chips, poll, DM."""
+    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    if not login_qa():
+        log('!! login failed, aborting')
+        return
+    if not ensure():
+        log('!! not on home, aborting')
+        return
+    step('en_home')
+    tapxy(357, 71, wait=4)      # language toggle in the ypharma header
+    time.sleep(3)
+    step('ar_home_unselected')
+    tapxy(540, 2054, wait=3)    # talk in the nav bar
+    time.sleep(2)
+    dismiss()
+    step('ar_talk_lek')
+    for x, name in ((196, 'ar_talk_following'), (327, 'ar_talk_trending'), (65, 'ar_talk_lek_back')):
+        tapxy(x, 114, wait=3)
+        step(name)
+    tapxy(150, 229, wait=3)     # hashtag chip
+    step('ar_talk_tag_filter')
+    tapxy(35, 229, wait=3)      # the "all" chip
+    step('ar_talk_tag_all')
+    swipe_up(0.18); time.sleep(1.2)
+    step('ar_talk_poll_card')
+    adb('shell', 'input', 'tap', '733', '169')
+    time.sleep(3.5)
+    step('ar_dm_inbox')
+
+
+if SUITE in ('newui12',):
+    suite_newui12()
