@@ -846,3 +846,53 @@ def suite_newui2():
 
 if SUITE in ('newui2',):
     suite_newui2()
+
+
+def suite_newui3():
+    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    if not ensure():
+        log('!! not on home, aborting')
+        return
+    ns = dump()
+    cands = [x for x in ns if x['click'] and 120 < x['cy'] < 460 and x['cx'] > 800]
+    log('  header-right candidates:', [(c['cx'], c['cy'], (c['desc'] or c['text'])[:20]) for c in cands][:6])
+    if cands:
+        adb('shell', 'input', 'tap', str(cands[0]['cx']), str(cands[0]['cy']))
+        time.sleep(3)
+    step('dm_inbox')
+    ns = dump()
+    rows = [x for x in ns if x['click'] and 320 < x['cy'] < 1850 and (x['text'] or x['desc'])]
+    log('  inbox rows:', [(r['cx'], r['cy'], (r['text'] or r['desc'])[:24]) for r in rows][:6])
+    if rows:
+        adb('shell', 'input', 'tap', str(rows[0]['cx']), str(rows[0]['cy']))
+        time.sleep(3)
+        step('dm_thread')
+        f = find(r'Message|اكتب|رسالة')
+        if f:
+            adb('shell', 'input', 'tap', str(f['cx']), str(f['cy']))
+            time.sleep(1.5)
+            typ_slow('hello from qa')
+            time.sleep(1)
+            send = find(r'^Send$|إرسال')
+            if send:
+                adb('shell', 'input', 'tap', str(send['cx']), str(send['cy']))
+                time.sleep(2.5)
+            step('dm_thread_sent')
+        else:
+            log('  [miss] message field on thread')
+        key(4); time.sleep(1.5)
+    key(4); time.sleep(1.5)
+    nav('talk', wait=3.5)
+    step('talk_tab')
+    nav('Settings', wait=3)
+    step('settings_tab')
+    if tap_scroll(r'الملف الشخصي|My profile|^Profile$'):
+        step('profile_tab')
+        if tap(r'^Message$|^رسالة$'):
+            step('profile_message')
+    else:
+        log('  [miss] profile entry in settings')
+
+
+if SUITE in ('newui3',):
+    suite_newui3()
