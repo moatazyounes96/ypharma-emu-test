@@ -318,11 +318,12 @@ def suite_register():
     step('reg_login_screen')
     if not tap(r'Create Account|إنشاء حساب جديد', wait=3):
         return False
+    time.sleep(1)
+    tap(r'User|مستخدم|مريض', wait=1)
     step('reg_form_top', scroll=1)
     ns = dump()
     eds = [x for x in ns if 'EditText' in x['cls']]
     log('  register EditTexts:', [(x['text'], x['cx'], x['cy']) for x in eds])
-    tap(r'User|مستخدم|مريض', wait=1)
     # fill in visual order using known labels
     ok_e = fill_field_by_label(r'name@example\.com', QA_EMAIL)
     ok_p = fill_field_by_label(r'^(Password|كلمة المرور)$', QA_PW, nth=0)
