@@ -315,7 +315,17 @@ def fill_field_by_label(labelpat, value, nth=0):
     if not best:
         return False
     tapxy(best['cx'], best['cy'], wait=1)
-    clear_all(); typ_slow(value); time.sleep(1)
+    # v12: clear must be verified - an unverified clear is how "100000000233333"
+    # happened (retry typed over leftover digits and client-side phone validation
+    # then silently rejected the submit).
+    for _c in range(3):
+        clear_all(); time.sleep(0.4)
+        ns_c = dump()
+        cur = next((x for x in ns_c if 'EditText' in x['cls'] and abs(x['cy'] - best['cy']) < 60), None)
+        if cur is None or not (cur['text'] or ''):
+            break
+        tapxy(best['cx'], best['cy'], wait=0.8)
+    typ_slow(value); time.sleep(1)
     return True
 
 def save_logcat(tag):
@@ -388,17 +398,26 @@ def suite_register():
     # v10: the submit button ("Create Account"/"إنشاء وتفعيل الحساب") is off-screen below
     # "Remember me" and shares its text with the header tab. Scroll until the SECOND
     # exact match (or a lone match low on the screen) appears, then tap its center.
+    key(111); time.sleep(1.5)  # v12: close the keyboard - it covers the submit button
     submitted = False
     for _ in range(6):
         ns_sub = dump()
         btns = [x for x in ns_sub if re.search(r'^(Create Account|إنشاء وتفعيل الحساب)$', x['text'] or '', re.I)]
         if len(btns) >= 2:
             tapxy(btns[-1]['cx'], btns[-1]['cy'], wait=8); submitted = True; break
-        if len(btns) == 1 and btns[0]['cy'] > 1800:
+        if len(btns) == 1 and btns[0]['cy'] > 800:
             tapxy(btns[0]['cx'], btns[0]['cy'], wait=8); submitted = True; break
         swipe_up(0.45); time.sleep(1.2)
     if not submitted:
         log('!! submit button never found after scrolls')
+    # v12: if we are still on the form after the tap, the app rejected the submit -
+    # capture the visible error text and the phone field content for diagnosis.
+    time.sleep(4)
+    ns_chk = dump()
+    if find(r'Phone number|رقم الهاتف', ns=ns_chk) and find(r'^(Create Account|إنشاء وتفعيل الحساب)$', ns=ns_chk):
+        phone_ed = [x['text'] for x in ns_chk if 'EditText' in x['cls']]
+        log('!! submit rejected - still on form; field contents:', phone_ed)
+        step('reg_submit_rejected')
     time.sleep(6)
     step('reg_after_submit')
     save_logcat('after_submit')
