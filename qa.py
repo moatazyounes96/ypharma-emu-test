@@ -324,24 +324,38 @@ def suite_register():
     ns = dump()
     eds = [x for x in ns if 'EditText' in x['cls']]
     log('  register EditTexts:', [(x['text'], x['cx'], x['cy']) for x in eds])
-    # fill in visual order using known labels
-    ok_e = fill_field_by_label(r'name@example\.com', QA_EMAIL)
-    ok_p = fill_field_by_label(r'^(Password|كلمة المرور)$', QA_PW, nth=0)
-    ok_c = fill_field_by_label(r'^(Confirm|تأكيد كلمة)', QA_PW, nth=0)
-    key(4); time.sleep(1)
-    swipe_up(0.6); time.sleep(1)
-    ok_na = fill_field_by_label(r'Name in Arabic|الاسم بالعربي', 'QA Test')
-    ok_ne = fill_field_by_label(r'Name in English|الاسم بالإنجليزي', 'QA Test')
-    ok_ph = False
-    for _ in range(5):
-        if find(r'Phone number|رقم الهاتف'):
-            ok_ph = fill_field_by_label(r'Phone number|رقم الهاتف', '1000000002')
-            if ok_ph:
+    # fill each field with locate -> fill -> verify -> retry
+    FIELDS = [(r'name@example\.com', QA_EMAIL, 'email'),
+              (r'^(Password|كلمة المرور)$', QA_PW, 'pw'),
+              (r'^(Confirm|تأكيد كلمة)', QA_PW, 'confirm'),
+              (r'Name in Arabic|الاسم بالعربي', 'QA Test', 'nameAr'),
+              (r'Name in English|الاسم بالإنجليزي', 'QA Test', 'nameEn'),
+              (r'Phone number|رقم الهاتف', '1000000002', 'phone')]
+    oks = {}
+    for lab, val, tag in FIELDS:
+        ok = False
+        for _attempt in range(3):
+            key(4); time.sleep(0.7)
+            for _s in range(4):
+                if find(lab):
+                    break
+                swipe_up(0.25); time.sleep(0.8)
+            if not fill_field_by_label(lab, val):
+                continue
+            key(4); time.sleep(0.6)
+            ns2 = dump()
+            eds2 = [x for x in ns2 if 'EditText' in x['cls']]
+            if val == QA_PW:
+                ok = any(set((x['text'] or '')) <= set('•') and len(x['text'] or '') == len(QA_PW) for x in eds2)
+            else:
+                ok = any((x['text'] or '') == val for x in eds2)
+            if ok:
                 break
-        swipe_up(0.3); time.sleep(1)
+            log('  [verify retry]', tag)
+        oks[tag] = ok
     key(4); time.sleep(1)
     step('reg_filled', scroll=1)
-    log('  fills: email', ok_e, 'pw', ok_p, 'confirm', ok_c, 'nameAr', ok_na, 'nameEn', ok_ne, 'phone', ok_ph)
+    log('  fills:', ' '.join('%s %s' % (k, v) for k, v in oks.items()))
     # submit
     swipe_up(0.6); time.sleep(1)
     if not tap(r'Create Account|إنشاء وتفعيل الحساب', nth=1, wait=8):
