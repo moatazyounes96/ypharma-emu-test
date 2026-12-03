@@ -116,6 +116,23 @@ def guard(fn, name):
     except Exception as e:
         log('!! step failed', name, repr(e))
 
+def keyboard_open():
+    out = sh("dumpsys input_method | grep -c 'mInputShown=true'").strip()
+    return out != "0"
+
+def dismiss_kb():
+    # v14: ESC (111) does NOT close this AOSP keyboard reliably. BACK (4) closes
+    # only the keyboard when it is open, so gate on mInputShown and verify.
+    for _ in range(3):
+        if not keyboard_open(): return True
+        key(4); time.sleep(0.8)
+    if keyboard_open():
+        tapxy(360, 250); time.sleep(0.8)
+    if keyboard_open():
+        log('!! keyboard still open after dismiss attempts')
+        return False
+    return True
+
 def clear_all():
     for _ in range(3):
         key(123)
@@ -417,13 +434,15 @@ def suite_register():
         if still:
             log('  [phone repair] clear left', repr(still['text']))
         typ_slow('1000000002'); time.sleep(1)
+        dismiss_kb()
     # submit
     # v10: the submit button ("Create Account"/"إنشاء وتفعيل الحساب") is off-screen below
     # "Remember me" and shares its text with the header tab. Scroll until the SECOND
     # exact match (or a lone match low on the screen) appears, then tap its center.
-    key(111); time.sleep(1.5)  # v12: close the keyboard - it covers the submit button
+    dismiss_kb(); time.sleep(0.5)  # v14: verified keyboard close
     submitted = False
     for _ in range(10):
+        dismiss_kb()
         ns_sub = dump()
         btns = [x for x in ns_sub if re.search(r'^(Create Account|إنشاء وتفعيل الحساب)$', x['text'] or '', re.I)]
         if len(btns) >= 2:
@@ -435,8 +454,9 @@ def suite_register():
         # v13 fallback: the button sits below "Remember me"; tap just under it.
         rm = find(r'Remember me')
         if rm:
+            dismiss_kb()
             log('  [submit fallback] tapping below Remember me')
-            tapxy(rm['cx'], min(rm['cy'] + 260, 1500), wait=8); submitted = True
+            tapxy(rm['cx'], min(rm['cy'] + 280, 2200), wait=8); submitted = True
         else:
             log('!! submit button never found after scrolls')
     # v12: if we are still on the form after the tap, the app rejected the submit -
