@@ -1347,6 +1347,8 @@ def suite_ardm():
     if not login_qa():
         log('!! login failed, aborting'); return
     set_arabic()
+    time.sleep(3)
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
     time.sleep(10)
     if not wait_arabic_app():
         log('!! app not in foreground after the language switch'); return
@@ -1373,6 +1375,15 @@ def suite_ardm():
         step('ar_dm_thread_more', scroll=1)
     else:
         log('!! no conversation row to open')
+    for _ in range(3):
+        key(4); time.sleep(1.2)
+    for nm in ('Settings', 'Notifications'):
+        nav(nm, wait=4)
+        time.sleep(2)
+        dismiss()
+        assert_arabic(nm)
+        step('ar_' + nm.lower())
+        step('ar_' + nm.lower() + '_more', scroll=1)
 
 if SUITE in ('ardm',):
     suite_ardm()
