@@ -998,3 +998,70 @@ def suite_newui7():
 
 if SUITE in ('newui7',):
     suite_newui7()
+
+
+def suite_newui8():
+    """Frames for the redesigned Talk home: three feed tabs, poll card,
+    hashtag chips, and the bottom bar with Talk selected / not selected,
+    plus the DM inbox and thread."""
+    NAVX.update({'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972})
+    if not login_qa():
+        log('!! login failed, aborting')
+        return
+    if not ensure():
+        log('!! not on home, aborting')
+        return
+    step('nav_talk_unselected')
+    nav('talk', wait=4.5); dismiss()
+    step('talk_for_you')
+    ns = dump()
+    log('  header clickables:', [(c['cx'], c['cy'], (c['text'] or c['desc'])[:20]) for c in ns if c['click'] and c['cy'] < 340][:20])
+    log('  chip texts:', ' | '.join(texts(ns))[:700])
+    for label, name in ((r'^تتابعهم$', 'talk_following'),
+                        (r'^الأكثر تفاعلاً$', 'talk_trending'),
+                        (r'^لك$', 'talk_back_foryou')):
+        if tap(label, wait=4.5):
+            step(name)
+        else:
+            log('  [miss] feed tab', label)
+    # hashtag chip filter
+    ns = dump()
+    tag = [x for x in ns if x['click'] and re.search(r'صداع|باراسيتامول|برد|فيتامين', (x['text'] or '') + ' ' + (x['desc'] or ''))]
+    log('  tag chips:', [(c['cx'], c['cy'], (c['text'] or c['desc'])[:20]) for c in tag][:6])
+    if tag:
+        tapxy(tag[0]['cx'], tag[0]['cy'], wait=4.5)
+        step('talk_tag_filter')
+        if tap(r'^الكل$', wait=4.5):
+            step('talk_tag_all')
+    else:
+        log('  [miss] hashtag chip')
+    # poll card: scroll a little so the whole card is on screen
+    swipe_up(0.18); time.sleep(1.2)
+    step('talk_poll_card')
+    # DM inbox + thread from the header bubble
+    nav('talk', wait=4); dismiss()
+    ns = dump()
+    cands = [x for x in ns if x['click'] and x['cy'] < 340 and x['cx'] > 600]
+    cands.sort(key=lambda x: -x['cx'])
+    log('  dm candidates:', [(c['cx'], c['cy'], (c['text'] or c['desc'])[:18]) for c in cands][:8])
+    for c in cands[:5]:
+        tapxy(c['cx'], c['cy'], wait=3.5)
+        ns2 = dump()
+        still = bool(find(r'الأكثر تفاعلاً', ns=ns2))
+        log('  after header tap', c['cx'], c['cy'], 'feed still there:', still, '|', ' | '.join(texts(ns2))[:220])
+        if not still:
+            step('dm_inbox')
+            ns3 = dump()
+            rows = [x for x in ns3 if x['click'] and 260 < x['cy'] < 1900 and (x['text'] or x['desc'])]
+            log('  inbox rows:', [(r['cx'], r['cy'], (r['text'] or r['desc'])[:24]) for r in rows][:6])
+            if rows:
+                adb('shell', 'input', 'tap', str(rows[0]['cx']), str(rows[0]['cy']))
+                time.sleep(3.5)
+                step('dm_thread')
+            return
+        key(4); time.sleep(2)
+    log('  [miss] dm inbox route')
+
+
+if SUITE in ('newui8',):
+    suite_newui8()
