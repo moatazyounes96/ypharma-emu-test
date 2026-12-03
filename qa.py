@@ -549,20 +549,35 @@ def suite_talk():
         fill_field_by_label(r'Drug name|اسم الدواء', 'Panadol')
         time.sleep(3)
         step('talk_compose_drug')
-        ns = dump()
-        hits = [x for x in ns if x['click'] and x['text'] and re.search('panadol', x['text'], re.I)]
-        if hits:
+        # pick the suggestion, then make sure the dropdown really closed:
+        # an open suggestion list swallows the taps meant for Title/Text.
+        # (exclude EditText: the drug field itself contains 'Panadol')
+        for _pick in range(3):
+            ns = dump()
+            hits = [x for x in ns if x['click'] and 'EditText' not in x['cls']
+                    and x['text'] and re.search('panadol', x['text'], re.I)]
+            if not hits:
+                break
             tapxy(hits[0]['cx'], hits[0]['cy'], wait=2)
-        else:
-            cands = [x for x in ns if x['click'] and x['text'] and 900 < x['cy'] < 1600]
-            if cands:
-                tapxy(cands[0]['cx'], cands[0]['cy'], wait=2)
+            key(4); time.sleep(1)
         fill_field_by_label(r'^Title$|العنوان', 'QA test post')
         fill_field_by_label(r'^Text$|النص', 'QA test post body. Will be removed.')
         key(4); time.sleep(1)
+        # verify the title field really holds the value before submitting
+        ns_v = dump()
+        if not any('EditText' in x['cls'] and (x['text'] or '').find('QA test post') >= 0 for x in ns_v):
+            log('  title empty after fill - retrying')
+            fill_field_by_label(r'^Title$|العنوان', 'QA test post')
+            fill_field_by_label(r'^Text$|النص', 'QA test post body. Will be removed.')
+            key(4); time.sleep(1)
         step('talk_compose_filled')
         tap(r'^Post$|^نشر$', wait=6)
-        time.sleep(4)
+        time.sleep(6)
+        # still on compose? the first Post tap may have hit the dropdown - retry
+        if find(r'Write an experience|اكتب تجربة'):
+            log('  still on compose after Post - retrying tap')
+            tap(r'^Post$|^نشر$', wait=6)
+            time.sleep(6)
         step('talk_after_post', scroll=1)
         log('  post visible:', bool(find(r'QA test post')), ' pending:', bool(find(r'Pending review|قيد المراجعة')))
     # like + comment on own post
