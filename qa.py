@@ -1408,3 +1408,60 @@ def suite_ardm():
 if SUITE in ('ardm',):
     suite_ardm()
 
+
+
+# ---------- suite b105: build-105 regression frames ----------
+def suite_b105():
+    NAVX.update({'Settings': 108, 'Notifications': 324, 'talk': 540, 'Reminders': 756, 'Medicines': 972})
+    if not login_qa():
+        log('!! login failed'); return
+    # 1. Talk: drawn avatars (header/composer/posts), share-a-thought opens composer
+    nav('talk', wait=4); dismiss()
+    step('b105_talk_home', scroll=1)
+    if tap(r'شارك فكرة|Share a thought', wait=3):
+        step('b105_talk_composer_open')
+        key(4); time.sleep(1.5)
+    else:
+        log('  share-a-thought row not found')
+    # 2. Settings: avatar card (drawn, no letter) + plan expiry row; card opens Profile
+    nav('Settings', wait=4); dismiss()
+    step('b105_settings_top', scroll=2)
+    opened = tap(r'حسابي|My account|الملف|Profile', wait=3)
+    if not opened:
+        ns = dump()
+        cands = [x for x in ns if x['click'] and 200 < x['cy'] < 900]
+        log('  settings top clickables:', [(x['text'], x['cx'], x['cy']) for x in cands][:8])
+        if cands:
+            tapxy(cands[0]['cx'], cands[0]['cy'], wait=3)
+            opened = True
+    if opened:
+        step('b105_profile_from_settings', scroll=1)
+        key(4); time.sleep(2)
+    # 3. Support page: InstaPay only, no Patreon
+    nav('Settings', wait=3); dismiss()
+    found = tap(r'دعم التطبيق|SUPPORT THE APP', wait=3)
+    if not found:
+        found = tap_scroll(r'دعم التطبيق|SUPPORT THE APP', wait=3)
+    if found:
+        step('b105_support', scroll=1)
+        ns = dump()
+        bad = [t for t in texts(ns) if 'atreon' in t]
+        log('  patreon mentions on support page:', bad if bad else 'NONE (correct)')
+        log('  instapay present:', bool(find(r'InstaPay|انستاباي|إنستاباي', ns=ns)))
+        key(4); time.sleep(2)
+    else:
+        log('  support card not found')
+    # 4. Notifications: bottom-bar navigation works; update notification opens Updates
+    nav('Medicines', wait=3)
+    nav('Notifications', wait=4); dismiss()
+    step('b105_notifications', scroll=1)
+    if tap(r'تحديث|إصدار|Version|Update', wait=3):
+        step('b105_update_tap')
+        ns = dump()
+        log('  after update tap texts:', ' | '.join(texts(ns))[:300])
+        log('  on updates page:', bool(find(r'Updates|التحديثات|ما الجديد', ns=ns)))
+    else:
+        log('  no update notification row found')
+
+if SUITE in ('b105',):
+    guard(suite_b105, 'b105')
