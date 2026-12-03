@@ -377,9 +377,20 @@ def suite_register():
     step('reg_filled', scroll=1)
     log('  fills:', ' '.join('%s %s' % (k, v) for k, v in oks.items()))
     # submit
-    swipe_up(0.6); time.sleep(1)
-    if not tap(r'Create Account|إنشاء وتفعيل الحساب', nth=1, wait=8):
-        tap(r'إنشاء وتفعيل الحساب|Create Account', wait=8)
+    # v10: the submit button ("Create Account"/"إنشاء وتفعيل الحساب") is off-screen below
+    # "Remember me" and shares its text with the header tab. Scroll until the SECOND
+    # exact match (or a lone match low on the screen) appears, then tap its center.
+    submitted = False
+    for _ in range(6):
+        ns_sub = dump()
+        btns = [x for x in ns_sub if re.search(r'^(Create Account|إنشاء وتفعيل الحساب)$', x['text'] or '', re.I)]
+        if len(btns) >= 2:
+            tapxy(btns[-1]['cx'], btns[-1]['cy'], wait=8); submitted = True; break
+        if len(btns) == 1 and btns[0]['cy'] > 1800:
+            tapxy(btns[0]['cx'], btns[0]['cy'], wait=8); submitted = True; break
+        swipe_up(0.45); time.sleep(1.2)
+    if not submitted:
+        log('!! submit button never found after scrolls')
     time.sleep(6)
     step('reg_after_submit')
     save_logcat('after_submit')
