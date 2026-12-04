@@ -2596,9 +2596,15 @@ def suite_b122():
     # ---- 7. drug detail: Availability and Alternatives in plain words ----
     ns, rows = query_rows('Panadol Extra', 'b122_drug_search')
     if open_first_result('panadolextra'):
-        ns = step('b122_drug_detail', scroll=1)
-        t = ' | '.join(texts(ns))
-        res['drug_detail_opened'] = bool(re.search(r'Augmentin', t, re.I))
+        # the card truncates the title ("Panadol Ext...") and the tiles sit below the fold,
+        # so collect the texts of every scroll step before judging
+        ns = step('b122_drug_detail', scroll=3)
+        seen = []
+        for i in range(4):
+            seen += texts(dump())
+            swipe_up(0.45); time.sleep(1)
+        t = ' | '.join(seen)
+        res['drug_detail_opened'] = bool(re.search(r'Drug details', t, re.I))
         res['drug_availability_tile'] = bool(re.search(r'Availability', t))
         res['drug_avail_worded'] = bool(re.search(r'In stock at \d+ pharmac|Not checked yet|Not in stock at the pharmacies checked', t))
         res['drug_alternatives_tile'] = bool(re.search(r'Alternatives', t))
@@ -2635,7 +2641,12 @@ def suite_b122():
         ns = step('b122_reminder_add', scroll=1)
         flds = [x for x in ns if 'EditText' in x['cls']]
         res['reminder_fields'] = len(flds)
-        box = flds[0] if flds else find(r'Search catalog or enter custom name')
+        scroll_to_top(3); time.sleep(1)
+        ns = dump()
+        flds = [x for x in ns if 'EditText' in x['cls']]
+        box = next((x for x in flds if 'Search catalog' in (x['text'] or x['desc']) or 'custom name' in (x['text'] or x['desc'])), None)
+        if box is None and flds:
+            box = flds[0]
         if box:
             tapxy(box['cx'], box['cy'], wait=2)
         log('  reminder box:', (box['text'] or box['desc'])[:40] if box else None)
@@ -2661,6 +2672,10 @@ def suite_b122():
     log('  language pill:', pill['b'] if pill else None)
     if pill:
         tapxy(pill['cx'], pill['cy'], wait=3)
+        ns_chk = dump()
+        if find(r'What are you looking for'):
+            # the glyph box can be smaller than the touch target: tap the pill's own coordinates
+            tapxy(979, 209, wait=3)
         ns = step('b122_ar_ui')
         t = ' | '.join(texts(ns))
         res['ar_ui_on'] = bool(re.search(r'عن ماذا تبحث|ابحث عن|المبيدات', t))
