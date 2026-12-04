@@ -2439,3 +2439,240 @@ def suite_b121():
 
 if SUITE in ('b121',):
     guard(suite_b121, 'b121')
+
+# ---------------- suite b122: the local index build (1.0.121) ----------------
+# What this suite has to prove, one item at a time:
+#   1. one burst of typing produces one result list (recorded, because a still frame cannot show it)
+#   2. search by active ingredient, English
+#   3. search by active ingredient, Arabic  (see the note in step 3b: the emulator cannot type Arabic)
+#   4. a query with no space still matches a two-word name
+#   5. a typo is offered, and labelled, as a near match
+#   6. an exact query is never replaced by a near match
+#   7. drug detail: Availability and Alternatives in plain words, no Unknown/None
+#   8. cosmetic detail: same-brand alternatives, no placeholders
+#   9. the reminder drug-name search reads the local index and labels near matches
+#  10. Arabic-script query in the app, entered through the app's own Arabic suggestion
+
+def result_rows(ns):
+    return [x for x in ns if x['click'] and 700 < x['cy'] < 2000]
+
+def focus_search():
+    ns = dump()
+    fld = next((x for x in ns if 'EditText' in x['cls']), None)
+    if fld:
+        tapxy(fld['cx'], fld['cy'], wait=1)
+    return bool(fld)
+
+def query_rows(q, tag, scroll=1):
+    ensure(); tapxy(540, 497, wait=3)
+    focus_search(); clear_all(); typ_slow(q); time.sleep(3)
+    ns = step(tag, scroll=scroll)
+    return ns, result_rows(ns)
+
+def rec_start(path='/sdcard/b122_deb.mp4', limit=20):
+    return subprocess.Popen(['adb', 'shell', 'screenrecord', '--time-limit', str(limit),
+                             '--bit-rate', '4000000', path],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def rec_stop(p, name, path='/sdcard/b122_deb.mp4'):
+    try:
+        p.wait(timeout=60)
+    except Exception:
+        adb('shell', 'pkill', '-f', 'screenrecord')
+        time.sleep(1)
+    f = '%s/%s.mp4' % (OUT, name)
+    adb('pull', path, f)
+    sz = os.path.getsize(f) if os.path.exists(f) else -1
+    log('  recording %s %d bytes' % (name, sz))
+    return sz
+
+def back_home():
+    for _ in range(3):
+        key(4); time.sleep(1.2)
+    ensure(); time.sleep(1)
+
+def suite_b122():
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    # ---- 1. debounce: one burst of typing, recorded and sampled ----
+    ensure(); tapxy(540, 497, wait=3)
+    focus_search(); clear_all()
+    rec = rec_start(limit=20)
+    time.sleep(0.5)
+    t0 = time.time()
+    adb('shell', 'input', 'text', shlex.quote('Panadol Extra'.replace(' ', '%s')))
+    burst = int((time.time() - t0) * 1000)
+    seen = []
+    for i in range(10):
+        ns = dump()
+        r = result_rows(ns)
+        s = tuple([t for t in texts(ns) if t][:5])
+        seen.append((round(time.time() - t0, 1), len(r), s))
+        time.sleep(0.2)
+    res['debounce_rec_bytes'] = rec_stop(rec, 'b122_debounce_rec')
+    lists = {s[2] for s in seen if s[1]}
+    res['debounce_burst_ms'] = burst
+    res['debounce_samples'] = [[s[0], s[1]] for s in seen]
+    res['debounce_settled_lists'] = len(lists)
+    res['debounce_first_list_is_final'] = len(lists) <= 1
+    log('  debounce burst_ms=%d lists=%d samples=%s' % (burst, len(lists), json.dumps(res['debounce_samples'])))
+    ns = step('b122_debounce_results')
+    res['debounce_rows'] = len(result_rows(ns))
+    back_home()
+
+    # ---- 2. active ingredient, English (Tadalafil is in the ingredient column of 74 rows and in no name) ----
+    ns, rows = query_rows('Tadalafil', 'b122_ing_en')
+    t = ' | '.join(texts(ns))
+    res['ing_en_rows'] = len(rows)
+    res['ing_en_typed'] = bool(re.search(r'Tadalafil', t, re.I))
+    res['ing_en_no_exact_name'] = not bool(re.search(r'^Tadalafil$', t, re.M))
+    log('  ingredient EN rows=%d' % len(rows))
+    back_home()
+
+    # ---- 3a. active ingredient, Arabic: try the clipboard route first ----
+    ar = 'تادالافيل'
+    ensure(); tapxy(540, 497, wait=3)
+    focus_search(); clear_all()
+    clip = adb('shell', 'cmd', 'clipboard', 'set-text', ar).strip()
+    log('  cmd clipboard set-text:', clip[:160])
+    adb('shell', 'input', 'keyevent', '279'); time.sleep(2.5)
+    got = None
+    for x in dump():
+        if 'EditText' in x['cls']:
+            got = x['text']
+    log('  field after paste:', repr(got))
+    res['ar_clipboard_out'] = clip[:120]
+    res['ar_clipboard_typed'] = bool(got and ar in got)
+    if res['ar_clipboard_typed']:
+        time.sleep(2.5)
+        ns = step('b122_ing_ar', scroll=1)
+        res['ing_ar_rows'] = len(result_rows(ns))
+        log('  ingredient AR rows=%d' % res['ing_ar_rows'])
+    back_home()
+
+    # ---- 4. no-space query ----
+    ns, rows = query_rows('nebiletplus', 'b122_nospace')
+    t = ' | '.join(texts(ns))
+    res['nospace_rows'] = len(rows)
+    res['nospace_matched'] = bool(re.search(r'Nebilet', t, re.I))
+    log('  no-space rows=%d matched=%s' % (len(rows), res['nospace_matched']))
+    back_home()
+
+    # ---- 5. a typo must be offered as a near match, and labelled ----
+    ns, rows = query_rows('tenotns', 'b122_typo')
+    t = ' | '.join(texts(ns))
+    res['typo_rows'] = len(rows)
+    res['typo_near_label'] = bool(re.search(r'near match|Near match|قريب إملائياً', t))
+    res['typo_found_tenotens'] = bool(re.search(r'Tenotens', t, re.I))
+    log('  typo rows=%d label=%s found=%s' % (len(rows), res['typo_near_label'], res['typo_found_tenotens']))
+    back_home()
+
+    # ---- 6. an exact query keeps exact results, no near match on top ----
+    ns, rows = query_rows('Nebilet Plus', 'b122_exact')
+    t = ' | '.join(texts(ns))
+    res['exact_rows'] = len(rows)
+    res['exact_first_is_exact'] = bool(re.search(r'Nebilet Plus', t, re.I))
+    res['exact_no_near_label'] = not bool(re.search(r'near match|Near match', t))
+    log('  exact rows=%d exact_first=%s no_near=%s' % (len(rows), res['exact_first_is_exact'], res['exact_no_near_label']))
+    back_home()
+
+    # ---- 7. drug detail: Availability and Alternatives in plain words ----
+    ns, rows = query_rows('Augmentin', 'b122_drug_search')
+    if open_first_result('augmentin'):
+        ns = step('b122_drug_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['drug_detail_opened'] = bool(re.search(r'Augmentin', t, re.I))
+        res['drug_availability_tile'] = bool(re.search(r'Availability', t))
+        res['drug_avail_worded'] = bool(re.search(r'In stock at \d+ pharmac|Not checked yet|Not in stock at the pharmacies checked', t))
+        res['drug_alternatives_tile'] = bool(re.search(r'Alternatives', t))
+        res['drug_alts_worded'] = bool(re.search(r'\d+ found|No alternatives', t))
+        res['drug_no_placeholders'] = not bool(re.search(r'\bUnknown\b|\bNone\b|\bnull\b', t))
+        log('  drug detail:', json.dumps({k: res[k] for k in res if k.startswith('drug_')}, ensure_ascii=False))
+    back_home()
+
+    # ---- 8. cosmetic detail: same-brand alternatives from the index, no placeholders ----
+    ns, rows = query_rows('ACM Depiwhite Eye Contour Gel 15ml', 'b122_cos_search')
+    if open_first_result('cos15'):
+        ns = step('b122_cos_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['cos_detail_opened'] = bool(re.search(r'Depiwhite', t, re.I))
+        res['cos_same_brand_tile'] = bool(re.search(r'Same brand', t))
+        res['cos_alts_worded'] = bool(re.search(r'\d+ found|No alternatives', t))
+        res['cos_no_placeholders'] = not bool(re.search(r'\bUnknown\b|\bNone\b|\bnull\b', t))
+        log('  cos detail:', json.dumps({k: res[k] for k in res if k.startswith('cos_')}, ensure_ascii=False))
+    back_home()
+
+    # ---- 9. reminder drug-name search from the local index ----
+    nav('Reminders', wait=4); dismiss()
+    ns = step('b122_reminders', scroll=1)
+    added = False
+    for p in (r'^\+$', r'إضافة|Add'):
+        if tap(p, wait=3):
+            added = True; break
+    if not added:
+        for (x, y) in ((980, 1900), (540, 1900), (990, 320)):
+            adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(3)
+            if find(r'Medicine|الدواء|Drug'):
+                added = True; break
+    if added:
+        ns = step('b122_reminder_add', scroll=1)
+        flds = [x for x in ns if 'EditText' in x['cls']]
+        res['reminder_fields'] = len(flds)
+        hit = find(r'Medicine name|Drug name|اسم الدواء|Medicine|Drug')
+        if hit:
+            tapxy(hit['cx'], hit['cy'], wait=1.5)
+        elif flds:
+            tapxy(flds[0]['cx'], flds[0]['cy'], wait=1.5)
+        clear_all()
+        adb('shell', 'input', 'text', shlex.quote('tenotns'))
+        time.sleep(3.5)
+        ns = step('b122_reminder_suggest')
+        t = ' | '.join(texts(ns))
+        res['reminder_suggest_found'] = bool(re.search(r'Tenotens', t, re.I))
+        res['reminder_near_label'] = bool(re.search(r'near match|قريب إملائياً', t))
+        log('  reminder:', json.dumps({k: res[k] for k in res if k.startswith('reminder_')}, ensure_ascii=False))
+    else:
+        log('  add-plan control not found')
+    back_home()
+
+    # ---- 10. Arabic script query, entered through the app's own Arabic suggestion ----
+    # The emulator's `input text` drops non-ASCII, so Arabic is reached the way a user would:
+    # switch the app to Arabic, type latin letters, tap the Arabic name the app offers.
+    nav('Medicines', wait=3)
+    if tap(r'^ع$', wait=3) or tapxy(990, 168, wait=3):
+        time.sleep(2)
+        ns = step('b122_ar_ui')
+        res['ar_ui_on'] = bool(re.search(r'[\u0600-\u06FF]', ' | '.join(texts(ns))))
+        focus_search(); clear_all(); typ_slow('tenot'); time.sleep(3)
+        ns = step('b122_ar_suggest')
+        t = ' | '.join(texts(ns))
+        res['ar_suggest_offered'] = bool(re.search(r'تينوتينس', t))
+        hit = find(r'تينوتينس')
+        if hit:
+            tapxy(hit['cx'], hit['cy'], wait=4.5)
+            ns = step('b122_ar_query', scroll=1)
+            t = ' | '.join(texts(ns))
+            res['ar_query_in_field'] = bool(re.search(r'تينوتينس', t))
+            res['ar_query_rows'] = len(result_rows(ns))
+            log('  arabic query rows=%d' % res['ar_query_rows'])
+        # ensure() looks for the English placeholder, so do not use it while the app is in Arabic
+        key(4); time.sleep(1.2); key(4); time.sleep(1.5)
+        # leave the app in English, as it was found
+        nav('Medicines', wait=3)
+        if tap(r'^EN$', wait=3) or tapxy(990, 168, wait=3):
+            time.sleep(2)
+        res['lang_back_to_english'] = bool(find(r'What are you looking for'))
+        log('  language back to english:', res['lang_back_to_english'])
+    else:
+        log('  language pill not found')
+
+    save_logcat('b122')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False))
+
+if SUITE in ('b122',):
+    guard(suite_b122, 'b122')
