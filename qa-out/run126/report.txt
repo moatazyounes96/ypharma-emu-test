@@ -1,0 +1,48 @@
+DONE
+SHOT 01_qa_login_screen 734397 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'ACM Depiwhite Eye Contour Gel 15ml' wanted 'ACM Depiwhite Eye Contour Gel 15ml'
+  typed ok: True ACM Depiwhite Eye Contour Gel 15ml
+  typed query: True
+SHOT 02_b121_cos_detail 209506 bytes
+== b121_cos_detail (out/02_b121_cos_detail.png)
+   texts: Back | Drug details | ع | Save drug | COSMETIC | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Set price: 399 EGP | About | This gel attenuates the dark circles around the eyes thanks to its lightening action while reducing puffiness. Dépiwhite gel counters the effects of the main factors responsible for the formation of dark circles and puffiness around the eyes by activating micro-circulation. | Pharmacy prices | Same brand | 2 found | Availability | In prices | Remind me | Set reminder
+SHOT 03_b121_cos_detail_scroll1 209506 bytes
+   scroll1 texts: Back | Drug details | ع | Save drug | COSMETIC | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Set price: 399 EGP | About | This gel attenuates the dark circles around the eyes thanks to its lightening action while reducing puffiness. Dépiwhite gel counters the effects of the main factors responsible for the formation of dark circles and puffiness around the eyes by activating micro-circulation. | Pharmacy prices | Same brand | 2 found | Availability | In prices | Remind me | Set reminder
+  sheet b121_cos_prices ready after 0 polls
+SHOT 04_b121_cos_prices 150029 bytes
+== b121_cos_prices (out/04_b121_cos_prices.png)
+   texts: Prices | Close | Average price | 448 EGP | from 3 pharmacies, same pack 15ml | Checked: just now | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | Out of stock now | Open product page | 339.15 EGP | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP
+SHOT 05_b121_cos_prices_scroll1 164829 bytes
+   scroll1 texts: Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | Out of stock now | Open product page | 339.15 EGP | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | ACM DEPIWHITE EYE CONTOUR GEL 15ML | Pack: 15ml | 420 EGP | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+SHOT 06_b121_cos_prices_scroll2 164829 bytes
+   scroll2 texts: Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | Out of stock now | Open product page | 339.15 EGP | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | ACM DEPIWHITE EYE CONTOUR GEL 15ML | Pack: 15ml | 420 EGP | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+  logcat b121: 39594 lines, 1572 fatal-ish
+  LC 12-04 17:04:15.248   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 17:04:15.319   288   288 I AndroidRuntime: Using default boot image
+  LC 12-04 17:04:15.319   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 17:04:15.365   289   289 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 17:04:15.411   289   289 I AndroidRuntime: Using default boot image
+  LC 12-04 17:04:15.411   289   289 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 17:04:40.006   859   859 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 17:04:40.161   866   866 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 17:05:56.254  5946  5946 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 17:05:56.258  5946  5946 D AndroidRuntime: Shutting down VM
+  LC 12-04 17:05:56.722  5959  5959 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 17:05:56.723  5959  5959 I AndroidRuntime: Using default boot image
+  LC 12-04 17:05:56.724  5959  5959 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 17:05:56.782  5959  5959 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 17:05:56.786  5959  5959 D AndroidRuntime: Shutting down VM
+  LC 12-04 17:05:57.248  5972  5972 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 17:05:57.261  5972  5972 I AndroidRuntime: Using default boot image
+  LC 12-04 17:05:57.261  5972  5972 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 17:05:57.320  5972  5972 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 17:05:57.324  5972  5972 D AndroidRuntime: Shutting down VM
+  LC 12-04 17:05:57.785  5985  5985 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 17:05:57.787  5985  5985 I AndroidRuntime: Using default boot image
+  LC 12-04 17:05:57.787  5985  5985 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 17:05:57.847  5985  5985 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 17:05:57.852  5985  5985 D AndroidRuntime: Shutting down VM
+  SUMMARY {"name": true, "average_card": true, "no_average_card": false, "same_pack_count": true, "per_source_rows": true, "sources_note": false}
