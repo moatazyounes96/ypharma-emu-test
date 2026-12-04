@@ -736,6 +736,64 @@ def suite_ui1061():
         cards = [x for x in ns if x['click'] and (x['text'] or '')][:12]
         log('  guest feed clickable sample [' + tag + ']:', [(x['text'], x['desc']) for x in cards])
 
+def walk_b110(tag):
+    """One pass over every screen and control. Prints the visible texts of each
+    screen so a defect can be pinned to a label, not only to a picture."""
+    p = lambda n: 'w_%s_%s' % (tag, n)
+    bar_tap('Medicines', wait=4); dismiss()
+    step(p('home'))
+    # search -> results -> detail
+    if tap(r'What are you looking for|Trade name', wait=2):
+        type_instant('panadol'); time.sleep(4)
+        step(p('search_results'), scroll=1)
+        if open_first_result('panadol'):
+            step(p('detail'), scroll=1)
+            key(4); time.sleep(2)
+    dismiss_kb()
+    key(4); time.sleep(2)
+    # the four EDA categories
+    for pat, nm in ((r'Human Medications', 'cat_human'), (r'Cosmetics & Personal', 'cat_cosmetics'),
+                    (r'Biocides', 'cat_biocides'), (r'Biological Products', 'cat_biological')):
+        bar_tap('Medicines', wait=4)
+        if tap_scroll(pat, wait=5):
+            step(p(nm), scroll=1)
+            key(4); time.sleep(2)
+    # quick tools
+    for pat, nm in ((r'Dose calc', 'tool_dose'), (r'Interactions', 'tool_interactions')):
+        bar_tap('Medicines', wait=3)
+        if tap_scroll(pat, wait=4):
+            step(p(nm), scroll=1)
+            key(4); time.sleep(2)
+    # every other tab
+    for tab, nm in (('Reminders', 'reminders'), ('talk', 'talk'), ('Notifications', 'notifications')):
+        bar_tap(tab, wait=5); dismiss()
+        step(p(nm), scroll=1)
+    # settings and the account screen behind it
+    bar_tap('Settings', wait=5); dismiss()
+    step(p('settings'), scroll=2)
+    if tap_scroll(r'^(Account|Profile|My account|\u062d\u0633\u0627\u0628\u064a)$', wait=4):
+        step(p('account'), scroll=1)
+        key(4); time.sleep(2)
+    bar_tap('Medicines', wait=3)
+
+def suite_b110():
+    """Full sweep: every screen and control at four representative theme combinations."""
+    if not launch():
+        log('!! launch failed'); return
+    step('b110_login')
+    if not login_qa():
+        log('!! login failed'); return
+    time.sleep(3)
+    THEMES = [(0, 0, 0, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 0, 0)]
+    for (st, md, bg, ac) in THEMES:
+        tag = 'st%d_m%d_bg%d' % (st, md, bg)
+        if not set_appearance(st, md, bg, ac):
+            log('!! prefs not written for', tag); continue
+        relaunch(wait=9)
+        log('-- sweep', tag)
+        walk_b110(tag)
+    save_logcat('b110')
+
 # ---------- main ----------
 adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
 
@@ -1736,7 +1794,7 @@ if SUITE in ('b107',):
 BAR_PATS = {
     'Medicines': r'^(Medicines|\u0627\u0644\u0623\u062f\u0648\u064a\u0629)$',
     'Reminders': r'^(Reminders|\u0627\u0644\u062a\u0646\u0628\u064a\u0647\u0627\u062a)$',
-    'talk': r'^talk$',
+    'talk': r'^(talk|Talk|\u062a\u0648\u0643)$',
     'Notifications': r'^(Notifications|\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a)$',
     'Settings': r'^(Settings|\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a)$',
 }
@@ -1891,6 +1949,9 @@ def suite_b109():
         bar_tap('Medicines', wait=3)
     log('  theme matrix done:', len(MATRIX))
     save_logcat('b109')
+
+if SUITE in ('b110',):
+    guard(suite_b110, 'b110')
 
 if SUITE in ('b109',):
     guard(suite_b109, 'b109')
