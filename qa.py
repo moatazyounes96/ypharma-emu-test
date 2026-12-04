@@ -213,12 +213,17 @@ def ensure():
     return home()
 
 def launch():
+    # A suite that leaves the app in Arabic used to make the next suite's launch
+    # time out, because the home screen then reads Arabic and this check only knew
+    # the English strings. Force-stop first so every suite starts from a clean
+    # process, and accept the Arabic home, sign-in and guest strings.
+    adb('shell', 'am', 'force-stop', PKG); time.sleep(1)
     adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
     # v11: first launch after pm clear janks for over a minute on the 2-core
     # software-GPU runner (observed 3.6-4.1s frames in ui1061); give it 3 minutes
     # and relaunch if the process died quietly.
     for i in range(60):
-        if find(r'Sign In to ypharma|What are you looking for|Continue as Guest'):
+        if find(r'Sign In to ypharma|What are you looking for|Continue as Guest|عن ماذا تبحث|الأقسام المعتمدة|متابعة كزائر|تسجيل الدخول'):
             return True
         if i == 30 and PKG not in fg():
             log('  launch: app process gone at 45s, relaunching')
@@ -2789,7 +2794,7 @@ def suite_b123():
     save_logcat('b123')
     log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:2000])
 
-if SUITE in ('b123', 'b122b123', 'b122b123b124'):
+if SUITE in ('b123', 'b122b123', 'b122b123b124', 'b123b124'):
     guard(suite_b123, 'b123')
 
 # ---------------- suite b124: the 2026-12-04 items ----------------
@@ -2834,5 +2839,5 @@ def suite_b124():
     save_logcat('b124')
     log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:2000])
 
-if SUITE in ('b124', 'b122b123b124'):
+if SUITE in ('b124', 'b122b123b124', 'b123b124'):
     guard(suite_b124, 'b124')
