@@ -1,0 +1,87 @@
+DONE
+SHOT 01_qa_login_screen 719546 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  [result tap did not open] b123_cos1 |  |  |  |  |  |  |  |  |  |  | ع | ACM Depiwhite Eye Contour Gel 15ml |  |  |  |  | ACM Depiwhite Eye Contour Gel 15ml | 
+  [result tap did not open] b123_cos1 |  |  |  |  |  |  |  |  |  |  | ع | ACM Depiwhite Eye Contour Gel 15ml |  |  |  |  | ACM Depiwhite Eye Contour Gel 15ml | 
+SHOT 02_b123_cos2_sheet 181746 bytes
+== b123_cos2_sheet: Prices | Close | No average | The name does not state a pack size, so prices of different sizes are not averaged. Each pharmacy's own size is below. | Checked: 33 min ago | Chefaa | ACM | Depiwhite Advanced Cream | 40ml | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP
+SHOT 03_b123_cos2_tapped 178712 bytes
+SHOT 04_b123_cos2_during 178712 bytes
+== b123_cos2_during: Prices | Close | Open product page | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP | Drug Eye | DEPIWHITE ADVANCED CREAM 40ML | Pack: 40ml | From the check just now | 549 EGP | 11 pharmacies | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+SHOT 05_b123_cos2_after 178798 bytes
+== b123_cos2_after: Prices | Close | Open product page | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP | Drug Eye | DEPIWHITE ADVANCED CREAM 40ML | Pack: 40ml | From the check just now | 549 EGP | 11 pharmacies | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+  cos2: {"cos2_before": "Prices | Close | No average | The name does not state a pack size, so prices of different sizes are not averaged. Each pharmacy's own size is below. | Checked: 33 min ago | Chefaa | ACM | Depiwhite Advanced Cream | 40ml | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhit", "cos2_after": "Prices | Close | Open product page | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP | Drug Eye | DE
+  logcat b123: 39070 lines, 1289 fatal-ish
+  LC 12-04 19:57:54.803   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 19:57:54.874   286   286 I AndroidRuntime: Using default boot image
+  LC 12-04 19:57:54.874   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 19:57:55.449   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 19:57:55.654   288   288 I AndroidRuntime: Using default boot image
+  LC 12-04 19:57:55.654   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 19:58:03.688   856   856 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 19:58:03.797   867   867 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 20:01:28.271  8637  8637 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:01:29.994  8650  8650 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:01:29.995  8650  8650 I AndroidRuntime: Using default boot image
+  LC 12-04 20:01:29.996  8650  8650 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:01:30.066  8650  8650 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 20:01:31.089  8650  8650 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:01:31.588  8669  8669 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:01:31.590  8669  8669 I AndroidRuntime: Using default boot image
+  LC 12-04 20:01:31.590  8669  8669 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:01:31.657  8669  8669 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 20:01:31.673  8669  8669 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:01:33.306  8682  8682 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:01:33.308  8682  8682 I AndroidRuntime: Using default boot image
+  LC 12-04 20:01:33.308  8682  8682 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:01:33.375  8682  8682 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 20:01:34.399  8682  8682 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:01:34.884  8701  8701 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  SUMMARY {"cos2_before": "Prices | Close | No average | The name does not state a pack size, so prices of different sizes are not averaged. Each pharmacy's own size is below. | Checked: 33 min ago | Chefaa | ACM | Depiwhite Advanced Cream | 40ml | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhit", "cos2_after": "Prices | Close | Open product page | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP | Drug Eye | DEPIWHITE ADVANCED CREAM 40ML | Pack: 40ml | From the check just now | 549 EGP | 11 pharmacies | Update price | Prices from Chefaa, Bloom", "cos2_after_has_price": true, "cos2_after_failed": false}
+SHOT 06_qa_login_screen 192686 bytes
+== qa_login_screen (out/06_qa_login_screen.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | RECENT SEARCHES | Clear | Depiwhite Advanced Cream | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  already signed in
+  [result tap did not open] b124_drug |  |  |  |  |  |  |  |  |  |  | ع | Ibuprofen |  |  |  |  | Ibuprofen |  | Ibuprofen |  | Ibuprofen |  | Ibuprofen |  | Ib
+  [result tap did not open] b124_drug |  |  |  |  |  |  |  |  |  |  | ع | Ibuprofen |  |  |  |  | Ibuprofen |  | Ibuprofen |  | Ibuprofen |  | Ibuprofen |  | Ib
+  [result tap did not open] b124_bio |  |  |  |  |  |  |  |  |  |  | ع | Ozempic |  |  |  |  | Ozempic |  | Ozempic |  | Ozempic |  | Ozempic |  | Ozempic |  |
+  [result tap did not open] b124_bio |  |  |  |  |  |  |  |  |  |  | ع | Ozempic |  |  |  |  | Ozempic |  | Ozempic |  | Ozempic |  | Ozempic |  | Ozempic |  |
+SHOT 07_b124_badge_talk 256991 bytes
+== b124_badge_talk (out/07_b124_badge_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | User | User · 3h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | User · 4h ago | QA plain post no tag will be removed | 0 | 0 | 0 | User | User · 4h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Dr. Samar Mohamed | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 08_b124_badge_talk_scroll1 252635 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | 0 | 0 | 0 | User | User · 4h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Dr. Samar Mohamed | Pharmacist · 5h ago | بجرب | 1 | 0 | 0 | User | User · 5h ago | QA plain post no tag will be removed | 0 | 0 | 0 | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 09_b124_badge_settings 198778 bytes
+== b124_badge_settings (out/09_b124_badge_settings.png)
+   texts: Settings | moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | Verified account | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 10_b124_badge_settings_scroll1 172178 bytes
+   scroll1 texts: Settings | moatazyounes96+ypqa3@gmail.com | Verified account | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  logcat b124: 39747 lines, 1212 fatal-ish
+  LC 12-04 19:57:54.803   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 19:57:54.874   286   286 I AndroidRuntime: Using default boot image
+  LC 12-04 19:57:54.874   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 19:57:55.449   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 19:57:55.654   288   288 I AndroidRuntime: Using default boot image
+  LC 12-04 19:57:55.654   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 19:58:03.688   856   856 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 19:58:03.797   867   867 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 20:05:52.999 12651 12651 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:05:53.066 12651 12651 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 20:05:54.088 12651 12651 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:06:08.797 12675 12675 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:06:08.799 12675 12675 I AndroidRuntime: Using default boot image
+  LC 12-04 20:06:08.799 12675 12675 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:06:08.871 12675 12675 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 20:06:09.896 12675 12675 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:06:10.630 12697 12697 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:06:10.632 12697 12697 I AndroidRuntime: Using default boot image
+  LC 12-04 20:06:10.632 12697 12697 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:06:10.701 12697 12697 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 20:06:10.705 12697 12697 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:06:12.383 12710 12710 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:06:12.384 12710 12710 I AndroidRuntime: Using default boot image
+  LC 12-04 20:06:12.385 12710 12710 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:06:12.453 12710 12710 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  SUMMARY {}
