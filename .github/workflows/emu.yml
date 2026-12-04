@@ -38,7 +38,7 @@ jobs:
           ls -l app.apk && sha256sum app.apk
       - uses: reactivecircus/android-emulator-runner@v2
         env:
-          QA_EMAIL: ${{ secrets.QA2_EMAIL }}
+          QA_EMAIL: moatazyounes96+ypqa3@gmail.com
           QA_PW: ${{ secrets.QA2_PW }}
           SUITE: ${{ github.event.inputs.suite }}
           APK_URL: ${{ github.event.inputs.apk }}
