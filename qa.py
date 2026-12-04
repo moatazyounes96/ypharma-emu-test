@@ -9,6 +9,13 @@ QA_EMAIL = os.environ.get('QA_EMAIL', '')
 QA_PW = os.environ.get('QA_PW', '')
 OTP_URL = 'https://ypharma.kineticegypt.com/qa-otp.txt'
 REP = open(OUT + '/report.txt', 'w')
+try:
+    _vp = subprocess.run(['adb', 'shell', 'dumpsys', 'package', PKG], capture_output=True).stdout.decode('utf8', 'ignore')
+    import re as _re
+    _m = _re.search(r'versionCode=(\d+)', _vp); _n = _re.search(r'versionName=([^\s]+)', _vp)
+    print('APP versionCode=%s versionName=%s' % (_m.group(1) if _m else '?', _n.group(1) if _n else '?'), flush=True)
+except Exception as _e:
+    print('APP version unknown', _e, flush=True)
 
 def log(*a):
     s = ' '.join(str(x) for x in a)
@@ -1438,6 +1445,10 @@ def suite_b105():
     step('b105_settings_top', scroll=2)
     ns0 = dump()
     log('  tier row present:', bool(find(r'Free \(50\)|PRO|منتهي|expires|Expires|ينتهي', ns=ns0)))
+    # the account card sits at the very top; scroll back up before tapping it
+    for _ in range(3):
+        adb('shell', 'input', 'swipe', '540', '700', '540', '1900', '250'); time.sleep(0.8)
+    time.sleep(1)
     opened = tap(r'حسابي|My account|الملف|Profile|Dr\. QA Test|moatazyounes96', wait=3)
     if not opened:
         tapxy(540, 470, wait=3)
@@ -1448,6 +1459,8 @@ def suite_b105():
         key(4); time.sleep(2)
     # 3. Support page: InstaPay only, no Patreon
     navtxt(BAR_SETTINGS); dismiss()
+    for _ in range(3):
+        adb('shell', 'input', 'swipe', '540', '700', '540', '1900', '250'); time.sleep(0.8)
     found = tap(r'دعم التطبيق|SUPPORT THE APP', wait=3)
     if not found:
         found = tap_scroll(r'دعم التطبيق|SUPPORT THE APP|فتح صفحة الدعم|Open support page', wait=3)
