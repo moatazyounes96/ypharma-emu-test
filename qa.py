@@ -1439,9 +1439,14 @@ def set_arabic():
     with open('/tmp/yp_settings.xml', 'w') as f:
         f.write(xml)
     adb('push', '/tmp/yp_settings.xml', '/data/local/tmp/yp_settings.xml')
-    adb('shell', 'run-as', PKG, 'mkdir', '-p', 'shared_prefs')
-    out = adb('shell', 'run-as', PKG, 'cp', '/data/local/tmp/yp_settings.xml', 'shared_prefs/yp_settings.xml')
-    got = adb('shell', 'run-as', PKG, 'cat', 'shared_prefs/yp_settings.xml')
+    d = '/data/data/%s/shared_prefs' % PKG
+    f = d + '/yp_settings.xml'
+    adb('shell', 'mkdir', '-p', d)
+    out = adb('shell', 'cp', '/data/local/tmp/yp_settings.xml', f)
+    uid = adb('shell', 'stat', '-c', '%u:%g', '/data/data/%s' % PKG).strip()
+    if uid:
+        adb('shell', 'chown', uid, f); adb('shell', 'chmod', '660', f); adb('shell', 'restorecon', f)
+    got = adb('shell', 'cat', f)
     log('  prefs written:', ('yp_language' in got), out.strip()[:120])
 
 def assert_arabic(tag):
@@ -2144,8 +2149,12 @@ def edit_sweep_b116(tag, deep):
     ok['edit_open'] = True
     step('b116_%s_edit' % tag, scroll=3)
     scroll_to_top(4)
+    for _i in range(8):
+        if find(r'^Username$|\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645'):
+            break
+        swipe_up(0.3); time.sleep(1)
     if deep:
-        for name, val in (('free', 'qa.free%d' % (int(time.time()) % 100000)), ('reserved', 'admin'), ('long31', 'a' * 31), ('taken', os.environ.get('TAKEN', 'moataz.taken'))):
+        for name, val in (('free', 'qa.free%d' % (int(time.time()) % 100000)), ('reserved', 'admin'), ('long31', 'a' * 31), ('taken', os.environ.get('TAKEN', 'ahmed.hassan88'))):
             if fill_field_by_label(r'^Username$|\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645', val):
                 key(4); time.sleep(4)
                 ns = step('b116_%s_user_%s' % (tag, name))
@@ -2157,8 +2166,14 @@ def edit_sweep_b116(tag, deep):
         if tap(r'^Save public profile$|^\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0639\u0627\u0645$', wait=5) or tap_scroll(r'^Save public profile$|^\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0639\u0627\u0645$', wait=5):
             ns = step('b116_%s_user_saved' % tag)
             ok['save_free'] = ' | '.join(texts(ns))[:260]
-    # password screen
-    if tap_scroll(r'^Change$|^\u062a\u063a\u064a\u064a\u0631$', wait=3):
+    # email change panel, then the password screen
+    CH = r'^Change$|^\u062a\u063a\u064a\u064a\u0631$'
+    CA = r'^Cancel$|^\u0625\u0644\u063a\u0627\u0621$'
+    if tap_scroll(CH, wait=3):
+        ns = step('b116_%s_email' % tag, scroll=1)
+        ok['email_panel'] = ' | '.join(texts(ns))[:260]
+        tap(CA, wait=2)
+    if tap_scroll(CH, nth=1, wait=3):
         ns = step('b116_%s_password' % tag, scroll=1)
         ok['password_screen'] = ' | '.join(texts(ns))[:260]
         key(4); time.sleep(1)
@@ -2211,6 +2226,7 @@ def suite_b116():
     set_arabic(); time.sleep(2)
     relaunch(10)
     res['arabic'] = edit_sweep_b116('ar', False)
+    ns = dump(); res['arabic_has_arabic'] = any(re.search(r'[\u0600-\u06FF]', (x['text'] or '')) for x in ns)
     log('  SUMMARY', json.dumps(res, ensure_ascii=False))
     save_logcat('b116')
 
