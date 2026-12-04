@@ -1,0 +1,48 @@
+DONE
+SHOT 01_qa_login_screen 735217 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 02_b123_cos1_sheet 137574 bytes
+== b123_cos1_sheet: Prices | Close | Average price | 448 EGP | from 3 pharmacies, same pack 15ml | Checked: 12 min ago | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | 420 EGP
+SHOT 03_b123_cos1_tapped 149798 bytes
+SHOT 04_b123_cos1_during 150371 bytes
+== b123_cos1_during: Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | Not checked yet, tap Update price | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+SHOT 05_b123_cos1_after 150371 bytes
+== b123_cos1_after: Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | Not checked yet, tap Update price | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+  cos1: {"cos1_before": "Prices | Close | Average price | 448 EGP | from 3 pharmacies, same pack 15ml | Checked: 12 min ago | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | 420 EGP", "cos1_before_has_price": true, "cos1_during": "Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | Not checked yet, tap Update price | Update pric", "cos1_after": "Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiw
+SHOT 06_b123_cos2_sheet 214886 bytes
+== b123_cos2_sheet: Prices | Close | No average | The name does not state a pack size, so prices of different sizes are not averaged. Each pharmacy's own size is below. | Checked: 14 min ago | Chefaa | ACM | Depiwhite Advanced Cream | 40ml | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP
+SHOT 07_b123_cos2_tapped 174664 bytes
+SHOT 08_b123_cos2_during 174664 bytes
+== b123_cos2_during: Prices | Close | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP | Drug Eye | Not checked yet, tap Update price | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+SHOT 09_b123_cos2_after 174664 bytes
+== b123_cos2_after: Prices | Close | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP | Drug Eye | Not checked yet, tap Update price | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+  cos2: {"cos2_before": "Prices | Close | No average | The name does not state a pack size, so prices of different sizes are not averaged. Each pharmacy's own size is below. | Checked: 14 min ago | Chefaa | ACM | Depiwhite Advanced Cream | 40ml | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhit", "cos2_after": "Prices | Close | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 
+  logcat b123: 40742 lines, 1033 fatal-ish
+  LC 12-04 18:22:29.247   284   284 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 18:22:29.322   284   284 I AndroidRuntime: Using default boot image
+  LC 12-04 18:22:29.322   284   284 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 18:22:29.617   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 18:22:29.675   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 18:22:29.675   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 18:22:37.500   849   849 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 18:22:37.503   843   843 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 18:26:41.649  9654  9654 I AndroidRuntime: Using default boot image
+  LC 12-04 18:26:41.649  9654  9654 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 18:26:41.696  9654  9654 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 18:26:41.699  9654  9654 D AndroidRuntime: Shutting down VM
+  LC 12-04 18:26:42.149  9667  9667 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 18:26:42.150  9667  9667 I AndroidRuntime: Using default boot image
+  LC 12-04 18:26:42.151  9667  9667 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 18:26:42.197  9667  9667 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 18:26:42.200  9667  9667 D AndroidRuntime: Shutting down VM
+  LC 12-04 18:26:42.648  9680  9680 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 18:26:42.662  9680  9680 I AndroidRuntime: Using default boot image
+  LC 12-04 18:26:42.662  9680  9680 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 18:26:42.709  9680  9680 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 18:26:42.712  9680  9680 D AndroidRuntime: Shutting down VM
+  LC 12-04 18:26:43.189  9693  9693 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 18:26:43.191  9693  9693 I AndroidRuntime: Using default boot image
+  LC 12-04 18:26:43.191  9693  9693 I AndroidRuntime: Leaving lock profiling enabled
+  SUMMARY {"cos1_before": "Prices | Close | Average price | 448 EGP | from 3 pharmacies, same pack 15ml | Checked: 12 min ago | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | 420 EGP", "cos1_before_has_price": true, "cos1_during": "Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | Not checked yet, tap Update price | Update pric", "cos1_after": "Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | Not checked yet, tap Update price | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.", "cos1_changed": true, "cos1_after_has_price": true, "cos1_after_failed": false, "cos1_after_no_match_all": false, "cos1_drugeye_unchecked": true, "cos2_before": "Prices | Close | No average | The name does not state a pack size, so prices of different sizes are not averaged. Each pharmacy's own size is below. | Checked: 14 min ago | Chefaa | ACM | Depiwhite Advanced Cream | 40ml | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhit", "cos2_after": "Prices | Close | Pack: 40ml | Open product page | 599 EGP | Bloom Pharmacy | Acm Depiwhite Advanced Depigmenting Cream - 40ml | Pack: 40ml | Open product page | 509.15 EGP | Feel22 | ACM Depiwhite Advanced Depigmenting Cream 40ml | Pack: 40ml | Open product page | 789 EGP | Drug Eye | Not checke
