@@ -3,8 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: 'search100 | regtalk | settings | all'
+        description: 'search100 | regtalk | settings | b105 | b106 | b107 | all'
         default: 'all'
+      apk:
+        description: 'APK URL to install (default: the 111 QA build)'
+        default: 'https://ypharma.kineticegypt.com/releases/ypharma-111-qa.apk'
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -18,13 +21,14 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Get APK
         run: |
-          curl -fL -o app.apk https://ypharma.kineticegypt.com/releases/ypharma-111-qa.apk
+          curl -fL -o app.apk "${{ github.event.inputs.apk }}"
           sha256sum app.apk
       - uses: reactivecircus/android-emulator-runner@v2
         env:
           QA_EMAIL: ${{ secrets.QA2_EMAIL }}
           QA_PW: ${{ secrets.QA2_PW }}
           SUITE: ${{ github.event.inputs.suite }}
+          APK_URL: ${{ github.event.inputs.apk }}
         with:
           api-level: 30
           arch: x86_64
