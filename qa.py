@@ -2408,3 +2408,34 @@ def suite_b120():
 
 if SUITE in ('b120',):
     guard(suite_b120, 'b120')
+
+# ---------------- suite b121: the same-pack average, on a cosmetic whose name states its size ----------------
+def suite_b121():
+    """One item, proven on its own: a cosmetic whose catalog name carries the pack size must show the
+    average with the same-pack count and each shop's own row, because that is the case the b120 sweep
+    could not reach (its product name carried no size, so the screen correctly showed no average)."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+    ok = type_in_search('ACM Depiwhite Eye Contour Gel 15ml')
+    log('  typed query:', ok)
+    if not open_first_result('cos15'):
+        log('!! no result card'); return
+    ns = step('b121_cos_detail', scroll=1)
+    t = ' | '.join(texts(ns))
+    res['name'] = bool(re.search(r'Depiwhite Eye Contour Gel', t, re.I))
+    ns2, waited = open_sheet('b121_cos_prices', scroll=2)
+    t = ' | '.join(texts(ns2 or []))
+    res['average_card'] = bool(re.search(r'Average price', t))
+    res['no_average_card'] = bool(re.search(r'No average', t))
+    res['same_pack_count'] = bool(re.search(r'from \d+ pharmacies, same pack', t))
+    res['per_source_rows'] = bool(re.search(r'Chefaa', t)) and bool(re.search(r'Bloom|Feel22|Drug Eye', t))
+    res['sources_note'] = bool(re.search(r'checked once every 24 hours per product', t))
+    save_logcat('b121')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False))
+
+if SUITE in ('b121',):
+    guard(suite_b121, 'b121')
