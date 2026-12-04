@@ -1,0 +1,58 @@
+DONE
+SHOT 01_qa_login_screen 735522 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  cand Ibuprofen [150, 453, 306, 525] -
+  cand Ibuprofen [150, 581, 306, 653] -
+  cand Ibuprofen [150, 709, 306, 781] -
+  cand Ibuprofen [150, 837, 306, 909] -
+  cand Ibuprofen [150, 965, 306, 1037] -
+  cand Ibuprofen oral suspe [150, 1093, 721, 1165] -
+  [tap miss] b124_drug 435 1129 |  |  |  |  |  |  |  |  |  |  | ع | Ibuprofen oral suspension B.P 2013 |
+  [tap miss] b124_drug 435 1159 |  |  |  |  |  |  |  |  |  |  | ع | Ibuprofen oral suspension B.P 2013 |
+  cand Ozempic [150, 453, 289, 525] -
+  cand Ozempic [150, 581, 289, 653] -
+  cand Ozempic [150, 709, 289, 781] -
+  cand Ozempic [150, 837, 289, 909] -
+  cand Ozempic [150, 965, 289, 1037] -
+  cand Ozempic [150, 1093, 289, 1165] -
+  [tap miss] b124_bio 219 489 |  |  |  |  |  |  |  |  |  |  | ع | Ozempic |  |  |  |  | Ozempic |  | O
+  [tap miss] b124_bio 219 519 |  |  |  |  |  |  |  |  |  |  | ع | Ozempic |  |  |  |  | Ozempic |  | O
+SHOT 02_b124_badge_talk 257209 bytes
+== b124_badge_talk (out/02_b124_badge_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | User | User · 4h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | User · 5h ago | QA plain post no tag will be removed | 0 | 0 | 0 | User | User · 5h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Dr. Samar Mohamed | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 03_b124_badge_talk_scroll1 252078 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | 0 | 0 | 0 | User | User · 5h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Dr. Samar Mohamed | Pharmacist · 6h ago | بجرب | 1 | 0 | 0 | User | User · 6h ago | QA plain post no tag will be removed | 0 | 0 | 0 | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 04_b124_badge_settings 198985 bytes
+== b124_badge_settings (out/04_b124_badge_settings.png)
+   texts: Settings | moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | Verified account | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 05_b124_badge_settings_scroll1 173288 bytes
+   scroll1 texts: Settings | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  logcat b124: 39669 lines, 1394 fatal-ish
+  LC 12-04 20:35:23.196   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 20:35:23.255   288   288 I AndroidRuntime: Using default boot image
+  LC 12-04 20:35:23.255   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:35:23.358   289   289 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 20:35:23.444   289   289 I AndroidRuntime: Using default boot image
+  LC 12-04 20:35:23.444   289   289 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:35:31.732   849   849 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 20:35:31.789   858   858 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 20:38:12.325  8225  8225 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:38:12.387  8225  8225 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 20:38:12.391  8225  8225 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:38:12.843  8238  8238 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:38:12.847  8238  8238 I AndroidRuntime: Using default boot image
+  LC 12-04 20:38:12.847  8238  8238 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:38:12.896  8238  8238 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 20:38:12.899  8238  8238 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:38:13.352  8251  8251 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:38:13.353  8251  8251 I AndroidRuntime: Using default boot image
+  LC 12-04 20:38:13.353  8251  8251 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:38:13.410  8251  8251 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 20:38:13.413  8251  8251 D AndroidRuntime: Shutting down VM
+  LC 12-04 20:38:13.865  8264  8264 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 20:38:13.876  8264  8264 I AndroidRuntime: Using default boot image
+  LC 12-04 20:38:13.877  8264  8264 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 20:38:13.926  8264  8264 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  SUMMARY {}
