@@ -2707,7 +2707,7 @@ def suite_b122():
     save_logcat('b122')
     log('  SUMMARY', json.dumps(res, ensure_ascii=False))
 
-if SUITE in ('b122',):
+if SUITE in ('b122', 'b122b123'):
     guard(suite_b122, 'b122')
 
 # ---------------- suite b123: the cosmetics "Update price" button, on the device ----------------
@@ -2789,5 +2789,5 @@ def suite_b123():
     save_logcat('b123')
     log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:2000])
 
-if SUITE in ('b123',):
+if SUITE in ('b123', 'b122b123'):
     guard(suite_b123, 'b123')
