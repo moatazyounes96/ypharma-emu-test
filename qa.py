@@ -1490,3 +1490,188 @@ def suite_b105():
 
 if SUITE in ('b105',):
     guard(suite_b105, 'b105')
+
+
+# ---------- suite b106: drug detail, reminders, DM, notifications, settings depth ----------
+def back_to_app():
+    for _ in range(3):
+        if PKG not in fg():
+            adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(6)
+            return
+        key(4); time.sleep(1.2)
+
+def try_taps(pats, label, wait=3):
+    for p in pats:
+        if tap(p, wait=wait):
+            log('  tapped', label, 'via', p)
+            return True
+    log('  [no tap]', label, pats)
+    return False
+
+def suite_b106_drug():
+    if not ensure():
+        log('!! not on home'); return
+    q = 'Panadol'
+    type_in_search(q)
+    time.sleep(2)
+    ns = dump()
+    if find(r'Daily Search Limit Reached|نفد رصيد', ns=ns):
+        log('!! daily search limit reached, cannot test drug detail')
+        step('b106_search_blocked')
+        return
+    rows = [x for x in ns if x['click'] and x['cy'] > 700]
+    log('  result rows:', len(rows))
+    if not rows:
+        step('b106_search_noresults')
+        return
+    adb('shell', 'input', 'tap', str(rows[0]['cx']), str(rows[0]['cy'])); time.sleep(4)
+    ns = step('b106_drug_detail', scroll=2)
+    log('  detail has price:', bool(find(r'ج\.م|EGP|LE|جنيه|price|السعر', ns=ns)))
+    subs = [((r'البدائل|Alternatives|بدائل'), 'alternatives'),
+            ((r'التفاعلات|Interactions|تفاعلات'), 'interactions'),
+            ((r'حاسبة|Calculator|الجرعة|Dose'), 'calculator'),
+            ((r'التجارب|Experiences|تجارب|Talk'), 'drug_talk')]
+    for pats, label in subs:
+        if try_taps(pats, label):
+            time.sleep(3)
+            step('b106_drug_' + label, scroll=1)
+            back_to_app(); time.sleep(2)
+        else:
+            # the control may be further down the page
+            if tap_scroll(pats[0], wait=3):
+                log('  tapped', label, 'after scroll')
+                time.sleep(3)
+                step('b106_drug_' + label, scroll=1)
+                back_to_app(); time.sleep(2)
+    back_to_app()
+    ensure()
+
+def suite_b106_reminders():
+    nav('Reminders', wait=4); dismiss()
+    ns = step('b106_reminders', scroll=2)
+    log('  reminders screen ok:', bool(find(r'التذكيرات|Reminders|لا توجد|No plans|دواء', ns=ns)))
+    added = False
+    for p in (r'إضافة|Add|\+', r'^\+$'):
+        if tap(p, wait=3):
+            added = True; break
+    if not added:
+        for (x, y) in ((980, 1900), (540, 1900), (990, 320)):
+            adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(3)
+            if find(r'الدواء|Medicine|الاسم|Name|الجرعة|Dose'):
+                added = True; break
+    if added:
+        ns = step('b106_reminder_add', scroll=2)
+        log('  add-plan form fields:', [(x['text'] or x['desc'])[:30] for x in ns if 'EditText' in x['cls']])
+        back_to_app()
+    else:
+        log('  add-plan control not found')
+    subs = [((r'الإعدادات|Settings|إعدادات التذكير'), 'reminder_settings'),
+            ((r'البطارية|Battery'), 'battery_guide'),
+            ((r'السجل|History|الالتزام|Adherence'), 'adherence')]
+    for pats, label in subs:
+        if tap_scroll(pats[0], wait=3):
+            time.sleep(3)
+            step('b106_' + label, scroll=1)
+            back_to_app()
+    ensure()
+
+def suite_b106_dm():
+    nav('talk', wait=4); dismiss()
+    ns = step('b106_talk_home2', scroll=1)
+    opened = False
+    for (x, y) in ((350, 168), (990, 168), (540, 168)):
+        adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(4)
+        if find(r'المحادثات|Messages|Chats|لا توجد|No conversations|اكتب'):
+            opened = True; break
+    if not opened:
+        log('  DM entry not found'); back_to_app(); return
+    ns = step('b106_dm_inbox', scroll=1)
+    rows = [x for x in ns if x['click'] and x['cy'] > 320 and (x['text'] or x['desc'])]
+    log('  inbox rows:', [(x['text'] or x['desc'])[:24] for x in rows][:8])
+    if rows:
+        adb('shell', 'input', 'tap', str(rows[0]['cx']), str(rows[0]['cy'])); time.sleep(4)
+        ns = step('b106_dm_thread', scroll=1)
+        eds = [x for x in ns if 'EditText' in x['cls']]
+        log('  thread composer fields:', len(eds))
+        if eds:
+            # type but DO NOT send: sending would message a real person from the QA account
+            tapxy(eds[0]['cx'], eds[0]['cy'], wait=1)
+            typ_slow('qa draft'); time.sleep(1.5)
+            step('b106_dm_thread_typed')
+            clear_all(); dismiss_kb()
+        back_to_app()
+    else:
+        log('  no conversation rows')
+        back_to_app()
+    ensure()
+
+def suite_b106_notif():
+    nav('Notifications', wait=4); dismiss()
+    ns = step('b106_notifications', scroll=1)
+    log('  notif rows:', len([x for x in ns if x['click'] and x['cy'] > 300]))
+    # open the delete affordance and CANCEL the confirm dialog (no data deletes)
+    deleted_flow = False
+    for p in (r'حذف|Delete|مسح'):
+        if tap(p, wait=3):
+            deleted_flow = True; break
+    if deleted_flow:
+        ns = step('b106_notif_delete_dialog')
+        log('  confirm dialog texts:', ' | '.join(texts(ns))[:300])
+        if tap(r'إلغاء|Cancel|لا$', wait=2):
+            log('  cancelled the delete (no data removed)')
+        else:
+            back_to_app()
+    else:
+        log('  no per-row delete affordance found')
+    ns = dump()
+    log('  unread badge visible:', bool(find(r'\d+', ns=ns)))
+    back_to_app()
+    ensure()
+
+def suite_b106_settings():
+    nav('Settings', wait=4); dismiss()
+    step('b106_settings_full', scroll=5)
+    subs = [((r'المحظور|Blocked'), 'blocked_users'),
+            ((r'التخزين|Storage|المساحة'), 'storage'),
+            ((r'السياسة|Privacy|الخصوصية|الشروط|Terms'), 'policy'),
+            ((r'العروض|Offers'), 'offers')]
+    for pats, label in subs:
+        if tap_scroll(pats[0], wait=3):
+            time.sleep(3)
+            step('b106_' + label, scroll=1)
+            back_to_app()
+        else:
+            log('  [miss]', label)
+    # language: switch to Arabic through the pref, relaunch, confirm the whole UI follows, switch back
+    try:
+        set_arabic(); time.sleep(3)
+        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(10)
+        ok_ar = wait_arabic_app()
+        log('  arabic UI after switch:', ok_ar)
+        if ok_ar:
+            assert_arabic('post_switch_home')
+            step('b106_ar_home')
+        with open('/tmp/yp_settings_en.xml', 'w') as f:
+            f.write('<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <string name="yp_language">english</string>\n</map>\n')
+        adb('push', '/tmp/yp_settings_en.xml', '/data/local/tmp/yp_settings_en.xml')
+        adb('shell', 'run-as', PKG, 'cp', '/data/local/tmp/yp_settings_en.xml', 'shared_prefs/yp_settings.xml')
+        adb('shell', 'am', 'force-stop', PKG); time.sleep(2)
+        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(10)
+        step('b106_en_home_after_switch')
+        log('  back to english:', bool(find(r'What are you looking for')))
+    except Exception as e:
+        log('!! language switch failed', repr(e))
+    ensure()
+
+def suite_b106():
+    if not login_qa():
+        log('!! login failed'); return
+    guard(suite_b106_drug, 'drug')
+    guard(suite_b106_reminders, 'reminders')
+    guard(suite_b106_dm, 'dm')
+    guard(suite_b106_notif, 'notif')
+    guard(suite_b106_settings, 'settings')
+    save_logcat('b106')
+
+if SUITE in ('b106',):
+    suite_b106()
