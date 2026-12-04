@@ -1824,11 +1824,34 @@ def set_appearance(style, mode, bg, accent, shape=0):
            '</map>\n') % (style, mode, bg, shape, accent)
     with open('/tmp/yp_appearance.xml', 'w') as f:
         f.write(xml)
+    want = 'value="%d"' % accent
+    adb('shell', 'am', 'force-stop', PKG)
+    time.sleep(1.0)
     adb('push', '/tmp/yp_appearance.xml', '/data/local/tmp/yp_appearance.xml')
+    # v11: run 101 showed run-as returning nothing on a fresh install, so the
+    # whole matrix silently ran on the default theme. Write through root first
+    # (the emulator is userdebug), keep run-as as a fallback, and log raw output
+    # when both paths fail.
+    d = '/data/data/%s/shared_prefs' % PKG
+    f = d + '/yp_appearance.xml'
+    adb('shell', 'mkdir', '-p', d)
+    adb('shell', 'cp', '/data/local/tmp/yp_appearance.xml', f)
+    uid = adb('shell', 'stat', '-c', '%u:%g', '/data/data/%s' % PKG).strip()
+    if uid:
+        adb('shell', 'chown', uid, f)
+        adb('shell', 'chmod', '660', f)
+        adb('shell', 'restorecon', f)
+    got_root = adb('shell', 'cat', f)
+    if 'yp_appearance' in got_root and want in got_root:
+        return True
     adb('shell', 'run-as', PKG, 'mkdir', '-p', 'shared_prefs')
     adb('shell', 'run-as', PKG, 'cp', '/data/local/tmp/yp_appearance.xml', 'shared_prefs/yp_appearance.xml')
     got = adb('shell', 'run-as', PKG, 'cat', 'shared_prefs/yp_appearance.xml')
-    return 'yp_appearance' in got and ('value="%d"' % accent) in got
+    if 'yp_appearance' in got and want in got:
+        return True
+    log('   prefs debug root=%r runas=%r uid=%r who=%r' % (
+        got_root[:120], got[:120], uid, adb('shell', 'id').strip()[:40]))
+    return False
 
 def relaunch(wait=7):
     adb('shell', 'am', 'force-stop', PKG); time.sleep(1.5)
