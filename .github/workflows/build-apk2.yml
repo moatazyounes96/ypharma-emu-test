@@ -1,0 +1,57 @@
+name: Build QA APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or commit in moatazyounes96/ypharma to build
+        required: false
+        default: queue/next-build
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch app source
+        env:
+          TOKEN: ${{ secrets.YPHARMA_TOKEN }}
+        run: |
+          set -e
+          git clone --depth 1 --branch "${{ inputs.ref }}" "https://x-access-token:${TOKEN}@github.com/moatazyounes96/ypharma.git" src
+          git -C src log -1 --format='%H %s'
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build debug APK
+        working-directory: src
+        env:
+          SUPABASE_PRIMARY_URL: https://xxqtzwfiegbyzxysgnna.supabase.co
+          SUPABASE_PRIMARY_ANON_KEY: sb_publishable_lPHg0wNmfPOBuxXki6TOoA_xQacW1Gi
+          SUPABASE_SECONDARY_URL: https://xxqtzwfiegbyzxysgnna.supabase.co
+          SUPABASE_SECONDARY_ANON_KEY: sb_publishable_lPHg0wNmfPOBuxXki6TOoA_xQacW1Gi
+          AUTH_URL: https://uzzjhfreypqxzswfkqgf.supabase.co
+          AUTH_PUBLISHABLE_KEY: sb_publishable_jna_Z0dITT4j3zU60DylXw_l_dYjfQU
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Collect APK
+        working-directory: src
+        run: |
+          set -e
+          APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -n 1)
+          test -n "$APK"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp "$APK" "$GITHUB_WORKSPACE/out/ypharma-qa-${{ github.run_number }}.apk"
+          ls -l "$GITHUB_WORKSPACE/out"
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="qa-${{ github.run_number }}"
+          gh release create "$TAG" out/*.apk --repo "${{ github.repository }}" --title "QA build ${{ github.run_number }}" --notes "Debug APK from ${{ inputs.ref }}"
