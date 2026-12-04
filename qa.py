@@ -2707,7 +2707,7 @@ def suite_b122():
     save_logcat('b122')
     log('  SUMMARY', json.dumps(res, ensure_ascii=False))
 
-if SUITE in ('b122', 'b122b123'):
+if SUITE in ('b122', 'b122b123', 'b122b123b124'):
     guard(suite_b122, 'b122')
 
 # ---------------- suite b123: the cosmetics "Update price" button, on the device ----------------
@@ -2789,5 +2789,50 @@ def suite_b123():
     save_logcat('b123')
     log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:2000])
 
-if SUITE in ('b123', 'b122b123'):
+if SUITE in ('b123', 'b122b123', 'b122b123b124'):
     guard(suite_b123, 'b123')
+
+# ---------------- suite b124: the 2026-12-04 items ----------------
+# The strength under the drug name, the live price sheet on a biological product, and the new
+# verification mark on a Talk post and in Settings.
+def suite_b124():
+    res = {}
+    if not login_qa():
+        log('!! login failed'); return
+    # 1. strength sits under the drug name on the detail card
+    ensure(); tapxy(540, 497, wait=3)
+    focus_search(); clear_all(); typ_slow('Ibuprofen'); time.sleep(3.5)
+    if open_first_result('b124_drug'):
+        time.sleep(3)
+        step('b124_drug_strength_under_name')
+        joined = ' | '.join(texts(dump()))
+        res['b124_drug_texts'] = joined[:700]
+        log('  drug detail:', joined[:700])
+    back_home()
+    # 2. biological product: the live price sheet answers like a drug's
+    ensure(); tapxy(540, 497, wait=3)
+    focus_search(); clear_all(); typ_slow('Ozempic'); time.sleep(3.5)
+    if open_first_result('b124_bio'):
+        time.sleep(2)
+        if not tap(r'^Pharmacy prices$', wait=3):
+            tap_scroll(r'^Pharmacy prices$', wait=3)
+        time.sleep(9)
+        step('b124_bio_prices')
+        joined = ' | '.join(texts(dump()))
+        res['b124_bio_texts'] = joined[:700]
+        res['b124_bio_has_chefaa'] = bool(re.search(r'Chefaa|\u0634\u0641\u0627', joined))
+        res['b124_bio_has_drugeye'] = bool(re.search(r'Drug Eye|\u062f\u0631\u0648\u062c', joined))
+        res['b124_bio_failed'] = bool(re.search(r'Could not fetch|\u062a\u0639\u0630\u0631', joined))
+        log('  biological sheet:', joined[:700])
+        tap(r'^Close$', wait=2)
+    back_home()
+    # 3. the verification mark where it shows: a Talk post and the Settings row
+    nav('talk', wait=5); dismiss(); time.sleep(2)
+    step('b124_badge_talk', scroll=1)
+    nav('Settings', wait=4); dismiss(); time.sleep(2)
+    step('b124_badge_settings', scroll=1)
+    save_logcat('b124')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:2000])
+
+if SUITE in ('b124', 'b122b123b124'):
+    guard(suite_b124, 'b124')
