@@ -1841,13 +1841,17 @@ def set_appearance(style, mode, bg, accent, shape=0):
         adb('shell', 'chown', uid, f)
         adb('shell', 'chmod', '660', f)
         adb('shell', 'restorecon', f)
+    # v12: the write always worked; the CHECK was wrong. It looked for the file
+    # name inside the file, so every combination was skipped and run 101/104 ran
+    # the whole matrix on the default theme. Check the XML keys instead.
+    ok_xml = lambda g: ('name="style" value="%d"' % style) in g and ('name="accent" value="%d"' % accent) in g
     got_root = adb('shell', 'cat', f)
-    if 'yp_appearance' in got_root and want in got_root:
+    if ok_xml(got_root):
         return True
     adb('shell', 'run-as', PKG, 'mkdir', '-p', 'shared_prefs')
     adb('shell', 'run-as', PKG, 'cp', '/data/local/tmp/yp_appearance.xml', 'shared_prefs/yp_appearance.xml')
     got = adb('shell', 'run-as', PKG, 'cat', 'shared_prefs/yp_appearance.xml')
-    if 'yp_appearance' in got and want in got:
+    if ok_xml(got):
         return True
     log('   prefs debug root=%r runas=%r uid=%r who=%r' % (
         got_root[:120], got[:120], uid, adb('shell', 'id').strip()[:40]))
