@@ -1,0 +1,3 @@
+2caef7a6793bf7d30b3ab46b940bc193edc6aff242a7dff81d6d4c7c2a42ed2e  app.apk
+    versionCode=1122 minSdk=26 targetSdk=34
+    versionName=1.0.122
