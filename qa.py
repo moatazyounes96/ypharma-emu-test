@@ -2283,3 +2283,128 @@ def suite_b116():
 
 if SUITE in ('b116',):
     guard(suite_b116, 'b116')
+
+# ---------------- suite b120: cosmetics build 1120 ----------------
+def wait_for(pat, tries=30, gap=2.0):
+    """Poll until the screen shows pat. A live price check can take ~20s, and the
+    sheet shows its fetching state meanwhile, so a fixed sleep would either race
+    or waste a minute."""
+    for i in range(tries):
+        ns = dump()
+        if find(pat, ns=ns):
+            return ns, i
+        time.sleep(gap)
+    return dump(), -1
+
+def open_sheet(tag, scroll=3):
+    if not tap(r'^Pharmacy prices$', wait=3):
+        step(tag + '_nobutton')
+        return None, -1
+    ns, waited = wait_for(r'Warehouse offers|Average price|No average|Prices not checked|Could not fetch|No match at this source', tries=45, gap=2.0)
+    log('  sheet %s ready after %d polls' % (tag, waited))
+    ns = step(tag, scroll=scroll)
+    return ns, waited
+
+def suite_b120():
+    """What build 1120 has to prove: one burst of typing makes one result list,
+    the drug price sheet shows Chefaa and Egypt-only DrugEye rows, the cosmetics
+    detail fills name/image/description/availability, the cosmetics sheet shows a
+    same-pack average with per-source rows, and Settings shows the role-based
+    verification label."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    # ---- 1. debounce: type the whole query in one burst, watch the list ----
+    ensure(); tapxy(540, 497, wait=3)
+    ns = dump(); fld = next((x for x in ns if 'EditText' in x['cls']), None)
+    if fld:
+        tapxy(fld['cx'], fld['cy'], wait=1)
+    clear_all()
+    t0 = time.time()
+    adb('shell', 'input', 'text', shlex.quote('Panadol Extra'.replace(' ', '%s')))
+    burst = int((time.time() - t0) * 1000)
+    seen = []
+    for i in range(12):
+        ns = dump()
+        rows = [x for x in ns if x['click'] and 700 < x['cy'] < 2000]
+        sig = tuple([t for t in texts(ns) if t][:5])
+        seen.append((round(time.time() - t0, 1), len(rows), sig))
+        if rows and i >= 2:
+            break
+        time.sleep(0.3)
+    log('  debounce burst_ms=%d samples=%s' % (burst, json.dumps([[s[0], s[1]] for s in seen])))
+    res['debounce_burst_ms'] = burst
+    res['debounce_samples'] = [[s[0], s[1]] for s in seen]
+    lists = {s[2] for s in seen if s[1]}
+    res['debounce_settled_lists'] = len(lists)
+    res['debounce_first_list_is_final'] = (len(lists) == 1)
+    ns = step('b120_search_results')
+    res['search_rows'] = len([x for x in ns if x['click'] and 700 < x['cy'] < 2000])
+
+    # ---- 2. drug detail + live price sheet (Chefaa + DrugEye, Egypt only) ----
+    if open_first_result('panadol'):
+        ns = step('b120_drug_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['drug_detail_opened'] = bool(re.search(r'Panadol', t, re.I))
+        ns2, waited = open_sheet('b120_drug_prices', scroll=3)
+        t = ' | '.join(texts(ns2 or []))
+        res['drug_sheet_chefaa'] = bool(re.search(r'Chefaa', t))
+        res['drug_sheet_drugeye'] = bool(re.search(r'Warehouse offers \(DrugEye\)', t))
+        res['drug_sheet_sources'] = bool(re.search(r'^Sources$', t, re.M)) or ' | Sources | ' in t
+        res['drug_sheet_egypt_rows'] = bool(re.search(r'مصر|الدقهلية|المنوفية|البحيرة|الفيوم|الجيزة|القاهرة', t))
+        res['drug_sheet_no_saudi'] = not bool(re.search(r'Saudi|السعودية|الرياض|جدة|الدمام', t))
+        res['drug_sheet_fetching_state'] = bool(re.search(r'Fetching prices|not checked yet|not checked', t))
+        log('  drug sheet flags:', json.dumps({k: res[k] for k in res if k.startswith('drug_sheet')}, ensure_ascii=False))
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+
+    # ---- 3. cosmetics detail + aggregate price sheet ----
+    ok = type_in_search('Depiwhite Eye')
+    log('  typed cosmetics query:', ok)
+    if open_first_result('cos'):
+        ns = step('b120_cos_detail', scroll=2)
+        t = ' | '.join(texts(ns))
+        res['cos_detail_name'] = bool(re.search(r'Depiwhite', t, re.I))
+        res['cos_detail_same_brand'] = bool(re.search(r'Same brand|In prices', t))
+        res['cos_detail_availability'] = bool(re.search(r'Availability|التوفر|In stock|Out of stock|Available', t))
+        res['cos_detail_no_placeholders'] = not bool(re.search(r'\bNone\b|\bUnknown\b|\bnull\b', t))
+        ns2, waited = open_sheet('b120_cos_prices', scroll=3)
+        t = ' | '.join(texts(ns2 or []))
+        res['cos_sheet_average'] = bool(re.search(r'Average price|No average', t))
+        res['cos_sheet_same_pack'] = bool(re.search(r'same pack', t))
+        res['cos_sheet_sources'] = bool(re.search(r'Chefaa', t)) and bool(re.search(r'Bloom|Feel22|Drug Eye', t))
+        res['cos_sheet_count'] = bool(re.search(r'from \d+ pharmacies', t))
+        res['cos_sheet_no_placeholders'] = not bool(re.search(r'\bNone\b|\bUnknown\b', t))
+        log('  cos sheet flags:', json.dumps({k: res[k] for k in res if k.startswith('cos_')}, ensure_ascii=False))
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+
+    # ---- 4. Settings verification label ----
+    bar_tap('Settings', wait=4); dismiss()
+    ns = step('b120_settings_top', scroll=1)
+    t = ' | '.join(texts(ns))
+    if not re.search(r'Verified|Not verified|موثق', t):
+        swipe_up(0.45); time.sleep(1)
+        ns = step('b120_settings_scroll2', scroll=1)
+        t = ' | '.join(texts(ns))
+    m = re.search(r'(Verified account|Verified doctor|Verified dentist|Verified pharmacist|Not verified|حساب موثق|طبيب موثق|صيدلي موثق|غير موثق)', t)
+    res['settings_verified_label'] = m.group(1) if m else None
+    log('  settings verified label:', res['settings_verified_label'])
+
+    # ---- 5. drug regression after the cosmetics work ----
+    bar_tap('Medicines', wait=4); ensure()
+    type_in_search('Augmentin')
+    ns = step('b120_regression_search', scroll=1)
+    res['regression_rows'] = len([x for x in ns if x['click'] and 700 < x['cy'] < 2000])
+    if open_first_result('augmentin'):
+        ns = step('b120_regression_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['regression_detail'] = bool(re.search(r'Augmentin', t, re.I))
+        res['regression_no_error'] = not bool(re.search(r'Unable to load|Could not load|تعذر', t))
+    save_logcat('b120')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False))
+
+if SUITE in ('b120',):
+    guard(suite_b120, 'b120')
