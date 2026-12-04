@@ -32,7 +32,7 @@ def shot(name):
     f = '%s/%02d_%s.png' % (OUT, n, name)
     b = adb('exec-out', 'screencap', '-p', binary=True)
     open(f, 'wb').write(b)
-    log('B64SHOT %02d_%s %s' % (n, name, base64.b64encode(b).decode()))
+    log('SHOT %02d_%s %d bytes' % (n, name, len(b)))
     return f
 
 def dump():
