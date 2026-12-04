@@ -2694,3 +2694,85 @@ def suite_b122():
 
 if SUITE in ('b122',):
     guard(suite_b122, 'b122')
+
+# ---------------- suite b123: the cosmetics "Update price" button, on the device ----------------
+# Moa reported that Update price on a cosmetics page returns nothing. This suite captures what the
+# sheet says before and after the tap, so the cause is visible: a failed fetch, a source saying
+# "no match", or the 25-second Drug Eye throttle marking that source unchecked.
+
+def sheet_texts(tag):
+    ns = dump()
+    t = [x['text'] or x['desc'] for x in ns if (x['text'] or x['desc'])]
+    shot(tag)
+    log('== %s: %s' % (tag, ' | '.join(t)[:700]))
+    return t
+
+def open_cos_prices(name, tag):
+    ensure(); tapxy(540, 497, wait=3)
+    focus_search(); clear_all(); typ_slow(name); time.sleep(3.5)
+    if not open_first_result(tag):
+        return None
+    time.sleep(2)
+    if not tap(r'^Pharmacy prices$', wait=3):
+        tap_scroll(r'^Pharmacy prices$', wait=3)
+    time.sleep(6)
+    return sheet_texts(tag + '_sheet')
+
+def update_price_once(tag):
+    hit = find(r'^Update price$') or find(r'تحديث السعر')
+    if not hit:
+        tap_scroll(r'^Update price$', wait=2)
+        hit = find(r'^Update price$') or find(r'تحديث السعر')
+    if not hit:
+        log('  [no Update price button]', tag)
+        return None
+    tapxy(hit['cx'], hit['cy'], wait=1)
+    shot(tag + '_tapped')
+    time.sleep(3)
+    mid = sheet_texts(tag + '_during')
+    time.sleep(14)
+    after = sheet_texts(tag + '_after')
+    return mid, after
+
+def suite_b123():
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    before = open_cos_prices('ACM Depiwhite Eye Contour Gel 15ml', 'b123_cos1')
+    if before:
+        res['cos1_before'] = ' | '.join(before)[:400]
+        res['cos1_before_has_price'] = bool(re.search(r'\d+\s?(EGP|ج\.م)', res['cos1_before']))
+        r = update_price_once('b123_cos1')
+        if r:
+            mid, after = r
+            res['cos1_during'] = ' | '.join(mid)[:300]
+            res['cos1_after'] = ' | '.join(after)[:400]
+            res['cos1_changed'] = (' | '.join(after) != ' | '.join(before))
+            res['cos1_after_has_price'] = bool(re.search(r'\d+\s?(EGP|ج\.م)', res['cos1_after']))
+            res['cos1_after_failed'] = bool(re.search(r'Could not fetch|تعذر جلب', res['cos1_after']))
+            res['cos1_after_no_match_all'] = ('No match at this source' in res['cos1_after']) and not res['cos1_after_has_price']
+            res['cos1_drugeye_unchecked'] = bool(re.search(r'Not checked yet|لم يُفحص بعد', res['cos1_after']))
+        log('  cos1:', json.dumps({k: res[k] for k in res if k.startswith('cos1_') and isinstance(res[k], (bool, str))}, ensure_ascii=False)[:900])
+    back_home()
+
+    before2 = open_cos_prices('Depiwhite Advanced Cream', 'b123_cos2')
+    if before2:
+        res['cos2_before'] = ' | '.join(before2)[:400]
+        r2 = update_price_once('b123_cos2')
+        if r2:
+            mid2, after2 = r2
+            res['cos2_after'] = ' | '.join(after2)[:400]
+            res['cos2_after_has_price'] = bool(re.search(r'\d+\s?(EGP|ج\.م)', res['cos2_after']))
+            res['cos2_after_failed'] = bool(re.search(r'Could not fetch|تعذر جلب', res['cos2_after']))
+        log('  cos2:', json.dumps({k: res[k] for k in res if k.startswith('cos2_') and isinstance(res[k], (bool, str))}, ensure_ascii=False)[:700])
+    back_home()
+
+    save_logcat('b123')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:2000])
+
+if SUITE in ('b123',):
+    guard(suite_b123, 'b123')
