@@ -59,10 +59,7 @@ jobs:
             python3 qa.py
             # A still frame cannot show a debounce: pull frames out of the screen recording
             # so the sweep has a time-ordered strip of the same list settling once.
-            if [ -f out/b122_debounce_rec.mp4 ]; then
-              ffmpeg -y -ss 0.5 -t 6 -i out/b122_debounce_rec.mp4 -vf fps=2,scale=540:-1 out/vrec_%03d.png || true
-              ls -l out/b122_debounce_rec.mp4 out/vrec_*.png | head -20
-            fi
+            if [ -f out/b122_debounce_rec.mp4 ]; then ffmpeg -y -ss 0.5 -t 6 -i out/b122_debounce_rec.mp4 -vf fps=2,scale=540:-1 out/vrec_%03d.png || true; ls -l out/b122_debounce_rec.mp4 out/vrec_*.png | head -20; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
