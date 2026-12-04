@@ -27,7 +27,7 @@ jobs:
           f=""
           mkdir -p apks
           if unzip -o -q dl.bin -d apks >/dev/null 2>&1; then
-            f=$(find apks -name 'app-debug.apk' | head -1)
+            f=$(find apks -name 'app-release-signed.apk' | head -1); if [ -z "$f" ]; then f=$(find apks -name 'app-debug.apk' | head -1); fi
             if [ -z "$f" ]; then f=$(find apks -name '*.apk' | head -1); fi
           fi
           if [ -n "$f" ]; then
