@@ -1,0 +1,94 @@
+DONE
+SHOT 01_b112_form_scroll1 578832 bytes
+   b112_form scroll1 texts: ypharma | Select your role: | User | Pharmacist | Doctor | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | ع
+SHOT 02_b112_form_scroll2 535355 bytes
+   b112_form scroll2 texts: ypharma | Select your role: | User | Pharmacist | Doctor | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | Name in English
+SHOT 03_b112_form_scroll3 531983 bytes
+   b112_form scroll3 texts: Select your role: | User | Pharmacist | Doctor | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | Name in English | Phone number
+SHOT 04_b112_form_scroll4 521173 bytes
+   b112_form scroll4 texts: Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle
+SHOT 05_b112_form_scroll5 532471 bytes
+   b112_form scroll5 texts: Enter your password | Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop.
+SHOT 06_b112_form_scroll6 709261 bytes
+   b112_form scroll6 texts: Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop.
+   b112_form: still changing after 6 swipes
+SHOT 07_b112_picker_picked 838274 bytes
+== b112_picker_picked (out/07_b112_picker_picked.png)
+   texts: +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse →
+  RESULT picker_grid = PASS label found, face tapped
+SHOT 08_qa_login_screen 718589 bytes
+== qa_login_screen (out/08_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  RESULT login = PASS 
+SHOT 09_b112_profile 227149 bytes
+== b112_profile (out/09_b112_profile.png)
+   texts: YP Community | Dr. QA Test | moatazyounes96+ypqa2@gmail.com | Choose a username | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upload your syndicate ID to unlock the verified badge. | Verify now | My posts | Saved | Profile
+SHOT 10_b112_profile_scroll1 191589 bytes
+   scroll1 texts: Dr. QA Test | moatazyounes96+ypqa2@gmail.com | Choose a username | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upload your syndicate ID to unlock the verified badge. | Verify now | My posts | Saved | No posts yet | Profile
+  RESULT no_blocking_dialog = PASS chip visible=True dialog=False
+  RESULT profile_header = PASS YP Community | Dr. QA Test | moatazyounes96+ypqa2@gmail.com | Choose a username | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upl
+SHOT 11_b112_talk_home 249556 bytes
+== b112_talk_home (out/11_b112_talk_home.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | Dr. User |  on Paramol | Patient · 1d ago | QA TEST CONTENT - للتجربة فقط. إيه اللي بتاخده للصداع؟ #صداع #باراسيتامول | باراسيتامول | 40% | إيبوبروفين | 20% | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 1d ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 12_b112_compose 76883 bytes
+== b112_compose (out/12_b112_compose.png)
+   texts: Create a post in Talk | Cancel | Topic | + New topic | Talk about a specific drug (optional) | Share a thought, a discussion, or a poll in Talk... | Add a poll (optional) | Post
+  RESULT compose_open = PASS 
+SHOT 13_b112_new_topic 83451 bytes
+== b112_new_topic (out/13_b112_new_topic.png)
+   texts: Create a post in Talk | Cancel | Topic | #New topic | qatopic | Talk about a specific drug (optional) | Share a thought, a discussion, or a poll in Talk... | Add a poll (optional) | Post
+  RESULT new_topic = PASS 
+SHOT 14_b112_drug_search 155018 bytes
+== b112_drug_search (out/14_b112_drug_search.png)
+   texts: Pick a drug | Panadol | Panadol | Panadol Baby | Panadol Extra | Panadol Advance | Panadol baby&infant | Panadol Cold & Flu day | Panadol Extra Optizorb | Close
+SHOT 15_b112_drug_picked 139645 bytes
+== b112_drug_picked (out/15_b112_drug_picked.png)
+   texts: Create a post in Talk | Cancel | Topic | #New topic | qatopic | Panadol | Change | Share a thought, a discussion, or a poll in Talk... | Add a poll (optional)
+  RESULT drug_pick = PASS picked Panadol
+SHOT 16_b112_compose_filled 82070 bytes
+== b112_compose_filled (out/16_b112_compose_filled.png)
+   texts: Create a post in Talk | Cancel | Topic | #New topic | qatopic | Panadol | Change | QA test post body. Will be removed. | Add a poll (optional) | Post
+SHOT 17_b112_after_post 90097 bytes
+== b112_after_post (out/17_b112_after_post.png)
+   texts: Create a post in Talk | Cancel | Topic | #New topic | qatopic | Panadol | Change | QA test post body. Will be removed. | Add a poll (optional) | Could not post: INVALID_DRUG_REF | Post
+SHOT 18_b112_after_post_scroll1 90137 bytes
+   scroll1 texts: Create a post in Talk | Cancel | Topic | #New topic | qatopic | Panadol | Change | QA test post body. Will be removed. | Add a poll (optional) | Could not post: INVALID_DRUG_REF | Post
+  RESULT post_created = FAIL error text: ['Could not post: INVALID_DRUG_REF']
+  [tap miss] \u062d\u0633\u0627\u0628\u064a|My account|Profile|Dr\. QA Test|moatazyounes96
+SHOT 19_b112_profile_after 149372 bytes
+== b112_profile_after (out/19_b112_profile_after.png)
+   texts: Create a post in Talk | Cancel | Topic | #New topic | qatopic | Panadol | Change | QA test post body. Will be removed. | Add a poll (optional) | Could not post: INVALID_DRUG_REF
+SHOT 20_b112_profile_after_scroll1 147444 bytes
+   scroll1 texts: Create a post in Talk | Cancel | Topic | #New topic | qatopic to | Panadol | Change | QA test post body. Will be removed. | Add a poll (optional) | Could not post: INVALID_DRUG_REF
+SHOT 21_b112_profile_after_scroll2 150107 bytes
+   scroll2 texts: Create a post in Talk | Cancel | Topic | #New topic | qatopic to go | Panadol | Change | QA test post body. Will be removed. | Add a poll (optional) | Could not post: INVALID_DRUG_REF
+  RESULT no_null_text = PASS Create a post in Talk | Cancel | Topic | #New topic | qatopic | Panadol | Change | QA test post body. Will be removed. | Add a poll (optional) | Could not post:
+  RESULT post_on_profile = PASS 
+  SUMMARY {"picker_grid": true, "login": true, "no_blocking_dialog": true, "profile_header": true, "compose_open": true, "new_topic": true, "drug_pick": true, "post_created": false, "no_null_text": true, "post_on_profile": true}
+  logcat b112: 40270 lines, 1122 fatal-ish
+  LC 12-04 09:59:04.891   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 09:59:04.948   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 09:59:04.948   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 09:59:05.162   289   289 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 09:59:05.198   289   289 I AndroidRuntime: Using default boot image
+  LC 12-04 09:59:05.198   289   289 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 09:59:12.111   857   857 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 09:59:12.167   846   846 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 10:05:33.059 11803 11803 I AndroidRuntime: Using default boot image
+  LC 12-04 10:05:33.059 11803 11803 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 10:05:33.103 11803 11803 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 10:05:33.107 11803 11803 D AndroidRuntime: Shutting down VM
+  LC 12-04 10:05:33.554 11816 11816 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 10:05:33.556 11816 11816 I AndroidRuntime: Using default boot image
+  LC 12-04 10:05:33.556 11816 11816 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 10:05:33.600 11816 11816 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 10:05:33.603 11816 11816 D AndroidRuntime: Shutting down VM
+  LC 12-04 10:05:34.051 11829 11829 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 10:05:34.062 11829 11829 I AndroidRuntime: Using default boot image
+  LC 12-04 10:05:34.062 11829 11829 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 10:05:34.106 11829 11829 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 10:05:34.110 11829 11829 D AndroidRuntime: Shutting down VM
+  LC 12-04 10:05:34.561 11843 11843 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 10:05:34.562 11843 11843 I AndroidRuntime: Using default boot image
+  LC 12-04 10:05:34.563 11843 11843 I AndroidRuntime: Leaving lock profiling enabled
