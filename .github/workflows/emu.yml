@@ -62,6 +62,19 @@ jobs:
         with:
           name: shots-${{ github.event.inputs.suite || 'all' }}
           path: out
+      - name: Publish frames to the repo
+        if: always()
+        run: |
+          d="qa-out/run${{ github.run_number }}"
+          mkdir -p "$d"
+          cp out/*.png "$d"/ 2>/dev/null || true
+          cp out/install.txt out/report.txt "$d"/ 2>/dev/null || true
+          git config user.email qa@example.invalid
+          git config user.name qa
+          git add "$d"
+          if git diff --cached --quiet; then echo "no frames to publish"; exit 0; fi
+          git commit -m "qa: frames for run ${{ github.run_number }}"
+          git push
 
-
-
+permissions:
+  contents: write
