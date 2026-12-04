@@ -32,9 +32,11 @@ jobs:
           profile: pixel_4
           disable-animations: true
           script: |
+            mkdir -p out
             adb uninstall com.ypharma.app || true
-            adb install -r app.apk || adb install -r -d app.apk
-            adb shell dumpsys package com.ypharma.app | grep -m1 versionCode || echo "no versionCode"
+            adb install -r --no-incremental app.apk || adb install -r -d --no-incremental app.apk
+            sha256sum app.apk > out/install.txt || true
+            adb shell dumpsys package com.ypharma.app | grep -E "versionCode|versionName" >> out/install.txt || true
             echo "SUITE=$SUITE"
             python3 qa.py
       - uses: actions/upload-artifact@v4
