@@ -6,7 +6,7 @@ on:
         description: 'search100 | regtalk | settings | b105 | b106 | b107 | all'
         default: 'all'
       apk:
-        description: 'APK URL to install (default: the 111 QA build)'
+        description: 'APK URL or build-artifact zip URL'
         default: 'https://ypharma.kineticegypt.com/releases/ypharma-111-qa.apk'
 jobs:
   t:
@@ -21,8 +21,16 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Get APK
         run: |
-          curl -fL -o app.apk "${{ github.event.inputs.apk }}"
-          sha256sum app.apk
+          curl -fL -o dl.bin "${{ github.event.inputs.apk }}"
+          if head -c 2 dl.bin | grep -q PK; then
+            cp dl.bin app.apk
+          else
+            mkdir -p apks && unzip -o -q dl.bin -d apks
+            if [ -f apks/app-debug.apk ]; then cp apks/app-debug.apk app.apk
+            elif [ -f apks/app-release-signed.apk ]; then cp apks/app-release-signed.apk app.apk
+            else find apks -name '*.apk' | head -1 | xargs -I{} cp {} app.apk; fi
+          fi
+          ls -l app.apk && sha256sum app.apk
       - uses: reactivecircus/android-emulator-runner@v2
         env:
           QA_EMAIL: ${{ secrets.QA2_EMAIL }}
