@@ -1,0 +1,114 @@
+DONE
+SHOT 01_qa_login_screen 735262 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  recording b122_debounce_rec 811949 bytes
+  debounce burst_ms=1675 lists=1 samples=[[4.1, 11], [5.8, 11], [7.6, 11], [9.3, 11], [11.1, 11], [12.8, 11], [14.6, 11], [16.4, 11], [18.1, 11], [19.9, 11]]
+SHOT 02_b122_debounce_results 206024 bytes
+== b122_debounce_results (out/02_b122_debounce_results.png)
+   texts: Back | ypharma | ع | Panadol Extra | Clear | Panadol Extra | Panadol extra with optizorb formulation | Panadol Extra Optizorb | All | Human Medicines | Supplements | Herbal | Human medicines | Panadol Extra | Film-coated tablets, orally | 108 | EGP | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 03_b122_ing_en 176897 bytes
+== b122_ing_en (out/03_b122_ing_en.png)
+   texts: Back | ypharma | ع | Tadalafil | Clear | Cialis | Snafi | Erectalis | Starkoprex | Starkoprex | Tadagold | All | Human Medicines | Supplements | Herbal | Medicines | Reminders | Talk | 11 | Notifications | Settings
+SHOT 04_b122_ing_en_scroll1 164789 bytes
+   scroll1 texts: Back | ypharma | ع | Tadalafil to | Clear | All | Human Medicines | Supplements | Herbal | Medicines | Reminders | Talk | 11 | Notifications | Settings
+  ingredient EN rows=13
+  cmd clipboard set-text: 
+  field after paste: ''
+SHOT 05_b122_nospace 201353 bytes
+== b122_nospace (out/05_b122_nospace.png)
+   texts: Back | ypharma | ع | nebiletplus | Clear | Nebilet Plus | Nebilet Plus | All | Human Medicines | Supplements | Herbal | Human medicines | Nebilet Plus | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Medicines | Reminders | Talk | 11 | Notifications | Settings
+SHOT 06_b122_nospace_scroll1 203827 bytes
+   scroll1 texts: Back | ypharma | ع | nebiletplus to | Clear | Nebilet Plus  (near match) | Nebilet Plus  (near match) | All | Human Medicines | Supplements | Herbal | Human medicines | Near match | Nebilet Plus | Film Coated Tablets, oral | 101 | EGP | Medicines | Reminders | Talk | 11 | Notifications | Settings
+  no-space rows=10 matched=True
+SHOT 07_b122_typo 200785 bytes
+== b122_typo (out/07_b122_typo.png)
+   texts: Back | ypharma | ع | tenotns | Clear | Tenotens  (near match) | Tenotens  (near match) | All | Human Medicines | Supplements | Herbal | Human medicines | Near match | Tenotens | Film Coated Tablets, oral | 11 | EGP | Medicines | Reminders | Talk | 11 | Notifications | Settings
+SHOT 08_b122_typo_scroll1 164916 bytes
+   scroll1 texts: Back | ypharma | ع | tenotns to | Clear | All | Human Medicines | Supplements | Herbal | Medicines | Reminders | Talk | 11 | Notifications | Settings
+  typo rows=10 label=True found=True
+SHOT 09_b122_exact 194927 bytes
+== b122_exact (out/09_b122_exact.png)
+   texts: Back | ypharma | ع | Nebilet Plus | Clear | Nebilet Plus | Nebilet Plus | All | Human Medicines | Supplements | Herbal | Human medicines | Nebilet Plus | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Medicines | Reminders | Talk | 11 | Notifications | Settings
+SHOT 10_b122_exact_scroll1 205528 bytes
+   scroll1 texts: Back | ypharma | ع | Nebilet Plus to | Clear | Nebilet Plus  (near match) | Nebilet Plus  (near match) | All | Human Medicines | Supplements | Herbal | Human medicines | Near match | Nebilet Plus | Film Coated Tablets, oral | 101 | EGP | Medicines | Reminders | Talk | 11 | Notifications | Settings
+  exact rows=10 exact_first=True no_near=True
+SHOT 11_b122_drug_search 207273 bytes
+== b122_drug_search (out/11_b122_drug_search.png)
+   texts: Back | ypharma | ع | Panadol Extra | Clear | Panadol Extra | Panadol extra with optizorb formulation | Panadol Extra Optizorb | All | Human Medicines | Supplements | Herbal | Human medicines | Panadol Extra | Film-coated tablets, orally | 108 | EGP | Medicines | Reminders | Talk | 11 | Notifications | Settings
+SHOT 12_b122_drug_search_scroll1 211024 bytes
+   scroll1 texts: Back | ypharma | ع | Panadol Extra to | Clear | Panadol Extra  (near match) | All | Human Medicines | Supplements | Herbal | Human medicines | Near match | Panadol Extra | Film-coated tablets, orally | 108 | EGP | Paracetamol | Caffeine | Medicines | Reminders | Talk | 11 | Notifications | Settings
+SHOT 13_b122_drug_detail 145635 bytes
+== b122_drug_detail (out/13_b122_drug_detail.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet | Alexandria | Panadol Extra | 500 mg | Film-coated tablet | Active ingredients | 500 mg | Paracetamol | 65 mg | Caffeine | Dosage form | Film-coated tablet | 108.00 | EGP | Pharmacy prices
+SHOT 14_b122_drug_detail_scroll1 191998 bytes
+   scroll1 texts: Panadol Extra | 500 mg | Film-coated tablet | Active ingredients | 500 mg | Paracetamol | 65 mg | Caffeine | Dosage form | Film-coated tablet | Pharmacy prices | Alternatives | 3 found | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Alexandria | Alexandria
+SHOT 15_b122_drug_detail_scroll2 182225 bytes
+   scroll2 texts: 65 mg | Caffeine | Dosage form | Film-coated tablet | Pharmacy prices | Alternatives | 3 found | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Alexandria | Alexandria | LEAFLET | Form & Manufacturer | Indications | Dosage & Administration
+SHOT 16_b122_drug_detail_scroll3 182687 bytes
+   scroll3 texts: Pharmacy prices | Alternatives | 3 found | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Alexandria | Alexandria | LEAFLET | Form & Manufacturer | Indications | Dosage & Administration | Contraindications | Warnings & Precautions | Adverse Effects
+  drug detail: {"drug_detail_opened": false, "drug_availability_tile": true, "drug_avail_worded": true, "drug_alternatives_tile": true, "drug_alts_worded": true, "drug_no_placeholders": true}
+SHOT 17_b122_cos_search 223285 bytes
+== b122_cos_search (out/17_b122_cos_search.png)
+   texts: Back | ypharma | ع | ACM Depiwhite Eye Contour Gel 15ml | Clear | ACM Depiwhite Eye Contour Gel 15ml | All | Human Medicines | Supplements | Herbal | Cosmetics | ACM Depiwhite Eye Contour Gel 15ml | 399 | EGP | ACM Depiwhite Eye Contour Gel 15ml | Medicines | Reminders | Talk | 11 | Notifications | Settings
+SHOT 18_b122_cos_search_scroll1 225884 bytes
+   scroll1 texts: Back | ypharma | ع | ACM Depiwhite Eye Contour Gel 15ml to | Clear | ACM Depiwhite Eye Contour Gel 15ml  (near match) | All | Human Medicines | Supplements | Herbal | Cosmetics | Near match | ACM Depiwhite Eye Contour Gel 15ml | 399 | EGP | ACM Depiwhite Eye Contour Gel 15ml | Medicines | Reminders | Talk | 11 | Notifications | Settings
+SHOT 19_b122_cos_detail 179175 bytes
+== b122_cos_detail (out/19_b122_cos_detail.png)
+   texts: Back | Drug details | ع | Save drug | COSMETIC | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Set price: 399 EGP | About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | Pharmacy prices | Same brand | 2 found | Availability | In prices | Remind me | Set reminder
+SHOT 20_b122_cos_detail_scroll1 179175 bytes
+   scroll1 texts: Back | Drug details | ع | Save drug | COSMETIC | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Set price: 399 EGP | About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | Pharmacy prices | Same brand | 2 found | Availability | In prices | Remind me | Set reminder
+  cos detail: {"cos_detail_opened": true, "cos_same_brand_tile": true, "cos_alts_worded": true, "cos_no_placeholders": true}
+SHOT 21_b122_reminders 122788 bytes
+== b122_reminders (out/21_b122_reminders.png)
+   texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | 11 | Notifications | Settings | +
+SHOT 22_b122_reminders_scroll1 123454 bytes
+   scroll1 texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | 11 | Notifications | Settings | +
+SHOT 23_b122_reminder_add 132352 bytes
+== b122_reminder_add (out/23_b122_reminder_add.png)
+   texts: Medical Disclaimer | This app is for reminders only and is not a substitute for professional medical or pharmaceutical advice. | Medication Name | Search catalog or enter custom name... | Strength (optional) | e.g. 500 mg, 10 mg/ml | Dosage Form | Tablet | Syrup | Injection | Drops | Cream | Inhaler | Sachet | Other | Dose Amount | 1.0 | Unit | Tablet | Meal Instructions | Before meals | After meals | With meals | Anytime / Irrelevant | Add Medication
+SHOT 24_b122_reminder_add_scroll1 131393 bytes
+   scroll1 texts: Medication Name | Search catalog or enter custom name... | Strength (optional) | e.g. 500 mg, 10 mg/ml | Dosage Form | Tablet | Syrup | Injection | Drops | Cream | Inhaler | Sachet | Other | Dose Amount | 1.0 | Unit | Tablet | Meal Instructions | Before meals | After meals | With meals | Anytime / Irrelevant | Schedule Type | Daily | Every N h | Weekdays | PRN | Dose Times (HH:mm) | Add Medication
+  reminder box: 
+SHOT 25_b122_reminder_suggest 172882 bytes
+== b122_reminder_suggest (out/25_b122_reminder_suggest.png)
+   texts: Medical Disclaimer | This app is for reminders only and is not a substitute for professional medical or pharmaceutical advice. | Medication Name | tenotns | Tenotens  (near match) | Strength (optional) | e.g. 500 mg, 10 mg/ml | Dosage Form | Add Medication
+  reminder: {"reminder_fields": 4, "reminder_suggest_found": true, "reminder_near_label": true}
+  language pill: [975, 174, 995, 240]
+SHOT 26_b122_ar_ui 170849 bytes
+== b122_ar_ui (out/26_b122_ar_ui.png)
+   texts: ypharma | EN | عن ماذا تبحث؟ | اسم الدواء، المادة الفعالة، أو الاسم التجاري... | الأقسام المعتمدة (EDA) | قاعدة البيانات السحابية | 23,740 | الأدوية البشرية | 54,713 | مستحضرات التجميل والعناية | 1,121 | المبيدات والمطهرات الحيوية | 818 | المستحضرات الحيوية واللقاحات | عمليات البحث الأخيرة | مسح | ACM Depiwhite Eye Contour Gel 15ml to | Panadol Extra to | ACM Depiwhite Eye Contour Gel 15ml | الأدوية | التنبيهات | توك | 11 | الإشعارات | الإعدادات
+SHOT 27_b122_ar_suggest 170244 bytes
+== b122_ar_suggest (out/27_b122_ar_suggest.png)
+   texts: ypharma | EN | عن ماذا تبحث؟ | اسم الدواء، المادة الفعالة، أو الاسم التجاري... | الأقسام المعتمدة (EDA) | قاعدة البيانات السحابية | 23,740 | الأدوية البشرية | 54,713 | مستحضرات التجميل والعناية | 1,121 | المبيدات والمطهرات الحيوية | 818 | المستحضرات الحيوية واللقاحات | عمليات البحث الأخيرة | مسح | ACM Depiwhite Eye Contour Gel 15ml to | Panadol Extra to | ACM Depiwhite Eye Contour Gel 15ml | الأدوية | التنبيهات | توك | 11 | الإشعارات | الإعدادات
+  language back to english: False
+  logcat b122: 42773 lines, 810 fatal-ish
+  LC 12-04 18:51:45.416   284   284 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 18:51:45.489   284   284 I AndroidRuntime: Using default boot image
+  LC 12-04 18:51:45.489   284   284 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 18:51:45.553   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 18:51:45.622   288   288 I AndroidRuntime: Using default boot image
+  LC 12-04 18:51:45.622   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 18:51:53.774   855   855 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 18:51:53.807   846   846 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 19:08:49.683 22891 22891 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 19:08:49.686 22891 22891 D AndroidRuntime: Shutting down VM
+  LC 12-04 19:08:50.136 22904 22904 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 19:08:50.137 22904 22904 I AndroidRuntime: Using default boot image
+  LC 12-04 19:08:50.137 22904 22904 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 19:08:50.184 22904 22904 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 19:08:50.188 22904 22904 D AndroidRuntime: Shutting down VM
+  LC 12-04 19:08:50.638 22917 22917 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 19:08:50.649 22917 22917 I AndroidRuntime: Using default boot image
+  LC 12-04 19:08:50.649 22917 22917 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 19:08:50.696 22917 22917 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 19:08:50.699 22917 22917 D AndroidRuntime: Shutting down VM
+  LC 12-04 19:08:51.151 22930 22930 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 19:08:51.152 22930 22930 I AndroidRuntime: Using default boot image
+  LC 12-04 19:08:51.152 22930 22930 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 19:08:51.199 22930 22930 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 19:08:51.202 22930 22930 D AndroidRuntime: Shutting down VM
+  SUMMARY {"debounce_rec_bytes": 811949, "debounce_burst_ms": 1675, "debounce_samples": [[4.1, 11], [5.8, 11], [7.6, 11], [9.3, 11], [11.1, 11], [12.8, 11], [14.6, 11], [16.4, 11], [18.1, 11], [19.9, 11]], "debounce_settled_lists": 1, "debounce_first_list_is_final": true, "debounce_rows": 11, "ing_en_rows": 13, "ing_en_typed": true, "ing_en_no_exact_name": true, "ar_clipboard_out": "", "ar_clipboard_typed": false, "nospace_rows": 10, "nospace_matched": true, "typo_rows": 10, "typo_near_label": true, "typo_found_tenotens": true, "exact_rows": 10, "exact_first_is_exact": true, "exact_no_near_label": true, "drug_detail_opened": false, "drug_availability_tile": true, "drug_avail_worded": true, "drug_alternatives_tile": true, "drug_alts_worded": true, "drug_no_placeholders": true, "cos_detail_opened": true, "cos_same_brand_tile": true, "cos_alts_worded": true, "cos_no_placeholders": true, "reminder_fields": 4, "reminder_suggest_found": true, "reminder_near_label": true, "pill_found": true, "ar_ui_on": true, "ar_suggest_offered": false, "lang_back_to_english": false}
+!! launch failed
+!! login failed
