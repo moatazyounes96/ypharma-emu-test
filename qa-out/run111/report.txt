@@ -1,0 +1,79 @@
+DONE
+SHOT 01_b111_st0_m0_form_scroll1 579622 bytes
+   b111_st0_m0_form scroll1 texts: ypharma | Select your role: | User | Pharmacist | Doctor | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | ع
+SHOT 02_b111_st0_m0_form_scroll2 524641 bytes
+   b111_st0_m0_form scroll2 texts: Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20
+SHOT 03_b111_st0_m0_form_scroll3 520945 bytes
+   b111_st0_m0_form scroll3 texts: Enter your password | Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar:
+SHOT 04_b111_st0_m0_form_scroll4 709765 bytes
+   b111_st0_m0_form scroll4 texts: Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account
+SHOT 05_b111_st0_m0_form_scroll5 837378 bytes
+   b111_st0_m0_form scroll5 texts: +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse →
+SHOT 06_b111_st0_m0_form_scroll6 1062154 bytes
+   b111_st0_m0_form scroll6 texts: e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | All clinical records are 100% locally encrypted on your device.
+   b111_st0_m0_form: still changing after 6 swipes
+  picker label present: True
+  tapping first face at y=717
+SHOT 07_b111_st0_m0_picked 1061710 bytes
+== b111_st0_m0_picked (out/07_b111_st0_m0_picked.png)
+   texts: e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | All clinical records are 100% locally encrypted on your device.
+SHOT 08_b111_st0_m1_form_scroll1 579293 bytes
+   b111_st0_m1_form scroll1 texts: ypharma | Select your role: | User | Pharmacist | Doctor | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | ع
+SHOT 09_b111_st0_m1_form_scroll2 522846 bytes
+   b111_st0_m1_form scroll2 texts: Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20
+SHOT 10_b111_st0_m1_form_scroll3 519862 bytes
+   b111_st0_m1_form scroll3 texts: Enter your password | Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar:
+SHOT 11_b111_st0_m1_form_scroll4 707916 bytes
+   b111_st0_m1_form scroll4 texts: Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop.
+SHOT 12_b111_st0_m1_form_scroll5 766553 bytes
+   b111_st0_m1_form scroll5 texts: +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse →
+SHOT 13_b111_st0_m1_form_scroll6 1061342 bytes
+   b111_st0_m1_form scroll6 texts: e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | All clinical records are 100% locally encrypted on your device.
+   b111_st0_m1_form: still changing after 6 swipes
+  picker label present: True
+  tapping first face at y=717
+SHOT 14_b111_st0_m1_picked 1061342 bytes
+== b111_st0_m1_picked (out/14_b111_st0_m1_picked.png)
+   texts: e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | All clinical records are 100% locally encrypted on your device.
+SHOT 15_qa_login_screen 1061653 bytes
+== qa_login_screen (out/15_qa_login_screen.png)
+   texts: e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | All clinical records are 100% locally encrypted on your device.
+  [tap miss] name@example\.com|@
+  [tap miss] Enter your password|^•+$
+  pw dots -1 expected 16
+  [tap miss] name@example\.com|@
+  [tap miss] Enter your password|^•+$
+  pw dots -1 expected 16
+  [tap miss] name@example\.com|@
+  [tap miss] Enter your password|^•+$
+  pw dots -1 expected 16
+  [tap miss] name@example\.com|@
+  [tap miss] Enter your password|^•+$
+  pw dots -1 expected 16
+!! login failed for the profile step
+  logcat b111: 41633 lines, 1040 fatal-ish
+  LC 12-04 09:29:16.467   284   284 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 09:29:16.516   284   284 I AndroidRuntime: Using default boot image
+  LC 12-04 09:29:16.516   284   284 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 09:29:16.769   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 09:29:16.860   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 09:29:16.860   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 09:29:25.075   826   826 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 09:29:25.095   836   836 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 09:37:57.682 15803 15803 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 09:37:57.685 15803 15803 D AndroidRuntime: Shutting down VM
+  LC 12-04 09:37:58.136 15816 15816 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 09:37:58.150 15816 15816 I AndroidRuntime: Using default boot image
+  LC 12-04 09:37:58.150 15816 15816 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 09:37:58.199 15816 15816 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 09:37:58.202 15816 15816 D AndroidRuntime: Shutting down VM
+  LC 12-04 09:37:58.653 15829 15829 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 09:37:58.654 15829 15829 I AndroidRuntime: Using default boot image
+  LC 12-04 09:37:58.654 15829 15829 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 09:37:58.709 15829 15829 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 09:37:58.711 15829 15829 D AndroidRuntime: Shutting down VM
+  LC 12-04 09:37:59.162 15842 15842 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 09:37:59.173 15842 15842 I AndroidRuntime: Using default boot image
+  LC 12-04 09:37:59.173 15842 15842 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 09:37:59.221 15842 15842 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 09:37:59.224 15842 15842 D AndroidRuntime: Shutting down VM
