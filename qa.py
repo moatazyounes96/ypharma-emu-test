@@ -2183,7 +2183,7 @@ def edit_sweep_b116(tag, deep):
 def set_arabic_ui():
     """Arabic through the app's own Settings > Language control (no pref write)."""
     bar_tap('Settings', wait=5); dismiss(); scroll_to_top(3)
-    hit = tap_scroll(r'^\u0627\u0644\u0639\u0631\u0628\u064a\u0629$', tries=25, wait=3)
+    hit = tap_scroll(r'^\u0639\u0631\u0628\u064a$', tries=25, wait=3)
     log('  language control tapped:', hit)
     time.sleep(3)
     step('b116_lang_after_tap')
@@ -2193,14 +2193,21 @@ def role_line_check():
     res = {}
     bar_tap('talk', wait=5); dismiss(); scroll_to_top(3)
     for nm in (r'Karim Fathy', r'Tamer Gamal'):
-        if tap_scroll(nm, tries=30, wait=3):
-            ns = step('b116_role_profile', scroll=1)
-            t = ' | '.join(texts(ns))
-            res['profile_texts'] = t[:300]
-            res['role_pharmacist'] = bool(re.search(r'Pharmacist', t))
-            res['no_verified_badge'] = not re.search(r'Verified', t)
-            key(4); time.sleep(2)
-            return res
+        for _i in range(30):
+            x = find(nm)
+            if x and 450 < x['cy'] < 1650:
+                break
+            swipe_up(0.25); time.sleep(1)
+        else:
+            continue
+        adb('shell', 'input', 'tap', str(x['cx']), str(x['cy'])); time.sleep(4)
+        ns = step('b116_role_profile', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['profile_texts'] = t[:300]
+        res['role_pharmacist'] = bool(re.search(r'Pharmacist', t))
+        res['no_verified_badge'] = not re.search(r'Verified', t)
+        key(4); time.sleep(2)
+        return res
     res['opened'] = False
     return res
 
