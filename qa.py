@@ -2125,3 +2125,94 @@ if SUITE in ('b110',):
 
 if SUITE in ('b109',):
     guard(suite_b109, 'b109')
+
+
+# ---------- suite b116: username limit, Edit account, password, header, composer ----------
+def open_profile_b116():
+    bar_tap('Settings', wait=5); dismiss(); scroll_to_top(3)
+    if not tap(r'\u062d\u0633\u0627\u0628\u064a|My account|Profile|Dr\. QA Test|moatazyounes96', wait=3):
+        tapxy(540, 470, wait=3)
+
+def edit_sweep_b116(tag, deep):
+    ok = {}
+    open_profile_b116()
+    ns = step('b116_%s_profile' % tag, scroll=1)
+    ok['header'] = bool(find(r'Posts|\u0645\u0646\u0634\u0648\u0631\u0627\u062a'))
+    scroll_to_top(3)
+    if not tap(r'^Edit account$|^\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u062d\u0633\u0627\u0628$', wait=3):
+        ok['edit_open'] = False; return ok
+    ok['edit_open'] = True
+    step('b116_%s_edit' % tag, scroll=3)
+    scroll_to_top(4)
+    if deep:
+        for name, val in (('free', 'qa.free%d' % (int(time.time()) % 100000)), ('reserved', 'admin'), ('long31', 'a' * 31), ('taken', os.environ.get('TAKEN', 'moataz.taken'))):
+            if fill_field_by_label(r'^Username$|\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645', val):
+                key(4); time.sleep(4)
+                ns = step('b116_%s_user_%s' % (tag, name))
+                ok['user_' + name] = ' | '.join(texts(ns))[:260]
+        # save with a free value
+        val = 'qa.free%d' % (int(time.time()) % 100000)
+        fill_field_by_label(r'^Username$|\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645', val)
+        key(4); time.sleep(4)
+        if tap(r'^Save public profile$|^\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0639\u0627\u0645$', wait=5) or tap_scroll(r'^Save public profile$|^\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0639\u0627\u0645$', wait=5):
+            ns = step('b116_%s_user_saved' % tag)
+            ok['save_free'] = ' | '.join(texts(ns))[:260]
+    # password screen
+    if tap_scroll(r'^Change$|^\u062a\u063a\u064a\u064a\u0631$', wait=3):
+        ns = step('b116_%s_password' % tag, scroll=1)
+        ok['password_screen'] = ' | '.join(texts(ns))[:260]
+        key(4); time.sleep(1)
+    key(4); time.sleep(2)
+    return ok
+
+def suite_b116():
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    # light
+    set_appearance(0, 0, 0, 0); relaunch()
+    res['light'] = edit_sweep_b116('light', True)
+    # dark
+    set_appearance(0, 1, 0, 0); relaunch()
+    res['dark'] = edit_sweep_b116('dark', False)
+    # composer + talk feed (light)
+    set_appearance(0, 0, 0, 0); relaunch()
+    bar_tap('talk', wait=5); dismiss()
+    step('b116_talk_home')
+    if tap(r'Share a thought|\u0634\u0627\u0631\u0643 \u0641\u0643\u0631\u0629', wait=3):
+        ns = step('b116_compose')
+        txt = ' | '.join(texts(ns))
+        res['composer_no_new_topic'] = not re.search(r'New topic|\u0645\u0648\u0636\u0648\u0639 \u062c\u062f\u064a\u062f', txt)
+        res['composer_note'] = bool(re.search(r'added automatically|\u064a\u064f\u0636\u0627\u0641 \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627', txt))
+        chips = [x for x in ns if x['click'] and re.match(r'^#', x['text'] or '')]
+        if chips:
+            tapxy(chips[0]['cx'], chips[0]['cy'], wait=2)
+            ns = step('b116_compose_chip')
+            res['chip_inserts_hashtag'] = any(re.search(r'#', x['text'] or '') and 'EditText' in x['cls'] for x in ns)
+        else:
+            res['chip_inserts_hashtag'] = False
+        fill_field_by_label(r'Share a thought|\u0634\u0627\u0631\u0643 \u0641\u0643\u0631\u0629|#', 'QA hashtag post #qahashtag will be removed')
+        key(4); time.sleep(1)
+        step('b116_compose_tag_filled')
+        tap(r'^Post$|^\u0646\u0634\u0631$', wait=6); time.sleep(6)
+        ns = step('b116_after_tag_post', scroll=1)
+        res['post_with_tag'] = bool(find(r'QA hashtag post|qahashtag')) or bool(find(r'Pending review'))
+    # no hashtag
+    bar_tap('talk', wait=5)
+    if tap(r'Share a thought|\u0634\u0627\u0631\u0643 \u0641\u0643\u0631\u0629', wait=3):
+        fill_field_by_label(r'Share a thought|\u0634\u0627\u0631\u0643 \u0641\u0643\u0631\u0629', 'QA plain post no tag will be removed')
+        key(4); time.sleep(1)
+        tap(r'^Post$|^\u0646\u0634\u0631$', wait=6); time.sleep(6)
+        ns = step('b116_after_plain_post', scroll=1)
+        res['post_without_tag'] = bool(find(r'QA plain post')) or bool(find(r'Pending review'))
+    # Arabic
+    set_arabic(); time.sleep(2)
+    relaunch(10)
+    res['arabic'] = edit_sweep_b116('ar', False)
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False))
+    save_logcat('b116')
+
+if SUITE in ('b116',):
+    guard(suite_b116, 'b116')
