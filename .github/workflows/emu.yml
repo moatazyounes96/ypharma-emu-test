@@ -22,13 +22,15 @@ jobs:
       - name: Get APK
         run: |
           curl -fL -o dl.bin "${{ github.event.inputs.apk }}"
-          if head -c 2 dl.bin | grep -q PK; then
-            cp dl.bin app.apk
-          else
+          # an APK and a build-artifact zip both start with PK, so test the container,
+          # not the magic bytes
+          if unzip -l dl.bin >/dev/null 2>&1; then
             mkdir -p apks && unzip -o -q dl.bin -d apks
-            if [ -f apks/app-debug.apk ]; then cp apks/app-debug.apk app.apk
-            elif [ -f apks/app-release-signed.apk ]; then cp apks/app-release-signed.apk app.apk
-            else find apks -name '*.apk' | head -1 | xargs -I{} cp {} app.apk; fi
+            f=$(find apks -name 'app-debug.apk' | head -1)
+            if [ -z "$f" ]; then f=$(find apks -name '*.apk' | head -1); fi
+            cp "$f" app.apk
+          else
+            cp dl.bin app.apk
           fi
           ls -l app.apk && sha256sum app.apk
       - uses: reactivecircus/android-emulator-runner@v2
