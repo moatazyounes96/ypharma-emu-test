@@ -1,0 +1,109 @@
+DONE
+SHOT 01_b109_login 833865 bytes
+== b109_login (out/01_b109_login.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+SHOT 02_qa_login_screen 831710 bytes
+== qa_login_screen (out/02_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 03_b109_home_first_load 451202 bytes
+== b109_home_first_load (out/03_b109_home_first_load.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | talk | Notifications | Settings
+  FIRST-LOAD error card: False
+  categories present: True
+  combinations: 34
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg0_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg1_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg2_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg3_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m1_bg0_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m1_bg1_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m1_bg2_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m1_bg3_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m2_bg0_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m2_bg1_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m2_bg2_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m2_bg3_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m0_bg0_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m0_bg1_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m0_bg2_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m0_bg3_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg0_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg1_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg2_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg3_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m2_bg0_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m2_bg1_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m2_bg2_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m2_bg3_ac0
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg0_ac1
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg0_ac2
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg0_ac3
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg0_ac4
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="0" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st0_m0_bg0_ac5
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg3_ac1
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg3_ac2
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg3_ac3
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg3_ac4
+   prefs debug root='' runas='<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n<map>\n    <int name="style" value="1" />\n    <int name="mode" v' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+  !! prefs not written for st1_m1_bg3_ac5
+  theme matrix done: 34
+  logcat b109: 40350 lines, 1134 fatal-ish
+  LC 12-04 05:59:26.209   287   287 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 05:59:26.252   287   287 I AndroidRuntime: Using default boot image
+  LC 12-04 05:59:26.252   287   287 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 05:59:26.285   291   291 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 05:59:26.317   291   291 I AndroidRuntime: Using default boot image
+  LC 12-04 05:59:26.317   291   291 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 05:59:31.781   843   843 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 05:59:31.808   852   852 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 05:59:34.184  1401  1401 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 05:59:34.215  1401  1401 I AndroidRuntime: Using default boot image
+  LC 12-04 05:59:34.215  1401  1401 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 05:59:34.663  1401  1401 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 05:59:39.313  1401  1401 D AndroidRuntime: Shutting down VM
+  LC 12-04 05:59:47.617  3450  3450 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 05:59:47.627  3450  3450 I AndroidRuntime: Using default boot image
+  LC 12-04 05:59:47.627  3450  3450 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 05:59:47.803  3450  3450 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+  LC 12-04 05:59:47.986  3450  3450 I AndroidRuntime: VM exiting with result code 0.
+  LC 12-04 05:59:48.405  3513  3513 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 05:59:48.406  3513  3513 I AndroidRuntime: Using default boot image
+  LC 12-04 05:59:48.406  3513  3513 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 05:59:48.509  3513  3513 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 05:59:51.062  3513  3513 D AndroidRuntime: Shutting down VM
+  LC 12-04 05:59:54.747  4163  4163 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 05:59:54.748  4163  4163 I AndroidRuntime: Using default boot image
