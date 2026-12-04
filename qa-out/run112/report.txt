@@ -1,0 +1,31 @@
+DONE
+SHOT 01_b112_form_scroll1 580292 bytes
+   b112_form scroll1 texts: ypharma | Select your role: | User | Pharmacist | Doctor | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | ع
+SHOT 02_b112_form_scroll2 523507 bytes
+   b112_form scroll2 texts: Sign In | Create Account | Email | name@example.com | Password | Enter your password | Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20
+SHOT 03_b112_form_scroll3 514898 bytes
+   b112_form scroll3 texts: name@example.com | Password | Enter your password | Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me
+SHOT 04_b112_form_scroll4 690635 bytes
+   b112_form scroll4 texts: Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop.
+SHOT 05_b112_form_scroll5 766267 bytes
+   b112_form scroll5 texts: +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse →
+SHOT 06_b112_form_scroll6 1061264 bytes
+   b112_form scroll6 texts: e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | All clinical records are 100% locally encrypted on your device.
+   b112_form: still changing after 6 swipes
+SHOT 07_b112_picker_picked 1061264 bytes
+== b112_picker_picked (out/07_b112_picker_picked.png)
+   texts: e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Create Account | Already have an account? | Sign in | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | All clinical records are 100% locally encrypted on your device.
+  RESULT picker_grid = PASS label found, face tapped
+SHOT 08_qa_login_screen 719207 bytes
+== qa_login_screen (out/08_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  RESULT login = PASS 
+SHOT 09_b112_profile 179994 bytes
+== b112_profile (out/09_b112_profile.png)
+   texts: Choose a username | It shows under your name in Talk, and can be changed once every 40 days. | e.g. moataz.p | Later | Save
+SHOT 10_b112_profile_scroll1 179994 bytes
+   scroll1 texts: Choose a username | It shows under your name in Talk, and can be changed once every 40 days. | e.g. moataz.p | Later | Save
+  RESULT profile_header = FAIL Choose a username | It shows under your name in Talk, and can be changed once every 40 days. | e.g. moataz.p | Later | Save
+  [tap miss] Share a thought|\u0634\u0627\u0631\u0643 \u0641\u0643\u0631\u0629
+  RESULT compose_open = FAIL share row not found
