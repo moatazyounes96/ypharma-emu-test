@@ -1,0 +1,302 @@
+DONE
+SHOT 01_b110_login 736514 bytes
+== b110_login (out/01_b110_login.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+SHOT 02_qa_login_screen 735011 bytes
+== qa_login_screen (out/02_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+-- sweep st0_m0_bg0
+SHOT 03_w_st0_m0_bg0_home 193943 bytes
+== w_st0_m0_bg0_home (out/03_w_st0_m0_bg0_home.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 04_w_st0_m0_bg0_search_results 208890 bytes
+== w_st0_m0_bg0_search_results (out/04_w_st0_m0_bg0_search_results.png)
+   texts: Back | ypharma | ع | panadol | Clear | All | Human Medicines | Supplements | Herbal | Human medicines | Panadol | 500 mg | Film-coated tablets, orally | 31 | EGP | Paracetamol | Panadol Extra | 108 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 05_w_st0_m0_bg0_search_results_scroll1 180025 bytes
+   scroll1 texts: Back | ypharma | ع | panadol to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 06_w_st0_m0_bg0_detail 180025 bytes
+== w_st0_m0_bg0_detail (out/06_w_st0_m0_bg0_detail.png)
+   texts: Back | ypharma | ع | panadol to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 07_w_st0_m0_bg0_detail_scroll1 181755 bytes
+   scroll1 texts: Back | ypharma | ع | panadol to go | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 08_w_st0_m0_bg0_cat_human 211427 bytes
+== w_st0_m0_bg0_cat_human (out/08_w_st0_m0_bg0_cat_human.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Human medicines | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 09_w_st0_m0_bg0_cat_human_scroll1 213504 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Varnova | 10 mg | Film Coated Tablets, oral | 325 | EGP | Vardenafil | Tribatens | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 10_w_st0_m0_bg0_cat_cosmetics 225247 bytes
+== w_st0_m0_bg0_cat_cosmetics (out/10_w_st0_m0_bg0_cat_cosmetics.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Cosmetics | Cattleya Star Mouthwash Flavors: (Orange, Strawberry, And Mint) | Liquid | Cattleya Star Mouthwash Flavors: (Orange | Strawberry | Jully Touch Hand Wash Fragrance as attached | Viscous liquid | Jully Touch Hand Wash Fragrance as attached | Khor Bakhoor Hair & Body Mist Fragrances: Oud, Amber, Vanilla, Lavender, Rose, Musk | Mist | Khor Bakhoor Hair | Body Mist Fragrances: Oud | Amber | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 11_w_st0_m0_bg0_cat_cosmetics_scroll1 236292 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Jully Touch Hand Wash Fragrance as attached | Viscous liquid | Jully Touch Hand Wash Fragrance as attached | Khor Bakhoor Hair & Body Mist Fragrances: Oud, Amber, Vanilla, Lavender, Rose, Musk | Mist | Khor Bakhoor Hair | Body Mist Fragrances: Oud | Amber | L'oreal Paris Prodigy Kit by Excellence Crème / L'oreal Paris Prodigy Developer | 12% | p-Aminophenol — Colouring cream | Formula No. 1168091 | L'oreal Paris Prodigy Kit by Excellence Crème / L'oreal Paris Prodigy Developer Cream Emulsion | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 12_w_st0_m0_bg0_cat_biocides 216963 bytes
+== w_st0_m0_bg0_cat_biocides (out/12_w_st0_m0_bg0_cat_biocides.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Pesticides and disinfectants | MD ixon flying insect killer | 0.2 % | Aerosol | D | D-trans-cyphenothrin | D-tetramethrin | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Cpc Stop Skin Spray Mosquitoes Repellent | 4.6 % | Aerosol | Citronella oil | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 13_w_st0_m0_bg0_cat_biocides_scroll1 218031 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Cpc Stop Skin Spray Mosquitoes Repellent | 4.6 % | Aerosol | Citronella oil | Classtox flying insects killer aerosol | 0.08 % | Aerosol | D- phenothrin | D-tetramethrin | Flitsol Flying Insect Killer Aerosol | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 14_w_st0_m0_bg0_cat_biological 207044 bytes
+== w_st0_m0_bg0_cat_biological (out/14_w_st0_m0_bg0_cat_biological.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Biologicals | Cerebrolysin | 2 mg/ml | 299 | EGP | 2 mg | ml | 1 ml | 215.2 mg | 10 ml | Plasbumin 20 | 20% | Biological | 1,950 | EGP | Albumin | Imfinzi | 50 mg/ml | 14,300 | EGP | Durvalumab | Which is | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 15_w_st0_m0_bg0_cat_biological_scroll1 210540 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Plasbumin 20 | 20% | Biological | 1,950 | EGP | Albumin | Imfinzi | 50 mg/ml | 14,300 | EGP | Durvalumab | Which is | Survanta | 25 mg/mL | 10,350 | EGP | Phospholipids | Suspended | Stamaril | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 16_w_st0_m0_bg0_tool_dose 129061 bytes
+== w_st0_m0_bg0_tool_dose (out/16_w_st0_m0_bg0_tool_dose.png)
+   texts: Dose Calculator | Weight and age-based pediatric and adult dosing | Dose Calculator: No Cloud Source Yet | The current EDA cloud database project provides registered drug monographs and search projections. Pharmacokinetic dosing tables are not yet available in this database schema. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 17_w_st0_m0_bg0_tool_dose_scroll1 129061 bytes
+   scroll1 texts: Dose Calculator | Weight and age-based pediatric and adult dosing | Dose Calculator: No Cloud Source Yet | The current EDA cloud database project provides registered drug monographs and search projections. Pharmacokinetic dosing tables are not yet available in this database schema. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 18_w_st0_m0_bg0_tool_interactions 142984 bytes
+== w_st0_m0_bg0_tool_interactions (out/18_w_st0_m0_bg0_tool_interactions.png)
+   texts: Back | Drug Interactions Checker | Multi-drug interaction analysis & severity checker | Drug Interactions: No Data Source Yet | The current EDA cloud database holds official product registrations and monograph texts. An automated pair interaction matrix is not present in this database, and honest state is shown without fabricating clinical data. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 19_w_st0_m0_bg0_tool_interactions_scroll1 143087 bytes
+   scroll1 texts: Back | Drug Interactions Checker | Multi-drug interaction analysis & severity checker | Drug Interactions: No Data Source Yet | The current EDA cloud database holds official product registrations and monograph texts. An automated pair interaction matrix is not present in this database, and honest state is shown without fabricating clinical data. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 20_w_st0_m0_bg0_reminders 122317 bytes
+== w_st0_m0_bg0_reminders (out/20_w_st0_m0_bg0_reminders.png)
+   texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 21_w_st0_m0_bg0_reminders_scroll1 122317 bytes
+   scroll1 texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 22_w_st0_m0_bg0_talk 254304 bytes
+== w_st0_m0_bg0_talk (out/22_w_st0_m0_bg0_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. إيه اللي بتاخده للصداع؟ #صداع #باراسيتامول | باراسيتامول | 40% | إيبوبروفين | 20% | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 23_w_st0_m0_bg0_talk_scroll1 251993 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | 0 | 1 | 0 | Dr. User |  on Paramol | Patient · 1d ago | Seeded post to verify the pharmacist badge in the feed. | 0 | 0 | 0 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 24_w_st0_m0_bg0_notifications 147836 bytes
+== w_st0_m0_bg0_notifications (out/24_w_st0_m0_bg0_notifications.png)
+   texts: New update | 2026-12-04 | Version 1.0.111 is available. | New update | 2026-12-03 | Version 1.0.104 is available. | New update | 2026-12-03 | Version 1.0.86 is available. | تجربه | 2026-12-03 | تجربة نص | New update | 2026-12-03 | Version 1.0.79 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 25_w_st0_m0_bg0_notifications_scroll1 147836 bytes
+   scroll1 texts: New update | 2026-12-04 | Version 1.0.111 is available. | New update | 2026-12-03 | Version 1.0.104 is available. | New update | 2026-12-03 | Version 1.0.86 is available. | تجربه | 2026-12-03 | تجربة نص | New update | 2026-12-03 | Version 1.0.79 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 26_w_st0_m0_bg0_settings 188104 bytes
+== w_st0_m0_bg0_settings (out/26_w_st0_m0_bg0_settings.png)
+   texts: Settings | Dr. QA Test | moatazyounes96+ypqa2@gmail.com | Not verified | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 27_w_st0_m0_bg0_settings_scroll1 177904 bytes
+   scroll1 texts: Settings | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Your plan can change from the admin dashboard or with an invite code. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 28_w_st0_m0_bg0_settings_scroll2 176264 bytes
+   scroll2 texts: Settings | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Your plan can change from the admin dashboard or with an invite code. | Have an invite code? | PRO-XXXX-XXXX | Redeem | LANGUAGE & LOCALIZATION | English | عربي | Medicines | Reminders | Talk | Notifications | Settings
+  [tap miss] ^(Account|Profile|My account|\u062d\u0633\u0627\u0628\u064a)$
+-- sweep st0_m1_bg0
+SHOT 29_w_st0_m1_bg0_home 173117 bytes
+== w_st0_m1_bg0_home (out/29_w_st0_m1_bg0_home.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 30_w_st0_m1_bg0_search_results 201993 bytes
+== w_st0_m1_bg0_search_results (out/30_w_st0_m1_bg0_search_results.png)
+   texts: Back | ypharma | ع | panadol | Clear | All | Human Medicines | Supplements | Herbal | Human medicines | Panadol | 500 mg | Film-coated tablets, orally | 31 | EGP | Paracetamol | Panadol Extra | 108 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 31_w_st0_m1_bg0_search_results_scroll1 176252 bytes
+   scroll1 texts: Back | ypharma | ع | panadol to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 32_w_st0_m1_bg0_detail 176252 bytes
+== w_st0_m1_bg0_detail (out/32_w_st0_m1_bg0_detail.png)
+   texts: Back | ypharma | ع | panadol to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 33_w_st0_m1_bg0_detail_scroll1 176371 bytes
+   scroll1 texts: Back | ypharma | ع | panadol to go | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 34_w_st0_m1_bg0_cat_human 200025 bytes
+== w_st0_m1_bg0_cat_human (out/34_w_st0_m1_bg0_cat_human.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Human medicines | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 35_w_st0_m1_bg0_cat_human_scroll1 204965 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Varnova | 10 mg | Film Coated Tablets, oral | 325 | EGP | Vardenafil | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 36_w_st0_m1_bg0_cat_cosmetics 215910 bytes
+== w_st0_m1_bg0_cat_cosmetics (out/36_w_st0_m1_bg0_cat_cosmetics.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Cosmetics | Cattleya Star Mouthwash Flavors: (Orange, Strawberry, And Mint) | Liquid | Cattleya Star Mouthwash Flavors: (Orange | Strawberry | Jully Touch Hand Wash Fragrance as attached | Viscous liquid | Jully Touch Hand Wash Fragrance as attached | Khor Bakhoor Hair & Body Mist Fragrances: Oud, Amber, Vanilla, Lavender, Rose, Musk | Mist | Khor Bakhoor Hair | Body Mist Fragrances: Oud | Amber | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 37_w_st0_m1_bg0_cat_cosmetics_scroll1 212593 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Jully Touch Hand Wash Fragrance as attached | Viscous liquid | Jully Touch Hand Wash Fragrance as attached | Khor Bakhoor Hair & Body Mist Fragrances: Oud, Amber, Vanilla, Lavender, Rose, Musk | Mist | Khor Bakhoor Hair | Body Mist Fragrances: Oud | Amber | L'oreal Paris Prodigy Kit by Excellence Crème / L'oreal Paris Prodigy Developer | 12% | p-Aminophenol — Colouring cream | Formula No. 1168091 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 38_w_st0_m1_bg0_cat_biocides 205061 bytes
+== w_st0_m1_bg0_cat_biocides (out/38_w_st0_m1_bg0_cat_biocides.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Pesticides and disinfectants | MD ixon flying insect killer | 0.2 % | Aerosol | D | D-trans-cyphenothrin | D-tetramethrin | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Cpc Stop Skin Spray Mosquitoes Repellent | 4.6 % | Aerosol | Citronella oil | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 39_w_st0_m1_bg0_cat_biocides_scroll1 204307 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Cpc Stop Skin Spray Mosquitoes Repellent | 4.6 % | Aerosol | Citronella oil | Classtox flying insects killer aerosol | 0.08 % | Aerosol | D- phenothrin | D-tetramethrin | Flitsol Flying Insect Killer Aerosol | 0.2 % | Aerosol | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 40_w_st0_m1_bg0_cat_biological 198605 bytes
+== w_st0_m1_bg0_cat_biological (out/40_w_st0_m1_bg0_cat_biological.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Biologicals | Cerebrolysin | 2 mg/ml | 299 | EGP | 2 mg | ml | 1 ml | 215.2 mg | 10 ml | Plasbumin 20 | 20% | Biological | 1,950 | EGP | Albumin | Imfinzi | 50 mg/ml | 14,300 | EGP | Durvalumab | Which is | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 41_w_st0_m1_bg0_cat_biological_scroll1 197929 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | 2 mg | ml | 1 ml | 215.2 mg | 10 ml | Plasbumin 20 | 20% | Biological | 1,950 | EGP | Albumin | Imfinzi | 50 mg/ml | 14,300 | EGP | Durvalumab | Which is | Survanta | 25 mg/mL | 10,350 | EGP | Phospholipids | Suspended | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 42_w_st0_m1_bg0_tool_dose 124373 bytes
+== w_st0_m1_bg0_tool_dose (out/42_w_st0_m1_bg0_tool_dose.png)
+   texts: Dose Calculator | Weight and age-based pediatric and adult dosing | Dose Calculator: No Cloud Source Yet | The current EDA cloud database project provides registered drug monographs and search projections. Pharmacokinetic dosing tables are not yet available in this database schema. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 43_w_st0_m1_bg0_tool_dose_scroll1 124373 bytes
+   scroll1 texts: Dose Calculator | Weight and age-based pediatric and adult dosing | Dose Calculator: No Cloud Source Yet | The current EDA cloud database project provides registered drug monographs and search projections. Pharmacokinetic dosing tables are not yet available in this database schema. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 44_w_st0_m1_bg0_tool_interactions 136248 bytes
+== w_st0_m1_bg0_tool_interactions (out/44_w_st0_m1_bg0_tool_interactions.png)
+   texts: Back | Drug Interactions Checker | Multi-drug interaction analysis & severity checker | Drug Interactions: No Data Source Yet | The current EDA cloud database holds official product registrations and monograph texts. An automated pair interaction matrix is not present in this database, and honest state is shown without fabricating clinical data. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 45_w_st0_m1_bg0_tool_interactions_scroll1 136248 bytes
+   scroll1 texts: Back | Drug Interactions Checker | Multi-drug interaction analysis & severity checker | Drug Interactions: No Data Source Yet | The current EDA cloud database holds official product registrations and monograph texts. An automated pair interaction matrix is not present in this database, and honest state is shown without fabricating clinical data. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 46_w_st0_m1_bg0_reminders 112466 bytes
+== w_st0_m1_bg0_reminders (out/46_w_st0_m1_bg0_reminders.png)
+   texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 47_w_st0_m1_bg0_reminders_scroll1 112466 bytes
+   scroll1 texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 48_w_st0_m1_bg0_talk 246318 bytes
+== w_st0_m1_bg0_talk (out/48_w_st0_m1_bg0_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. إيه اللي بتاخده للصداع؟ #صداع #باراسيتامول | باراسيتامول | 40% | إيبوبروفين | 20% | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 49_w_st0_m1_bg0_talk_scroll1 240695 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | 0 | 1 | 0 | Dr. User |  on Paramol | Patient · 1d ago | Seeded post to verify the pharmacist badge in the feed. | 0 | 0 | 0 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 50_w_st0_m1_bg0_notifications 138217 bytes
+== w_st0_m1_bg0_notifications (out/50_w_st0_m1_bg0_notifications.png)
+   texts: New update | 2026-12-04 | Version 1.0.111 is available. | New update | 2026-12-03 | Version 1.0.104 is available. | New update | 2026-12-03 | Version 1.0.86 is available. | تجربه | 2026-12-03 | تجربة نص | New update | 2026-12-03 | Version 1.0.79 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 51_w_st0_m1_bg0_notifications_scroll1 138217 bytes
+   scroll1 texts: New update | 2026-12-04 | Version 1.0.111 is available. | New update | 2026-12-03 | Version 1.0.104 is available. | New update | 2026-12-03 | Version 1.0.86 is available. | تجربه | 2026-12-03 | تجربة نص | New update | 2026-12-03 | Version 1.0.79 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 52_w_st0_m1_bg0_settings 178562 bytes
+== w_st0_m1_bg0_settings (out/52_w_st0_m1_bg0_settings.png)
+   texts: Settings | Dr. QA Test | moatazyounes96+ypqa2@gmail.com | Not verified | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 53_w_st0_m1_bg0_settings_scroll1 163277 bytes
+   scroll1 texts: Settings | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 54_w_st0_m1_bg0_settings_scroll2 173277 bytes
+   scroll2 texts: Settings | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Your plan can change from the admin dashboard or with an invite code. | Have an invite code? | PRO-XXXX-XXXX | Redeem | Medicines | Reminders | Talk | Notifications | Settings
+  [tap miss] ^(Account|Profile|My account|\u062d\u0633\u0627\u0628\u064a)$
+-- sweep st1_m0_bg0
+SHOT 55_w_st1_m0_bg0_home 196959 bytes
+== w_st1_m0_bg0_home (out/55_w_st1_m0_bg0_home.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 56_w_st1_m0_bg0_search_results 207504 bytes
+== w_st1_m0_bg0_search_results (out/56_w_st1_m0_bg0_search_results.png)
+   texts: Back | ypharma | ع | panadol | Clear | All | Human Medicines | Supplements | Herbal | Human medicines | Panadol | 500 mg | Film-coated tablets, orally | 31 | EGP | Paracetamol | Panadol Extra | 108 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 57_w_st1_m0_bg0_search_results_scroll1 180081 bytes
+   scroll1 texts: Back | ypharma | ع | panadol to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 58_w_st1_m0_bg0_detail 180081 bytes
+== w_st1_m0_bg0_detail (out/58_w_st1_m0_bg0_detail.png)
+   texts: Back | ypharma | ع | panadol to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 59_w_st1_m0_bg0_detail_scroll1 182710 bytes
+   scroll1 texts: Back | ypharma | ع | panadol to go | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 60_w_st1_m0_bg0_cat_human 211558 bytes
+== w_st1_m0_bg0_cat_human (out/60_w_st1_m0_bg0_cat_human.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Human medicines | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 61_w_st1_m0_bg0_cat_human_scroll1 214231 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Varnova | 10 mg | Film Coated Tablets, oral | 325 | EGP | Vardenafil | Tribatens | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 62_w_st1_m0_bg0_cat_cosmetics 226057 bytes
+== w_st1_m0_bg0_cat_cosmetics (out/62_w_st1_m0_bg0_cat_cosmetics.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Cosmetics | Cattleya Star Mouthwash Flavors: (Orange, Strawberry, And Mint) | Liquid | Cattleya Star Mouthwash Flavors: (Orange | Strawberry | Jully Touch Hand Wash Fragrance as attached | Viscous liquid | Jully Touch Hand Wash Fragrance as attached | Khor Bakhoor Hair & Body Mist Fragrances: Oud, Amber, Vanilla, Lavender, Rose, Musk | Mist | Khor Bakhoor Hair | Body Mist Fragrances: Oud | Amber | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 63_w_st1_m0_bg0_cat_cosmetics_scroll1 228241 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Jully Touch Hand Wash Fragrance as attached | Viscous liquid | Jully Touch Hand Wash Fragrance as attached | Khor Bakhoor Hair & Body Mist Fragrances: Oud, Amber, Vanilla, Lavender, Rose, Musk | Mist | Khor Bakhoor Hair | Body Mist Fragrances: Oud | Amber | L'oreal Paris Prodigy Kit by Excellence Crème / L'oreal Paris Prodigy Developer | 12% | p-Aminophenol — Colouring cream | Formula No. 1168091 | L'oreal Paris Prodigy Kit by Excellence Crème / L'oreal Paris Prodigy Developer Cream Emulsion | 12% | Cream | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 64_w_st1_m0_bg0_cat_biocides 218084 bytes
+== w_st1_m0_bg0_cat_biocides (out/64_w_st1_m0_bg0_cat_biocides.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Pesticides and disinfectants | MD ixon flying insect killer | 0.2 % | Aerosol | D | D-trans-cyphenothrin | D-tetramethrin | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Cpc Stop Skin Spray Mosquitoes Repellent | 4.6 % | Aerosol | Citronella oil | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 65_w_st1_m0_bg0_cat_biocides_scroll1 217033 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Cpc Stop Skin Spray Mosquitoes Repellent | 4.6 % | Aerosol | Citronella oil | Classtox flying insects killer aerosol | 0.08 % | Aerosol | D- phenothrin | D-tetramethrin | Flitsol Flying Insect Killer Aerosol | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 66_w_st1_m0_bg0_cat_biological 207525 bytes
+== w_st1_m0_bg0_cat_biological (out/66_w_st1_m0_bg0_cat_biological.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Biologicals | Cerebrolysin | 2 mg/ml | 299 | EGP | 2 mg | ml | 1 ml | 215.2 mg | 10 ml | Plasbumin 20 | 20% | Biological | 1,950 | EGP | Albumin | Imfinzi | 50 mg/ml | 14,300 | EGP | Durvalumab | Which is | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 67_w_st1_m0_bg0_cat_biological_scroll1 209439 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | 2 mg | ml | 1 ml | 215.2 mg | 10 ml | Plasbumin 20 | 20% | Biological | 1,950 | EGP | Albumin | Imfinzi | 50 mg/ml | 14,300 | EGP | Durvalumab | Which is | Survanta | 25 mg/mL | 10,350 | EGP | Phospholipids | Suspended | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 68_w_st1_m0_bg0_tool_dose 139721 bytes
+== w_st1_m0_bg0_tool_dose (out/68_w_st1_m0_bg0_tool_dose.png)
+   texts: Dose Calculator | Weight and age-based pediatric and adult dosing | Dose Calculator: No Cloud Source Yet | The current EDA cloud database project provides registered drug monographs and search projections. Pharmacokinetic dosing tables are not yet available in this database schema. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 69_w_st1_m0_bg0_tool_dose_scroll1 139721 bytes
+   scroll1 texts: Dose Calculator | Weight and age-based pediatric and adult dosing | Dose Calculator: No Cloud Source Yet | The current EDA cloud database project provides registered drug monographs and search projections. Pharmacokinetic dosing tables are not yet available in this database schema. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 70_w_st1_m0_bg0_tool_interactions 153379 bytes
+== w_st1_m0_bg0_tool_interactions (out/70_w_st1_m0_bg0_tool_interactions.png)
+   texts: Back | Drug Interactions Checker | Multi-drug interaction analysis & severity checker | Drug Interactions: No Data Source Yet | The current EDA cloud database holds official product registrations and monograph texts. An automated pair interaction matrix is not present in this database, and honest state is shown without fabricating clinical data. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 71_w_st1_m0_bg0_tool_interactions_scroll1 153379 bytes
+   scroll1 texts: Back | Drug Interactions Checker | Multi-drug interaction analysis & severity checker | Drug Interactions: No Data Source Yet | The current EDA cloud database holds official product registrations and monograph texts. An automated pair interaction matrix is not present in this database, and honest state is shown without fabricating clinical data. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 72_w_st1_m0_bg0_reminders 121765 bytes
+== w_st1_m0_bg0_reminders (out/72_w_st1_m0_bg0_reminders.png)
+   texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 73_w_st1_m0_bg0_reminders_scroll1 121765 bytes
+   scroll1 texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 74_w_st1_m0_bg0_talk 252238 bytes
+== w_st1_m0_bg0_talk (out/74_w_st1_m0_bg0_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. إيه اللي بتاخده للصداع؟ #صداع #باراسيتامول | باراسيتامول | 40% | إيبوبروفين | 20% | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 75_w_st1_m0_bg0_talk_scroll1 247694 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | 0 | 1 | 0 | Dr. User |  on Paramol | Patient · 1d ago | Seeded post to verify the pharmacist badge in the feed. | 0 | 0 | 0 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 76_w_st1_m0_bg0_notifications 152391 bytes
+== w_st1_m0_bg0_notifications (out/76_w_st1_m0_bg0_notifications.png)
+   texts: New update | 2026-12-04 | Version 1.0.111 is available. | New update | 2026-12-03 | Version 1.0.104 is available. | New update | 2026-12-03 | Version 1.0.86 is available. | تجربه | 2026-12-03 | تجربة نص | New update | 2026-12-03 | Version 1.0.79 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 77_w_st1_m0_bg0_notifications_scroll1 152391 bytes
+   scroll1 texts: New update | 2026-12-04 | Version 1.0.111 is available. | New update | 2026-12-03 | Version 1.0.104 is available. | New update | 2026-12-03 | Version 1.0.86 is available. | تجربه | 2026-12-03 | تجربة نص | New update | 2026-12-03 | Version 1.0.79 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 78_w_st1_m0_bg0_settings 188403 bytes
+== w_st1_m0_bg0_settings (out/78_w_st1_m0_bg0_settings.png)
+   texts: Settings | Dr. QA Test | moatazyounes96+ypqa2@gmail.com | Not verified | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 79_w_st1_m0_bg0_settings_scroll1 179944 bytes
+   scroll1 texts: Settings | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Your plan can change from the admin dashboard or with an invite code. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 80_w_st1_m0_bg0_settings_scroll2 179319 bytes
+   scroll2 texts: Settings | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Your plan can change from the admin dashboard or with an invite code. | Have an invite code? | PRO-XXXX-XXXX | Redeem | LANGUAGE & LOCALIZATION | English | عربي | Medicines | Reminders | Talk | Notifications | Settings
+  [tap miss] ^(Account|Profile|My account|\u062d\u0633\u0627\u0628\u064a)$
+-- sweep st1_m1_bg0
+SHOT 81_w_st1_m1_bg0_home 176667 bytes
+== w_st1_m1_bg0_home (out/81_w_st1_m1_bg0_home.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 82_w_st1_m1_bg0_search_results 202883 bytes
+== w_st1_m1_bg0_search_results (out/82_w_st1_m1_bg0_search_results.png)
+   texts: Back | ypharma | ع | panadol | Clear | All | Human Medicines | Supplements | Herbal | Human medicines | Panadol | 500 mg | Film-coated tablets, orally | 31 | EGP | Paracetamol | Panadol Extra | 108 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 83_w_st1_m1_bg0_search_results_scroll1 178393 bytes
+   scroll1 texts: Back | ypharma | ع | panadol to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 84_w_st1_m1_bg0_detail 178393 bytes
+== w_st1_m1_bg0_detail (out/84_w_st1_m1_bg0_detail.png)
+   texts: Back | ypharma | ع | panadol to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 85_w_st1_m1_bg0_detail_scroll1 180410 bytes
+   scroll1 texts: Back | ypharma | ع | panadol to go | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 86_w_st1_m1_bg0_cat_human 201005 bytes
+== w_st1_m1_bg0_cat_human (out/86_w_st1_m1_bg0_cat_human.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Human medicines | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 87_w_st1_m1_bg0_cat_human_scroll1 204499 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Varnova | 10 mg | Film Coated Tablets, oral | 325 | EGP | Vardenafil | Tribatens | 73.50 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 88_w_st1_m1_bg0_cat_cosmetics 217086 bytes
+== w_st1_m1_bg0_cat_cosmetics (out/88_w_st1_m1_bg0_cat_cosmetics.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Cosmetics | Cattleya Star Mouthwash Flavors: (Orange, Strawberry, And Mint) | Liquid | Cattleya Star Mouthwash Flavors: (Orange | Strawberry | Jully Touch Hand Wash Fragrance as attached | Viscous liquid | Jully Touch Hand Wash Fragrance as attached | Khor Bakhoor Hair & Body Mist Fragrances: Oud, Amber, Vanilla, Lavender, Rose, Musk | Mist | Khor Bakhoor Hair | Body Mist Fragrances: Oud | Amber | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 89_w_st1_m1_bg0_cat_cosmetics_scroll1 221034 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Viscous liquid | Jully Touch Hand Wash Fragrance as attached | Khor Bakhoor Hair & Body Mist Fragrances: Oud, Amber, Vanilla, Lavender, Rose, Musk | Mist | Khor Bakhoor Hair | Body Mist Fragrances: Oud | Amber | L'oreal Paris Prodigy Kit by Excellence Crème / L'oreal Paris Prodigy Developer | 12% | p-Aminophenol — Colouring cream | Formula No. 1168091 | L'oreal Paris Prodigy Kit by Excellence Crème / L'oreal Paris Prodigy Developer Cream Emulsion | 12% | Cream | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 90_w_st1_m1_bg0_cat_biocides 206392 bytes
+== w_st1_m1_bg0_cat_biocides (out/90_w_st1_m1_bg0_cat_biocides.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Pesticides and disinfectants | MD ixon flying insect killer | 0.2 % | Aerosol | D | D-trans-cyphenothrin | D-tetramethrin | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Cpc Stop Skin Spray Mosquitoes Repellent | 4.6 % | Aerosol | Citronella oil | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 91_w_st1_m1_bg0_cat_biocides_scroll1 205084 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Cpc Stop Skin Spray Mosquitoes Repellent | 4.6 % | Aerosol | Citronella oil | Classtox flying insects killer aerosol | 0.08 % | Aerosol | D- phenothrin | D-tetramethrin | Flitsol Flying Insect Killer Aerosol | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 92_w_st1_m1_bg0_cat_biological 200020 bytes
+== w_st1_m1_bg0_cat_biological (out/92_w_st1_m1_bg0_cat_biological.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Biologicals | Cerebrolysin | 2 mg/ml | 299 | EGP | 2 mg | ml | 1 ml | 215.2 mg | 10 ml | Plasbumin 20 | 20% | Biological | 1,950 | EGP | Albumin | Imfinzi | 50 mg/ml | 14,300 | EGP | Durvalumab | Which is | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 93_w_st1_m1_bg0_cat_biological_scroll1 200450 bytes
+   scroll1 texts: Back | ypharma | ع | All | Human Medicines | Supplements | Herbal | Plasbumin 20 | 20% | Biological | 1,950 | EGP | Albumin | Imfinzi | 50 mg/ml | 14,300 | EGP | Durvalumab | Which is | Survanta | 25 mg/mL | 10,350 | EGP | Phospholipids | Suspended | Stamaril | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 94_w_st1_m1_bg0_tool_dose 129970 bytes
+== w_st1_m1_bg0_tool_dose (out/94_w_st1_m1_bg0_tool_dose.png)
+   texts: Dose Calculator | Weight and age-based pediatric and adult dosing | Dose Calculator: No Cloud Source Yet | The current EDA cloud database project provides registered drug monographs and search projections. Pharmacokinetic dosing tables are not yet available in this database schema. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 95_w_st1_m1_bg0_tool_dose_scroll1 129970 bytes
+   scroll1 texts: Dose Calculator | Weight and age-based pediatric and adult dosing | Dose Calculator: No Cloud Source Yet | The current EDA cloud database project provides registered drug monographs and search projections. Pharmacokinetic dosing tables are not yet available in this database schema. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 96_w_st1_m1_bg0_tool_interactions 143047 bytes
+== w_st1_m1_bg0_tool_interactions (out/96_w_st1_m1_bg0_tool_interactions.png)
+   texts: Back | Drug Interactions Checker | Multi-drug interaction analysis & severity checker | Drug Interactions: No Data Source Yet | The current EDA cloud database holds official product registrations and monograph texts. An automated pair interaction matrix is not present in this database, and honest state is shown without fabricating clinical data. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 97_w_st1_m1_bg0_tool_interactions_scroll1 143047 bytes
+   scroll1 texts: Back | Drug Interactions Checker | Multi-drug interaction analysis & severity checker | Drug Interactions: No Data Source Yet | The current EDA cloud database holds official product registrations and monograph texts. An automated pair interaction matrix is not present in this database, and honest state is shown without fabricating clinical data. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 98_w_st1_m1_bg0_reminders 111859 bytes
+== w_st1_m1_bg0_reminders (out/98_w_st1_m1_bg0_reminders.png)
+   texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 99_w_st1_m1_bg0_reminders_scroll1 111859 bytes
+   scroll1 texts: Today's Doses | Today · Friday, 4 December | Wed 2 | Yesterday | Today | Tomorrow | Sun 6 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 100_w_st1_m1_bg0_talk 251803 bytes
+== w_st1_m1_bg0_talk (out/100_w_st1_m1_bg0_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. إيه اللي بتاخده للصداع؟ #صداع #باراسيتامول | باراسيتامول | 40% | إيبوبروفين | 20% | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 101_w_st1_m1_bg0_talk_scroll1 251339 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #باراسيتامول | #برد | #صداع | #فيتامين_سي | حاجة تانية | 40% | 5 votes | 0 | 0 | 0 | Dr. User |  on Paramol | Patient · 21h ago | QA TEST CONTENT - للتجربة فقط. تجربة فيتامين سي مع #برد #فيتامين_سي | 0 | 1 | 0 | Dr. User |  on Paramol | Patient · 1d ago | Seeded post to verify the pharmacist badge in the feed. | 0 | 0 | 0 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 102_w_st1_m1_bg0_notifications 139918 bytes
+== w_st1_m1_bg0_notifications (out/102_w_st1_m1_bg0_notifications.png)
+   texts: New update | 2026-12-04 | Version 1.0.111 is available. | New update | 2026-12-03 | Version 1.0.104 is available. | New update | 2026-12-03 | Version 1.0.86 is available. | تجربه | 2026-12-03 | تجربة نص | New update | 2026-12-03 | Version 1.0.79 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 103_w_st1_m1_bg0_notifications_scroll1 139918 bytes
+   scroll1 texts: New update | 2026-12-04 | Version 1.0.111 is available. | New update | 2026-12-03 | Version 1.0.104 is available. | New update | 2026-12-03 | Version 1.0.86 is available. | تجربه | 2026-12-03 | تجربة نص | New update | 2026-12-03 | Version 1.0.79 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 104_w_st1_m1_bg0_settings 179727 bytes
+== w_st1_m1_bg0_settings (out/104_w_st1_m1_bg0_settings.png)
+   texts: Settings | Dr. QA Test | moatazyounes96+ypqa2@gmail.com | Not verified | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 105_w_st1_m1_bg0_settings_scroll1 166871 bytes
+   scroll1 texts: Settings | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Your plan can change from the admin dashboard or with an invite code. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 106_w_st1_m1_bg0_settings_scroll2 165132 bytes
+   scroll2 texts: Settings | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Free (50) | Your plan can change from the admin dashboard or with an invite code. | Have an invite code? | PRO-XXXX-XXXX | Redeem | LANGUAGE & LOCALIZATION | Medicines | Reminders | Talk | Notifications | Settings
+  [tap miss] ^(Account|Profile|My account|\u062d\u0633\u0627\u0628\u064a)$
+  logcat b110: 40581 lines, 670 fatal-ish
+  LC 12-04 07:27:55.642   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 07:27:55.678   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 07:27:55.678   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 07:27:55.809   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 07:27:55.847   286   286 I AndroidRuntime: Using default boot image
+  LC 12-04 07:27:55.848   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 07:28:03.068   858   858 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 07:28:03.100   864   864 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 07:54:03.141 21743 21743 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 07:54:03.145 21743 21743 D AndroidRuntime: Shutting down VM
+  LC 12-04 07:54:03.605 21756 21756 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 07:54:03.617 21756 21756 I AndroidRuntime: Using default boot image
+  LC 12-04 07:54:03.617 21756 21756 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 07:54:03.675 21756 21756 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 07:54:03.679 21756 21756 D AndroidRuntime: Shutting down VM
+  LC 12-04 07:54:04.137 21769 21769 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 07:54:04.139 21769 21769 I AndroidRuntime: Using default boot image
+  LC 12-04 07:54:04.139 21769 21769 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 07:54:04.195 21769 21769 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 07:54:04.198 21769 21769 D AndroidRuntime: Shutting down VM
+  LC 12-04 07:54:04.657 21782 21782 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 07:54:04.669 21782 21782 I AndroidRuntime: Using default boot image
+  LC 12-04 07:54:04.669 21782 21782 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 07:54:04.725 21782 21782 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 07:54:04.729 21782 21782 D AndroidRuntime: Shutting down VM
