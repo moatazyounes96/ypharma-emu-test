@@ -1,0 +1,140 @@
+DONE
+SHOT 01_qa_login_screen 735237 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+   prefs debug root='' runas='' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+SHOT 02_b116_light_profile 213855 bytes
+== b116_light_profile (out/02_b116_light_profile.png)
+   texts: YP Community | Moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | Choose a username | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | My posts | Saved | No posts yet | Profile
+SHOT 03_b116_light_profile_scroll1 213941 bytes
+   scroll1 texts: YP Community | Moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | Choose a username | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | My posts | Saved | No posts yet | Profile
+SHOT 04_b116_light_edit 87308 bytes
+== b116_light_edit (out/04_b116_light_edit.png)
+   texts: Edit account | Upload a photo from files | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | Name (English) | Phone | Save details
+SHOT 05_b116_light_edit_scroll1 94975 bytes
+   scroll1 texts: Edit account | Upload a photo from files | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username
+SHOT 06_b116_light_edit_scroll2 83864 bytes
+   scroll2 texts: Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | 0/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 07_b116_light_edit_scroll3 87587 bytes
+   scroll3 texts: Edit account | Save details | Public profile | This is what other members see in Talk. | Username | 0/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile
+SHOT 08_b116_light_user_free 89783 bytes
+== b116_light_user_free (out/08_b116_light_user_free.png)
+   texts: Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | qafree93559 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 09_b116_light_user_reserved 88366 bytes
+== b116_light_user_reserved (out/09_b116_light_user_reserved.png)
+   texts: Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | admin | That username is reserved. | 5/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 10_b116_light_user_long31 90148 bytes
+== b116_light_user_long31 (out/10_b116_light_user_long31.png)
+   texts: Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | A username can be at most 30 characters. | 31/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 11_b116_light_user_taken 87994 bytes
+== b116_light_user_taken (out/11_b116_light_user_taken.png)
+   texts: Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | karimfathy | Available. | 10/30 characters. It can be changed once every 40 days. | Location | Short bio
+  [tap miss] ^Save public profile$|^\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0639\u0627\u0645$
+SHOT 12_b116_light_user_saved 94990 bytes
+== b116_light_user_saved (out/12_b116_light_user_saved.png)
+   texts: Edit account | Public profile | This is what other members see in Talk. | Username | qafree93828 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile
+SHOT 13_b116_light_email 106819 bytes
+== b116_light_email (out/13_b116_light_email.png)
+   texts: Edit account | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Public profile saved. | Account security | Email | moatazyounes96+ypqa3@gmail.com | Cancel | New email
+SHOT 14_b116_light_email_scroll1 116733 bytes
+   scroll1 texts: Edit account | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Public profile saved. | Account security | Email | moatazyounes96+ypqa3@gmail.com | Cancel | New email | We send a confirmation link to the new address. Your current email stays your login until you confirm the new one. | Send the confirmation link | Password | Change
+SHOT 15_b116_light_password 97763 bytes
+== b116_light_password (out/15_b116_light_password.png)
+   texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+SHOT 16_b116_light_password_scroll1 97763 bytes
+   scroll1 texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+   prefs debug root='' runas='' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+SHOT 17_b116_dark_profile 208844 bytes
+== b116_dark_profile (out/17_b116_dark_profile.png)
+   texts: YP Community | Moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | @qafree93828 | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | My posts | Saved | No posts yet | Profile
+SHOT 18_b116_dark_profile_scroll1 208844 bytes
+   scroll1 texts: YP Community | Moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | @qafree93828 | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | My posts | Saved | No posts yet | Profile
+SHOT 19_b116_dark_edit 87804 bytes
+== b116_dark_edit (out/19_b116_dark_edit.png)
+   texts: Edit account | Upload a photo from files | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | Name (English) | Phone | Save details
+SHOT 20_b116_dark_edit_scroll1 99446 bytes
+   scroll1 texts: Edit account | Personal details | Name (Arabic) | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | qafree93828 | Available. | 11/30 characters. It can be changed once every 40 days.
+SHOT 21_b116_dark_edit_scroll2 88851 bytes
+   scroll2 texts: Edit account | Phone | Save details | Public profile | This is what other members see in Talk. | Username | qafree93828 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 22_b116_dark_edit_scroll3 98588 bytes
+   scroll3 texts: Edit account | Public profile | This is what other members see in Talk. | Username | qafree93828 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile
+SHOT 23_b116_dark_email 102184 bytes
+== b116_dark_email (out/23_b116_dark_email.png)
+   texts: Edit account | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa3@gmail.com | Cancel | New email
+SHOT 24_b116_dark_email_scroll1 110627 bytes
+   scroll1 texts: Edit account | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa3@gmail.com | Cancel | New email | We send a confirmation link to the new address. Your current email stays your login until you confirm the new one. | Send the confirmation link | Password | Change
+SHOT 25_b116_dark_password 97063 bytes
+== b116_dark_password (out/25_b116_dark_password.png)
+   texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+SHOT 26_b116_dark_password_scroll1 97063 bytes
+   scroll1 texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+   prefs debug root='' runas='' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+SHOT 27_b116_talk_home 277251 bytes
+== b116_talk_home (out/27_b116_talk_home.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Yasmine Reda | User · 2h ago | What is the minimum routine you would keep? Mine is cleanser, moisturizer, sunscreen. Anything I am missing? | 13 | 0 | 0 | Youssef Nabil | User · 4h ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Khaled Ramadan | User · 5h ago | بقالي شهرين بمشي نص ساعة كل يوم. حاسس بفرق في الطاقة. تجربة شخصية مش اكتر. | Medicines | Reminders | Talk | 7 | Notifications | Settings
+SHOT 28_b116_compose 77071 bytes
+== b116_compose (out/28_b116_compose.png)
+   texts: Create a post in Talk | Cancel | Topic | The topic is added automatically from a hashtag you type. | Talk about a specific drug (optional) | Share a thought, a discussion, or a poll in Talk... | Add a poll (optional) | Post
+SHOT 29_b116_compose_tag_filled 81272 bytes
+== b116_compose_tag_filled (out/29_b116_compose_tag_filled.png)
+   texts: Create a post in Talk | Cancel | Topic | The topic is added automatically from a hashtag you type. | Talk about a specific drug (optional) | QA hashtag post #qahashtag will be removed | Add a poll (optional) | Post
+SHOT 30_b116_after_tag_post 271971 bytes
+== b116_after_tag_post (out/30_b116_after_tag_post.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | User | User · just now | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Yasmine Reda | User · 2h ago | What is the minimum routine you would keep? Mine is cleanser, moisturizer, sunscreen. Anything I am missing? | 13 | 0 | 0 | Youssef Nabil | User · 4h ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Medicines | Reminders | Talk | 7 | Notifications | Settings
+SHOT 31_b116_after_tag_post_scroll1 261314 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | What is the minimum routine you would keep? Mine is cleanser, moisturizer, sunscreen. Anything I am missing? | 13 | 0 | 0 | Youssef Nabil | User · 4h ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Khaled Ramadan | User · 5h ago | بقالي شهرين بمشي نص ساعة كل يوم. حاسس بفرق في الطاقة. تجربة شخصية مش اكتر. | 2 | 0 | 0 | Aya Mohamed | Medicines | Reminders | Talk | 7 | Notifications | Settings
+SHOT 32_b116_after_plain_post 266493 bytes
+== b116_after_plain_post (out/32_b116_after_plain_post.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Yasmine Reda | User · 2h ago | What is the minimum routine you would keep? Mine is cleanser, moisturizer, sunscreen. Anything I am missing? | 13 | 0 | 0 | Youssef Nabil | User · 4h ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Khaled Ramadan | User · 5h ago | Medicines | Reminders | Talk | 7 | Notifications | Settings
+SHOT 33_b116_after_plain_post_scroll1 271309 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Youssef Nabil | User · 4h ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Khaled Ramadan | User · 5h ago | بقالي شهرين بمشي نص ساعة كل يوم. حاسس بفرق في الطاقة. تجربة شخصية مش اكتر. | 2 | 0 | 0 | Aya Mohamed | User · 7h ago | ماما بتنسى مواعيد ادويتها. عملت لها جدول مطبوع على التلاجة وشغلت تذكير على موبايلها. | 8 | 0 | 0 | Medicines | Reminders | Talk | 7 | Notifications | Settings
+SHOT 34_b116_role_profile 274030 bytes
+== b116_role_profile (out/34_b116_role_profile.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | واقي الشمس في مصر: بتحطوه كل يوم ولا لما تنزلوا الشمس بس؟ انا بحطه كل يوم بعد ما قريت عن الموضوع. | 7 | 2 | 0 | Yasmine Reda | User · 3d ago | Compared prices of the same moisturizer across three online stores and the gap was around 25 percent. Always worth a look. | 5 | 1 | 0 | Mona Adel | User · 4d ago | حد عارف الفرق بين سعر اللبن العلاجي للأطفال في الصيدليات والمتاجر الأونلاين؟ لقيت فرق كبير. | 6 | 2 | 0 | Dr. Karim Fathy | Medicines | Reminders | Talk | 7 | Notifications | Settings
+SHOT 35_b116_role_profile_scroll1 271006 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Yasmine Reda | Compared prices of the same moisturizer across three online stores and the gap was around 25 percent. Always worth a look. | 5 | 1 | 0 | Mona Adel | User · 4d ago | حد عارف الفرق بين سعر اللبن العلاجي للأطفال في الصيدليات والمتاجر الأونلاين؟ لقيت فرق كبير. | 6 | 2 | 0 | Dr. Karim Fathy | Pharmacist · 4d ago | صديقي اكتشف السكر بالصدفة في تحليل روتيني. نصيحتي تحليل سنوي للكل مش بس للكبار. | 3 | 3 | 0 | Mahmoud Saeed | Medicines | Reminders | Talk | 7 | Notifications | Settings
+  [tap miss] ^\u0627\u0644\u0639\u0631\u0628\u064a\u0629$
+  language control tapped: False
+SHOT 36_b116_lang_after_tap 141404 bytes
+== b116_lang_after_tap (out/36_b116_lang_after_tap.png)
+   texts: Settings | STANDARDS & PRIVACY | Community standards | Privacy policy | Disclaimer | App version | 1.0.118 | Check for update | Privacy: automatic technical error reports include device model, Android/app version, screen and time only. Account details and search text are not sent. Report comments are optional and reach the admin team when online. | Sign out | Medicines | Reminders | Talk | 7 | Notifications | Settings
+  [tap miss] \u062d\u0633\u0627\u0628\u064a|My account|Profile|Dr\. QA Test|moatazyounes96
+SHOT 37_b116_ar_profile 188495 bytes
+== b116_ar_profile (out/37_b116_ar_profile.png)
+   texts: Settings | Your plan can change from the admin dashboard or with an invite code. | Have an invite code? | PRO-XXXX-XXXX | Redeem | LANGUAGE & LOCALIZATION | English | عربي | Arabic-Indic numerals (١٢٣) | Render prices and quantities with ١٢٣ | Medicines | Reminders | Talk | 7 | Notifications | Settings
+SHOT 38_b116_ar_profile_scroll1 187508 bytes
+   scroll1 texts: Settings | Your plan can change from the admin dashboard or with an invite code. | Have an invite code? | TO | Redeem | LANGUAGE & LOCALIZATION | English | عربي | Arabic-Indic numerals (١٢٣) | Render prices and quantities with ١٢٣ | Medicines | Reminders | Talk | 7 | Notifications | Settings
+  [tap miss] ^Edit account$|^\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u062d\u0633\u0627\u0628$
+  logcat b116: 42039 lines, 995 fatal-ish
+  LC 12-04 14:07:58.793   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 14:07:58.885   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 14:07:58.885   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 14:07:58.947   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 14:07:59.003   286   286 I AndroidRuntime: Using default boot image
+  LC 12-04 14:07:59.003   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 14:08:05.564   820   820 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 14:08:05.596   827   827 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 14:24:17.229 20828 20828 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 14:24:17.232 20828 20828 D AndroidRuntime: Shutting down VM
+  LC 12-04 14:24:17.691 20841 20841 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 14:24:17.692 20841 20841 I AndroidRuntime: Using default boot image
+  LC 12-04 14:24:17.692 20841 20841 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 14:24:17.733 20841 20841 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 14:24:17.736 20841 20841 D AndroidRuntime: Shutting down VM
+  LC 12-04 14:24:18.191 20854 20854 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 14:24:18.194 20854 20854 I AndroidRuntime: Using default boot image
+  LC 12-04 14:24:18.194 20854 20854 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 14:24:18.236 20854 20854 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 14:24:18.239 20854 20854 D AndroidRuntime: Shutting down VM
+  LC 12-04 14:24:18.693 20867 20867 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 14:24:18.694 20867 20867 I AndroidRuntime: Using default boot image
+  LC 12-04 14:24:18.694 20867 20867 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 14:24:18.737 20867 20867 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 14:24:18.739 20867 20867 D AndroidRuntime: Shutting down VM
+SHOT 39_b116_picker 539344 bytes
+== b116_picker (out/39_b116_picker.png)
+   texts: Confirm password | Name in Arabic | Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Men
+SHOT 40_b116_picker_scroll1 697168 bytes
+   scroll1 texts: Name in English | Phone number | +20 ▾ | Egypt · 9-10 digits after +20 | Handle | e.g. ahmed.pharm | Shown on your profile and must be unique. | Remember me | Upload a photo or choose avatar: | Upload a photo from your device. You set the square crop. | Men | Women
+  SUMMARY {"light": {"header": true, "edit_open": true, "user_free": "Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | qafree93559 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio", "user_reserved": "Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | admin | That username is reserved. | 5/30 characters. It can be changed once every 40 days. | Location | Short bio", "user_long31": "Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | A username can be at most 30 characters. | 31/30 characters. It can be changed once every 40 days. | ", "user_taken": "Edit account | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | karimfathy | Available. | 10/30 characters. It can be changed once every 40 days. | Location | Short bio", "save_free": "Edit account | Public profile | This is what other members see in Talk. | Username | qafree93828 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile", "email_panel": "Edit account | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Public profile saved. | Account security | Email | moatazyounes96+ypqa3@gmail.com | Cancel | N", "password_screen": "Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password"}, "dark": {"header": true, "edit_open": true, "email_panel": "Edit account | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa3@gmail.com | Cancel | New email", "password_screen": "Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password"}, "composer_no_new_topic": true, "composer_note": true, "chip_inserts_hashtag": false, "post_with_tag": false, "post_without_tag": false, "role_line": {"profile_texts": "For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | واقي الشمس في مصر: بتحطوه كل يوم ولا لما تنزلوا الشمس بس؟ انا بحطه كل يوم بعد ما قريت عن الموضوع. | 7 | 2 | 0 | Yasmine Reda | User · 3d ago | Compared pri", "role_pharmacist": false, "no_verified_badge": true}, "arabic": {"header": false, "edit_open": false}, "arabic_has_arabic": false, "picker": {"found_men_label": true, "women_label": true}}
