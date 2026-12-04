@@ -1,0 +1,80 @@
+DONE
+SHOT 01_qa_login_screen 720593 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 02_b126_home_cards 194294 bytes
+== b126_home_cards (out/02_b126_home_cards.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 03_b126_chips_a 125032 bytes
+== b126_chips_a (out/03_b126_chips_a.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Search the official catalog | Type medicine name or active substance above to browse registered drugs. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 04_b126_chips_b 122978 bytes
+== b126_chips_b (out/04_b126_chips_b.png)
+   texts: Back | ypharma | ع | Human Medicines | Cosmetics | Biocides | Biologicals | Search the official catalog | Type medicine name or active substance above to browse registered drugs. | Medicines | Reminders | Talk | Notifications | Settings
+  chips: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Search the official catalog | Type medicine name or active substance above to browse registered drugs. | Medicines | Reminders | Talk | Notifications | Settings | Back | ypharma | ع | Human Medicines | Cosmetics | Biocides | Biologicals | Search the official catalog | Type medicine name or active substance above to browse register
+SHOT 05_b126_all_no_removed 185132 bytes
+== b126_all_no_removed (out/05_b126_all_no_removed.png)
+   texts: Back | ypharma | ع | Centrum | Clear | Centrum | Centrum Adult | Centrum Advance | Centrum Complete From To | Centrum Energy | Centrum From To | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 06_b126_all_no_removed_scroll1 200866 bytes
+   scroll1 texts: Back | ypharma | ع | Centrum to | Clear | Centrum  (near match) | Centrum A to Z  (near match) | All | Human Medicines | Cosmetics | Biocides | Human medicines | Near match | Centrum | Tablet | 280 | EGP | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  All/Centrum rows=14
+SHOT 07_b126_bio_search 175589 bytes
+== b126_bio_search (out/07_b126_bio_search.png)
+   texts: Back | ypharma | ع | Betadine | Clear | Betadine | Betadine | Betadine | Betadine | Betadine | Betadine | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 08_b126_bio_search_scroll1 193416 bytes
+   scroll1 texts: Back | ypharma | ع | Betadine to | Clear | Betadine  (near match) | Betadine  (near match) | Betadine  (near match) | Betadine  (near match) | Betadine  (near match) | Betadine  (near match) | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  [result tap did not open] b126_bio |  |  |  |  |  |  |  |  |  |  | ع | Betadine |  |  |  |  |  | All |  | Human Medicines |  | Cosmetics |  | Biocides |  |  
+  biocide detail: Back | Drug details | ع | Save drug | BIOCIDE | Solution · Topical | El Nile Company for Pharmaceuticals and Chemical Industries | Betadine | 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone Iodine | Route | Topical | Dosage form | Solution | Pharmacy prices | Alternatives | Availability | Remind me | Betadine | 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone Iodine | Route | Topical | Dosage form | Solution | Pharmacy prices | Alternatives | Not listed
+SHOT 09_b126_bio_sheet 161620 bytes
+== b126_bio_sheet (out/09_b126_bio_sheet.png)
+   texts: Prices | Close | Availability: Not checked yet | Chefaa | Checked: 1 h ago | Not found on Chefaa. | Warehouse offers (DrugEye) | Updated: 1 h ago | الصفوه | الشرقية، discount 25% | Pack: 100 ml | 60 EGP | Price 3 Dec | الفراعنه | الشرقية، discount 25% | Pack: 100 ml | 60 EGP | Price 3 Dec | فارما اوفر س | بورسعيد، discount 20% | Pack: 100 ml | 60 EGP | Price 3 Dec | Show all 10 offers | Sources
+  biocide sheet: Prices | Close | Availability: Not checked yet | Chefaa | Checked: 1 h ago | Not found on Chefaa. | Warehouse offers (DrugEye) | Updated: 1 h ago | الصفوه | الشرقية، discount 25% | Pack: 100 ml | 60 EGP | Price 3 Dec | الفراعنه | الشرقية، discount 25% | Pack: 100 ml | 60 EGP | Price 3 Dec | فارما اوفر س | بورسعيد، discount 20% | Pack: 100 ml | 60 EGP | Price 3 Dec | Show all 10 offers | Sources
+SHOT 10_b126_bio_detail_after 146348 bytes
+== b126_bio_detail_after (out/10_b126_bio_detail_after.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Solution · Topical | El Nile Company for Pharmaceuticals and Chemical Industries | Betadine | 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone Iodine | Route | Topical | Dosage form | Solution | Pharmacy prices | Alternatives | Availability | Remind me
+  [tap miss] Not listed for this category
+SHOT 11_b126_tetanus_search 201885 bytes
+== b126_tetanus_search (out/11_b126_tetanus_search.png)
+   texts: Back | ypharma | ع | Tetanus | Clear | Tetanus Toxoid Vaccine Adsorbed | Tetanus Antitoxin | Tetanus Antitoxin | Tetanus Antitoxin | Adsorbed Tetanus Vaccine BP (10 doses) | Diphtheria, Tetanus, Pertussis, Hepatitis B and Haemophilus influenza type b conjugate vaccine adsorbed-VACSERA | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 12_b126_tetanus_search_scroll1 216099 bytes
+   scroll1 texts: Back | ypharma | ع | Tetanus to | Clear | Tetanus Toxoid Vaccine Adsorbed | Diphtheria,Tetanus,Pertussis, Hepatitis B and Haemophilus influenzae type b conjugate Vaccine Adsorbed-single dose vial | ComBE Five (liquid) - single dose vial | ComBE Five (liquid) - Ten dose vial | Easyfive-TT vaccine (Single dose) | Easyfive-TT vaccine (Multi dose) | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  [result tap did not open] b126_tet |  |  |  |  |  |  |  |  |  |  | ع | ComBE Five (liquid) - single dose vial |  |  |  |  |  | All |  | Human Medicines |  | 
+SHOT 13_b126_tetanus_s3 175456 bytes
+== b126_tetanus_s3 (out/13_b126_tetanus_s3.png)
+   texts: Purified capsular polysaccharide | Hepatitis B surface antigen | Strength in the data: 30 IU/0.5 mL · 60 IU/0.5 mL · 4 IU/0.5 mL · 11 mcg/0.5 mL | Dosage form | Biological | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Biological E | Imported | REGISTRATION | EDA registration no. | EGY/BP/Jan.2018/0157/01 | Valid
+SHOT 14_b126_tetanus_s6 152833 bytes
+== b126_tetanus_s6 (out/14_b126_tetanus_s6.png)
+   texts: Manufacturer | Biological E | Imported | REGISTRATION | EDA registration no. | EGY/BP/Jan.2018/0157/01 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Warnings & Precautions | Adverse Effects
+  tetanus lettered rows: 0
+SHOT 15_b126_ar_home 167967 bytes
+== b126_ar_home (out/15_b126_ar_home.png)
+   texts: ypharma | EN | عن ماذا تبحث؟ | اسم الدواء، المادة الفعالة، أو الاسم التجاري... | الأقسام المعتمدة (EDA) | قاعدة البيانات السحابية | 23,740 | الأدوية البشرية | 54,713 | مستحضرات التجميل والعناية | 1,121 | المبيدات والمطهرات الحيوية | 818 | المستحضرات الحيوية واللقاحات | عمليات البحث الأخيرة | مسح | ComBE Five (liquid) - single dose vial | Betadine | كومب فيف ( ليكويد ) - سينجل دوس فيال | الأدوية | التنبيهات | توك | 12 | الإشعارات | الإعدادات
+  arabic home: ypharma | EN | عن ماذا تبحث؟ | اسم الدواء، المادة الفعالة، أو الاسم التجاري... | الأقسام المعتمدة (EDA) | قاعدة البيانات السحابية | 23,740 | الأدوية البشرية | 54,713 | مستحضرات التجميل والعناية | 1,121 | المبيدات والمطهرات الحيوية | 818 | المستحضرات الحيوية واللقاحات | عمليات البحث الأخيرة | مسح | ComBE Five (liquid) - single dose vial | Betadine | كومب فيف ( ليكويد ) - سينجل دوس فيال | الأدوية | 
+  logcat b126: 40090 lines, 864 fatal-ish
+  LC 12-04 22:15:00.948   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 22:15:01.024   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 22:15:01.024   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 22:15:01.145   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 22:15:01.226   286   286 I AndroidRuntime: Using default boot image
+  LC 12-04 22:15:01.226   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 22:15:10.552   833   833 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 22:15:10.591   842   842 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 22:22:53.798 12447 12447 D AndroidRuntime: Shutting down VM
+  LC 12-04 22:22:54.283 12465 12465 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 22:22:54.285 12465 12465 I AndroidRuntime: Using default boot image
+  LC 12-04 22:22:54.285 12465 12465 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 22:22:54.360 12465 12465 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 22:22:54.754 12465 12465 D AndroidRuntime: Shutting down VM
+  LC 12-04 22:22:57.231 12478 12478 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 22:22:57.233 12478 12478 I AndroidRuntime: Using default boot image
+  LC 12-04 22:22:57.233 12478 12478 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 22:22:57.308 12478 12478 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 22:22:58.352 12478 12478 D AndroidRuntime: Shutting down VM
+  LC 12-04 22:22:58.837 12496 12496 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 22:22:58.839 12496 12496 I AndroidRuntime: Using default boot image
+  LC 12-04 22:22:58.839 12496 12496 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 22:22:58.911 12496 12496 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 22:22:59.397 12496 12496 D AndroidRuntime: Shutting down VM
+  LC 12-04 22:23:01.888 12509 12509 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  SUMMARY {"cards_four": true, "chips_four": true, "chips_no_removed": true, "all_no_supplement_label": true, "all_rows_centrum": 14, "bio_search_rows": 14, "bio_alts_not_listed": true, "bio_no_false_none": true, "bio_sheet_opened": true, "bio_sheet_no_medicine_word": true, "bio_sheet_texts": "Prices | Close | Availability: Not checked yet | Chefaa | Checked: 1 h ago | Not found on Chefaa. | Warehouse offers (DrugEye) | Updated: 1 h ago | الصفوه | الشرقية، discount 25% | Pack: 100 ml | 60 EGP | Price 3 Dec | الفراعنه | الشرقية، discount 25% | Pack: 100 ml | 60 EGP | Price 3 Dec | فارما اوفر س | بورسعيد، discount 20% | Pack: 100 ml | 60 EGP | Price 3 Dec | Show all 10 offers | Sources", "tetanus_letter_rows": 0, "tetanus_has_leaflet": true, "pill_found": true, "ar_label_present": true, "ar_no_english_category": true}
