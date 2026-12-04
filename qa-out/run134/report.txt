@@ -1,0 +1,3 @@
+DONE
+  launch: app process gone at 45s, relaunching
+!! login failed
