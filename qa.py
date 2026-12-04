@@ -1732,3 +1732,81 @@ def suite_b107():
 
 if SUITE in ('b107',):
     guard(suite_b107, 'b107')
+
+BAR_PATS = {
+    'Medicines': r'^(Medicines|\u0627\u0644\u0623\u062f\u0648\u064a\u0629)$',
+    'Reminders': r'^(Reminders|\u0627\u0644\u062a\u0646\u0628\u064a\u0647\u0627\u062a)$',
+    'talk': r'^talk$',
+    'Notifications': r'^(Notifications|\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a)$',
+    'Settings': r'^(Settings|\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a)$',
+}
+
+def bar_tap(name, wait=4):
+    """Tap a bottom-bar tab by its label, not by a coordinate: the bar changed from four
+    tabs to five and every hardcoded x was off by a tab."""
+    pat = BAR_PATS.get(name)
+    if pat:
+        for _ in range(2):
+            ns = dump()
+            cands = [x for x in ns if re.search(pat, (x['text'] or '') + ' ' + (x['desc'] or '')) and x['cy'] > 1900]
+            if cands:
+                c = max(cands, key=lambda z: z['cy'])
+                adb('shell', 'input', 'tap', str(c['cx']), str(c['cy'])); time.sleep(wait)
+                return True
+            time.sleep(1.5)
+    if name in NAVX:
+        tapxy(NAVX[name], NAVY, wait=wait)
+        return True
+    return False
+
+def tap_row_with(pat, ns=None):
+    """Tap the first node whose text matches, clickable or not: list rows are often
+    clickable on a parent node, so requiring clickable missed every notification row."""
+    ns = ns if ns is not None else dump()
+    hits = [x for x in ns if re.search(pat, (x['text'] or '') + ' ' + (x['desc'] or '')) and x['cy'] > 250]
+    if not hits:
+        return None
+    x = hits[0]
+    adb('shell', 'input', 'tap', str(x['cx']), str(x['cy'])); time.sleep(4)
+    return x
+
+def suite_b108():
+    """Build 112: a brand-new sign-in must show the catalog on the first try, with no
+    database error card, on the home screen and on a category browse (the burst path)."""
+    if not launch():
+        log('!! launch failed'); return
+    step('b108_login')
+    if not login_qa():
+        log('!! login failed'); return
+    time.sleep(2)
+    ns = step('b108_home_first_load')
+    log('  FIRST-LOAD error card:', bool(find(r'Unable to load catalog|\u062a\u0639\u0630\u0631 \u062c\u0644\u0628', ns=ns)))
+    log('  categories on screen:', bool(find(r'Human Medications|OFFICIAL EDA|\u0627\u0644\u0623\u062f\u0648\u064a\u0629 \u0627\u0644\u0628\u0634\u0631\u064a\u0629', ns=ns)))
+    if tap(r'Human Medications|\u0627\u0644\u0623\u062f\u0648\u064a\u0629 \u0627\u0644\u0628\u0634\u0631\u064a\u0629', wait=5):
+        ns = step('b108_category_browse', scroll=1)
+        log('  CATEGORY error card:', bool(find(r'Unable to load catalog|\u062a\u0639\u0630\u0631 \u062c\u0644\u0628', ns=ns)))
+        log('  category rows:', len([x for x in ns if x['click'] and x['cy'] > 600]))
+        back_to_app()
+    else:
+        log('  category tile not found')
+    # the update row must open the Updates page
+    bar_tap('Notifications'); dismiss()
+    ns = step('b108_notifications')
+    row = tap_row_with(r'1\.0\.\d+', ns=ns)
+    if row:
+        log('  tapped row:', (row['text'] or '')[:40])
+        ns = step('b108_after_row_tap', scroll=1)
+        log('  on updates page:', bool(find(r'[Uu]pdates|\u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a', ns=ns)))
+        log('  versions listed:', [t for t in texts(ns) if re.search(r'1\.0\.\d+', t)][:6])
+        if tap(r'[Dd]ownload|\u062a\u0646\u0632\u064a\u0644|\u062a\u062d\u0645\u064a\u0644', wait=4):
+            time.sleep(8); step('b108_download_started')
+            time.sleep(15); step('b108_download_later')
+    else:
+        log('  no update row found')
+    # settings bottom, then the language toggle, to confirm the deep cards still render
+    bar_tap('Settings'); dismiss()
+    step('b108_settings_bottom', scroll=9)
+    save_logcat('b108')
+
+if SUITE in ('b108',):
+    guard(suite_b108, 'b108')
