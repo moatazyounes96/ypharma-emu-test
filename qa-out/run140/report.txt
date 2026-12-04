@@ -1,0 +1,69 @@
+DONE
+SHOT 01_qa_login_screen 719190 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 02_b126_home_chips 194104 bytes
+== b126_home_chips (out/02_b126_home_chips.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+  home chips: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات 
+SHOT 03_b126_all_no_removed 181726 bytes
+== b126_all_no_removed (out/03_b126_all_no_removed.png)
+   texts: Back | ypharma | ع | Centrum | Clear | Centrum | Centrum Adult | Centrum Advance | Centrum Complete From To | Centrum Energy | Centrum From To | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | Notifications | Settings
+  All/Centrum rows=14
+SHOT 04_b126_bio_search 175169 bytes
+== b126_bio_search (out/04_b126_bio_search.png)
+   texts: Back | ypharma | ع | Betadine | Clear | Betadine | Betadine | Betadine | Betadine | Betadine | Betadine | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  biocide detail: Back | ypharma | ع | Betadine | Clear | Betadine | Betadine | Betadine | Betadine | Betadine | Betadine | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifications | Settings | Back | ypharma | ع | Betadine to | Clear | Betadine  (near match) | Betadine  (near match) | Betadine  (near match) | Betadine  (near match) | Betadine  (near match) | Betadine  (near match) | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifica
+  [tap miss] ^Pharmacy prices$
+  [tap miss] ^Pharmacy prices$
+SHOT 05_b126_bio_sheet 188395 bytes
+== b126_bio_sheet (out/05_b126_bio_sheet.png)
+   texts: Back | ypharma | ع | Betadine to go to ty ty ty ty ty ty ty ty ty ty ty ty | Clear | All | Human Medicines | Cosmetics | Biocides | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  biocide sheet: Back | ypharma | ع | Betadine to go to ty ty ty ty ty ty ty ty ty ty ty ty | Clear | All | Human Medicines | Cosmetics | Biocides | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  [tap miss] ^Close$
+SHOT 06_b126_bio_detail_after 188615 bytes
+== b126_bio_detail_after (out/06_b126_bio_detail_after.png)
+   texts: Back | ypharma | ع | Betadine to go to ty ty ty ty ty ty ty ty ty ty ty ty | Clear | All | Human Medicines | Cosmetics | Biocides | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  [tap miss] Not listed for this category
+SHOT 07_b126_tetanus_search 200921 bytes
+== b126_tetanus_search (out/07_b126_tetanus_search.png)
+   texts: Back | ypharma | ع | Tetanus | Clear | Tetanus Toxoid Vaccine Adsorbed | Tetanus Antitoxin | Tetanus Antitoxin | Tetanus Antitoxin | Adsorbed Tetanus Vaccine BP (10 doses) | Diphtheria, Tetanus, Pertussis, Hepatitis B and Haemophilus influenza type b conjugate vaccine adsorbed-VACSERA | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 08_b126_tetanus_s3 184715 bytes
+== b126_tetanus_s3 (out/08_b126_tetanus_s3.png)
+   texts: Back | ypharma | ع | Diphthe ty ty tyria, Tetanus, Pertussis, Hepatitis B and Haemophilus influenza type b conjugate vaccine adsorbed-VACSERA | Clear | All | Human Medicines | Cosmetics | Biocides | Unable to load catalog | Database connection failed | Retry | Medicines | Reminders | Talk | 12 | Notifications | Settings
+SHOT 09_b126_tetanus_s6 183669 bytes
+== b126_tetanus_s6 (out/09_b126_tetanus_s6.png)
+   texts: Back | ypharma | ع | Diphthe ty ty ty ty ty tyria, Tetanus, Pertussis, Hepatitis B and Haemophilus influenza type b conjugate vaccine adsorbed-VACSERA | Clear | All | Human Medicines | Cosmetics | Biocides | Unable to load catalog | Database connection failed | Retry | Medicines | Reminders | Talk | 12 | Notifications | Settings
+  tetanus lettered rows: 0
+SHOT 10_b126_ar_home 154110 bytes
+== b126_ar_home (out/10_b126_ar_home.png)
+   texts: ypharma | EN | عن ماذا تبحث؟ | اسم الدواء، المادة الفعالة، أو الاسم التجاري... | الأقسام المعتمدة (EDA) | قاعدة البيانات السحابية | 23,740 | الأدوية البشرية | 54,713 | مستحضرات التجميل والعناية | 1,121 | المبيدات والمطهرات الحيوية | 818 | المستحضرات الحيوية واللقاحات | الأدوات السريعة | حاسبة الجرعات | التداخلات | الأدوية | التنبيهات | توك | 12 | الإشعارات | الإعدادات
+  arabic home: ypharma | EN | عن ماذا تبحث؟ | اسم الدواء، المادة الفعالة، أو الاسم التجاري... | الأقسام المعتمدة (EDA) | قاعدة البيانات السحابية | 23,740 | الأدوية البشرية | 54,713 | مستحضرات التجميل والعناية | 1,121 | المبيدات والمطهرات الحيوية | 818 | المستحضرات الحيوية واللقاحات | الأدوات السريعة | حاسبة الجرعات | التداخلات | الأدوية | التنبيهات | توك | 12 | الإشعارات | الإعدادات | ypharma | EN | عن ماذا تبحث
+  logcat b126: 41434 lines, 880 fatal-ish
+  LC 12-04 21:59:07.012   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 21:59:07.047   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 21:59:07.047   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 21:59:07.138   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 21:59:07.179   286   286 I AndroidRuntime: Using default boot image
+  LC 12-04 21:59:07.179   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 21:59:12.390   847   847 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 21:59:12.413   841   841 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 22:05:27.931 12773 12773 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 22:05:28.327 12773 12773 D AndroidRuntime: Shutting down VM
+  LC 12-04 22:05:30.819 12788 12788 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 22:05:30.820 12788 12788 I AndroidRuntime: Using default boot image
+  LC 12-04 22:05:30.820 12788 12788 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 22:05:30.860 12788 12788 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 22:05:31.878 12788 12788 D AndroidRuntime: Shutting down VM
+  LC 12-04 22:05:32.387 12807 12807 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 22:05:32.388 12807 12807 I AndroidRuntime: Using default boot image
+  LC 12-04 22:05:32.388 12807 12807 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 22:05:32.424 12807 12807 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 22:05:32.829 12807 12807 D AndroidRuntime: Shutting down VM
+  LC 12-04 22:05:35.314 12822 12822 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 22:05:35.315 12822 12822 I AndroidRuntime: Using default boot image
+  LC 12-04 22:05:35.315 12822 12822 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 22:05:35.349 12822 12822 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 22:05:36.368 12822 12822 D AndroidRuntime: Shutting down VM
+  SUMMARY {"chips_four": false, "chips_no_removed": true, "all_no_supplement_label": true, "all_rows_centrum": 14, "bio_alts_not_listed": false, "bio_no_false_none": true, "bio_sheet_opened": false, "bio_sheet_no_medicine_word": true, "bio_sheet_texts": "Back | ypharma | ع | Betadine to go to ty ty ty ty ty ty ty ty ty ty ty ty | Clear | All | Human Medicines | Cosmetics | Biocides | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | 12 | Notifications | Settings", "tetanus_letter_rows": 0, "tetanus_has_leaflet": false, "pill_found": true, "ar_label_present": true, "ar_no_english_category": true}
