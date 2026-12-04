@@ -31,6 +31,7 @@ jobs:
           target: google_apis
           profile: pixel_4
           disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             mkdir -p out
             adb uninstall com.ypharma.app || true
