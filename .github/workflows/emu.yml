@@ -18,7 +18,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Get APK
         run: |
-          curl -fL -o app.apk https://ypharma.kineticegypt.com/releases/ypharma-109-qa.apk
+          curl -fL -o app.apk https://ypharma.kineticegypt.com/releases/ypharma-111-qa.apk
           sha256sum app.apk
       - uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -31,8 +31,13 @@ jobs:
           target: google_apis
           profile: pixel_4
           disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            adb install -r app.apk
+            mkdir -p out
+            adb uninstall com.ypharma.app || true
+            adb install -r --no-incremental app.apk || adb install -r -d --no-incremental app.apk
+            sha256sum app.apk > out/install.txt || true
+            adb shell dumpsys package com.ypharma.app | grep -E "versionCode|versionName" >> out/install.txt || true
             echo "SUITE=$SUITE"
             python3 qa.py
       - uses: actions/upload-artifact@v4
