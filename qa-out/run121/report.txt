@@ -1,0 +1,139 @@
+DONE
+SHOT 01_qa_login_screen 733709 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+   prefs debug root='' runas='' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+SHOT 02_b116_light_profile 220468 bytes
+== b116_light_profile (out/02_b116_light_profile.png)
+   texts: YP Community | QA Test | moatazyounes96+ypqa2@gmail.com | Choose a username | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upload your syndicate ID to unlock the verified badge. | Verify now | My posts | Saved | Profile
+SHOT 03_b116_light_profile_scroll1 162356 bytes
+   scroll1 texts: QA Test | moatazyounes96+ypqa2@gmail.com | Choose a username | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upload your syndicate ID to unlock the verified badge. | Verify now | My posts | Saved | No posts yet | Profile
+SHOT 04_b116_light_edit 102869 bytes
+== b116_light_edit (out/04_b116_light_edit.png)
+   texts: Edit account | Q | Upload a photo from files | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | QA Test | Name (English) | QA Test | Phone | +201000000002 | Save details
+SHOT 05_b116_light_edit_scroll1 103209 bytes
+   scroll1 texts: Edit account | Upload a photo from files | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | QA Test | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | 0/30 characters. It can be changed once every 40 days.
+SHOT 06_b116_light_edit_scroll2 92589 bytes
+   scroll2 texts: Edit account | QA Test | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | 0/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 07_b116_light_edit_scroll3 89162 bytes
+   scroll3 texts: Edit account | Save details | Public profile | This is what other members see in Talk. | Username | 0/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile
+SHOT 08_b116_light_user_free 98919 bytes
+== b116_light_user_free (out/08_b116_light_user_free.png)
+   texts: Edit account | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | qafree92069 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 09_b116_light_user_reserved 96567 bytes
+== b116_light_user_reserved (out/09_b116_light_user_reserved.png)
+   texts: Edit account | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | admin | That username is reserved. | 5/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 10_b116_light_user_long31 97496 bytes
+== b116_light_user_long31 (out/10_b116_light_user_long31.png)
+   texts: Edit account | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | A username can be at most 30 characters. | 31/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 11_b116_light_user_taken 97941 bytes
+== b116_light_user_taken (out/11_b116_light_user_taken.png)
+   texts: Edit account | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | ahmedhassan88 | Available. | 13/30 characters. It can be changed once every 40 days. | Location | Short bio
+  [tap miss] ^Save public profile$|^\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0639\u0627\u0645$
+SHOT 12_b116_light_user_saved 97943 bytes
+== b116_light_user_saved (out/12_b116_light_user_saved.png)
+   texts: Edit account | Public profile | This is what other members see in Talk. | Username | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile
+SHOT 13_b116_light_email 99465 bytes
+== b116_light_email (out/13_b116_light_email.png)
+   texts: Edit account | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Public profile saved. | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel | New email
+SHOT 14_b116_light_email_scroll1 129472 bytes
+   scroll1 texts: Edit account | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Public profile saved. | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel | New email | We send a confirmation link to the new address. Your current email stays your login until you confirm the new one. | Send the confirmation link | Password | Change it after confirming it is you. | Change
+SHOT 15_b116_light_password 97415 bytes
+== b116_light_password (out/15_b116_light_password.png)
+   texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+SHOT 16_b116_light_password_scroll1 97415 bytes
+   scroll1 texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+   prefs debug root='' runas='' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+SHOT 17_b116_dark_profile 215122 bytes
+== b116_dark_profile (out/17_b116_dark_profile.png)
+   texts: YP Community | QA Test | moatazyounes96+ypqa2@gmail.com | @qafree92329 | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upload your syndicate ID to unlock the verified badge. | Verify now | My posts | Saved | Profile
+SHOT 18_b116_dark_profile_scroll1 198107 bytes
+   scroll1 texts: QA Test | moatazyounes96+ypqa2@gmail.com | @qafree92329 | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upload your syndicate ID to unlock the verified badge. | Verify now | My posts | Saved | No posts yet | Profile
+SHOT 19_b116_dark_edit 102749 bytes
+== b116_dark_edit (out/19_b116_dark_edit.png)
+   texts: Edit account | Q | Upload a photo from files | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | QA Test | Name (English) | QA Test | Phone | +201000000002 | Save details
+SHOT 20_b116_dark_edit_scroll1 109522 bytes
+   scroll1 texts: Edit account | Personal details | Name (Arabic) | QA Test | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days.
+SHOT 21_b116_dark_edit_scroll2 91629 bytes
+   scroll2 texts: Edit account | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 22_b116_dark_edit_scroll3 95350 bytes
+   scroll3 texts: Edit account | This is what other members see in Talk. | Username | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile
+SHOT 23_b116_dark_email 103271 bytes
+== b116_dark_email (out/23_b116_dark_email.png)
+   texts: Edit account | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel | New email
+SHOT 24_b116_dark_email_scroll1 122118 bytes
+   scroll1 texts: Edit account | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel | New email | We send a confirmation link to the new address. Your current email stays your login until you confirm the new one. | Send the confirmation link | Password | Change it after confirming it is you. | Change
+SHOT 25_b116_dark_password 97735 bytes
+== b116_dark_password (out/25_b116_dark_password.png)
+   texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+SHOT 26_b116_dark_password_scroll1 97735 bytes
+   scroll1 texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+   prefs debug root='' runas='' uid='10167:10167' who='uid=2000(shell) gid=2000(shell) groups=2'
+SHOT 27_b116_talk_home 276719 bytes
+== b116_talk_home (out/27_b116_talk_home.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Yasmine Reda | User · 2h ago | What is the minimum routine you would keep? Mine is cleanser, moisturizer, sunscreen. Anything I am missing? | 13 | 0 | 0 | Youssef Nabil | User · 3h ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Khaled Ramadan | User · 5h ago | بقالي شهرين بمشي نص ساعة كل يوم. حاسس بفرق في الطاقة. تجربة شخصية مش اكتر. | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 28_b116_compose 77670 bytes
+== b116_compose (out/28_b116_compose.png)
+   texts: Create a post in Talk | Cancel | Topic | The topic is added automatically from a hashtag you type. | Talk about a specific drug (optional) | Share a thought, a discussion, or a poll in Talk... | Add a poll (optional) | Post
+SHOT 29_b116_compose_tag_filled 81532 bytes
+== b116_compose_tag_filled (out/29_b116_compose_tag_filled.png)
+   texts: Create a post in Talk | Cancel | Topic | The topic is added automatically from a hashtag you type. | Talk about a specific drug (optional) | QA hashtag post #qahashtag will be removed | Add a poll (optional) | Post
+SHOT 30_b116_after_tag_post 89864 bytes
+== b116_after_tag_post (out/30_b116_after_tag_post.png)
+   texts: Create a post in Talk | Cancel | Topic | The topic is added automatically from a hashtag you type. | Talk about a specific drug (optional) | QA hashtag post #qahashtag will be removed | Add a poll (optional) | You have reached today's posting limit. | Post
+SHOT 31_b116_after_tag_post_scroll1 89803 bytes
+   scroll1 texts: Create a post in Talk | Cancel | Topic | The topic is added automatically from a hashtag you type. | Talk about a specific drug (optional) | QA hashtag post #qahashtag will be removed | Add a poll (optional) | You have reached today's posting limit. | Post
+  [tap miss] Share a thought|\u0634\u0627\u0631\u0643 \u0641\u0643\u0631\u0629
+  prefs written: False 
+SHOT 32_b116_ar_profile 215532 bytes
+== b116_ar_profile (out/32_b116_ar_profile.png)
+   texts: YP Community | QA Test | moatazyounes96+ypqa2@gmail.com | @qafree92329 | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upload your syndicate ID to unlock the verified badge. | Verify now | My posts | Saved | Profile
+SHOT 33_b116_ar_profile_scroll1 198420 bytes
+   scroll1 texts: QA Test | moatazyounes96+ypqa2@gmail.com | @qafree92329 | 0 | Posts | 0 | Saved | 0 | Followers | 0 | Helpful | Edit account | Settings | Complete pharmacist verification | Upload your syndicate ID to unlock the verified badge. | Verify now | My posts | Saved | No posts yet | Profile
+SHOT 34_b116_ar_edit 103561 bytes
+== b116_ar_edit (out/34_b116_ar_edit.png)
+   texts: Edit account | Q | Upload a photo from files | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | QA Test | Name (English) | QA Test | Phone | +201000000002 | Save details
+SHOT 35_b116_ar_edit_scroll1 111752 bytes
+   scroll1 texts: Edit account | Personal details | Name (Arabic) | QA Test | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days.
+SHOT 36_b116_ar_edit_scroll2 96495 bytes
+   scroll2 texts: Edit account | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio
+SHOT 37_b116_ar_edit_scroll3 96058 bytes
+   scroll3 texts: Edit account | Public profile | This is what other members see in Talk. | Username | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile
+SHOT 38_b116_ar_email 94294 bytes
+== b116_ar_email (out/38_b116_ar_email.png)
+   texts: Edit account | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel | New email
+SHOT 39_b116_ar_email_scroll1 122792 bytes
+   scroll1 texts: Edit account | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel | New email | We send a confirmation link to the new address. Your current email stays your login until you confirm the new one. | Send the confirmation link | Password | Change it after confirming it is you. | Change
+SHOT 40_b116_ar_password 97638 bytes
+== b116_ar_password (out/40_b116_ar_password.png)
+   texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+SHOT 41_b116_ar_password_scroll1 97638 bytes
+   scroll1 texts: Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password
+  SUMMARY {"light": {"header": true, "edit_open": true, "user_free": "Edit account | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | qafree92069 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio", "user_reserved": "Edit account | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | admin | That username is reserved. | 5/30 characters. It can be changed once every 40 days. | Location | Shor", "user_long31": "Edit account | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | A username can be at most 30 characters. | 31/30 characters. It can be chan", "user_taken": "Edit account | Name (English) | QA Test | Phone | +201000000002 | Save details | Public profile | This is what other members see in Talk. | Username | ahmedhassan88 | Available. | 13/30 characters. It can be changed once every 40 days. | Location | Short bio", "save_free": "Edit account | Public profile | This is what other members see in Talk. | Username | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile", "email_panel": "Edit account | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Public profile saved. | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel | New email", "password_screen": "Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password"}, "dark": {"header": true, "edit_open": true, "email_panel": "Edit account | qafree92329 | Available. | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel ", "password_screen": "Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password"}, "composer_no_new_topic": true, "composer_note": true, "chip_inserts_hashtag": false, "post_with_tag": true, "arabic": {"header": true, "edit_open": true, "email_panel": "Edit account | 11/30 characters. It can be changed once every 40 days. | Location | Short bio | 0 / 400 | Specialties | e.g. Cardiology | Add | Save public profile | Account security | Email | moatazyounes96+ypqa2@gmail.com | Cancel | New email", "password_screen": "Change password | Before the password changes, we need to confirm this is your account. | Current password | Code by email | Current password | Show | New password | Confirm password | Save the password"}, "arabic_has_arabic": false}
+  logcat b116: 41882 lines, 988 fatal-ish
+  LC 12-04 13:43:05.748   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 13:43:05.779   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 13:43:05.779   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 13:43:05.922   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 13:43:05.946   286   286 I AndroidRuntime: Using default boot image
+  LC 12-04 13:43:05.946   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 13:43:20.000   827   827 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 13:43:20.116   845   845 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 13:56:16.532 18322 18322 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 13:56:16.533 18322 18322 I AndroidRuntime: Using default boot image
+  LC 12-04 13:56:16.533 18322 18322 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 13:56:16.566 18322 18322 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 13:56:16.918 18322 18322 D AndroidRuntime: Shutting down VM
+  LC 12-04 13:56:18.355 18335 18335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 13:56:18.356 18335 18335 I AndroidRuntime: Using default boot image
+  LC 12-04 13:56:18.356 18335 18335 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 13:56:18.389 18335 18335 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-04 13:56:19.406 18335 18335 D AndroidRuntime: Shutting down VM
+  LC 12-04 13:56:19.985 18357 18357 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 13:56:19.986 18357 18357 I AndroidRuntime: Using default boot image
+  LC 12-04 13:56:19.986 18357 18357 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 13:56:20.018 18357 18357 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 13:56:20.022 18357 18357 D AndroidRuntime: Shutting down VM
+  LC 12-04 13:56:21.460 18372 18372 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 13:56:21.461 18372 18372 I AndroidRuntime: Using default boot image
