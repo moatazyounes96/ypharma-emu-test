@@ -1436,14 +1436,12 @@ def suite_b105():
     # 2. Settings: avatar card (drawn, no letter) + plan expiry row; card opens Profile
     navtxt(BAR_SETTINGS); dismiss()
     step('b105_settings_top', scroll=2)
-    opened = tap(r'حسابي|My account|الملف|Profile', wait=3)
+    ns0 = dump()
+    log('  tier row present:', bool(find(r'Free \(50\)|PRO|منتهي|expires|Expires|ينتهي', ns=ns0)))
+    opened = tap(r'حسابي|My account|الملف|Profile|Dr\. QA Test|moatazyounes96', wait=3)
     if not opened:
-        ns = dump()
-        cands = [x for x in ns if x['click'] and 200 < x['cy'] < 900]
-        log('  settings top clickables:', [(x['text'], x['cx'], x['cy']) for x in cands][:8])
-        if cands:
-            tapxy(cands[0]['cx'], cands[0]['cy'], wait=3)
-            opened = True
+        tapxy(540, 470, wait=3)
+        opened = True
     if opened:
         step('b105_profile_from_settings', scroll=1)
         log('  profile reached:', bool(find(r'Edit|تعديل|Helpful|مفيد|Posts|منشورات')))
@@ -1478,5 +1476,4 @@ def suite_b105():
         log('  no update notification row found')
 
 if SUITE in ('b105',):
-    guard(suite_b105, 'b105')
     guard(suite_b105, 'b105')
