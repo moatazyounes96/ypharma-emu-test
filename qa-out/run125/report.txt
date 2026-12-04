@@ -1,0 +1,91 @@
+DONE
+SHOT 01_qa_login_screen 734764 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  debounce burst_ms=2433 samples=[[4.2, 5], [6.1, 7], [7.9, 7]]
+SHOT 02_b120_search_results 220000 bytes
+== b120_search_results (out/02_b120_search_results.png)
+   texts: Back | ypharma | ع | Panadol Extra | Clear | All | Human Medicines | Supplements | Herbal | Human medicines | Panadol Extra | 500 mg | Film-coated tablets, orally | 108 | EGP | Paracetamol | Caffeine | Panadol Extra Optizorb | 116 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 03_b120_drug_detail 164793 bytes
+== b120_drug_detail (out/03_b120_drug_detail.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet | Alexandria | Panadol Extra | 500 mg | Film-coated tablet | Active ingredients | 500 mg | Paracetamol | 65 mg | Caffeine | Dosage form | Film-coated tablet | 108.00 | EGP | Pharmacy prices
+SHOT 04_b120_drug_detail_scroll1 200472 bytes
+   scroll1 texts: Panadol Extra | 500 mg | Film-coated tablet | Active ingredients | 500 mg | Paracetamol | 65 mg | Caffeine | Dosage form | Film-coated tablet | 108.00 | EGP | Pharmacy prices | Alternatives | 3 found | Availability | Unknown | Remind me | Set reminder | Manufacturer | Alexandria | Alexandria
+  sheet b120_drug_prices ready after 0 polls
+SHOT 05_b120_drug_prices 190131 bytes
+== b120_drug_prices (out/05_b120_drug_prices.png)
+   texts: Prices | Close | Set price: 108.00 EGP | Chefaa | Checked: 8 min ago | Not found on Chefaa. | Warehouse offers (DrugEye) | Updated: 8 min ago | i pharm | مصر، discount 17% | Pack: 24 tablets | 8 EGP | Price 3 Dec | الشروق | الدقهلية، discount 31% | Pack: 24 tablets | 54 EGP | Price 3 Dec | الدراسات - ت | الدقهلية، discount 32% | 58 EGP | Price 3 Dec | Show all 40 offers | Sources | Chefaa and Drug Eye. Cosmetics are also checked at Bloom and Feel22.
+SHOT 06_b120_drug_prices_scroll1 202239 bytes
+   scroll1 texts: Prices | Close | Warehouse offers (DrugEye) | Updated: 8 min ago | i pharm | مصر، discount 17% | Pack: 24 tablets | 8 EGP | Price 3 Dec | الشروق | الدقهلية، discount 31% | Pack: 24 tablets | 54 EGP | Price 3 Dec | الدراسات - ت | الدقهلية، discount 32% | 58 EGP | Price 3 Dec | Show all 40 offers | Sources | Chefaa and Drug Eye. Cosmetics are also checked at Bloom and Feel22. | Update price | A pharmacy price can differ from the official set price. Warehouse offers change often.
+SHOT 07_b120_drug_prices_scroll2 202239 bytes
+   scroll2 texts: Prices | Close | Warehouse offers (DrugEye) | Updated: 8 min ago | i pharm | مصر، discount 17% | Pack: 24 tablets | 8 EGP | Price 3 Dec | الشروق | الدقهلية، discount 31% | Pack: 24 tablets | 54 EGP | Price 3 Dec | الدراسات - ت | الدقهلية، discount 32% | 58 EGP | Price 3 Dec | Show all 40 offers | Sources | Chefaa and Drug Eye. Cosmetics are also checked at Bloom and Feel22. | Update price | A pharmacy price can differ from the official set price. Warehouse offers change often.
+SHOT 08_b120_drug_prices_scroll3 202239 bytes
+   scroll3 texts: Prices | Close | Warehouse offers (DrugEye) | Updated: 8 min ago | i pharm | مصر، discount 17% | Pack: 24 tablets | 8 EGP | Price 3 Dec | الشروق | الدقهلية، discount 31% | Pack: 24 tablets | 54 EGP | Price 3 Dec | الدراسات - ت | الدقهلية، discount 32% | 58 EGP | Price 3 Dec | Show all 40 offers | Sources | Chefaa and Drug Eye. Cosmetics are also checked at Bloom and Feel22. | Update price | A pharmacy price can differ from the official set price. Warehouse offers change often.
+  drug sheet flags: {"drug_sheet_chefaa": true, "drug_sheet_drugeye": true, "drug_sheet_sources": true, "drug_sheet_egypt_rows": true, "drug_sheet_no_saudi": true, "drug_sheet_fetching_state": false}
+  typed field = 'Depiwhite Eye' wanted 'Depiwhite Eye'
+  typed ok: True Depiwhite Eye
+  typed cosmetics query: True
+SHOT 09_b120_cos_detail 190654 bytes
+== b120_cos_detail (out/09_b120_cos_detail.png)
+   texts: Back | Drug details | ع | Save drug | COSMETIC | Gel | Acm Dermatological Laboratories | Depiwhite Eye Contour | Set price: 379 EGP | About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | Pharmacy prices | Same brand | 1 found | Availability | In prices | Remind me | Set reminder | Manufacturer | Acm Dermatological Laboratories
+SHOT 10_b120_cos_detail_scroll1 219113 bytes
+   scroll1 texts: Depiwhite Eye Contour | Set price: 379 EGP | About | This gel attenuates the dark circles around the eyes thanks to its lightening action while reducing puffiness. Dépiwhite gel counters the effects of the main factors responsible for the formation of dark circles and puffiness around the eyes by activating micro-circulation. | Pharmacy prices | Same brand | 1 found | Availability | In prices | Remind me | Set reminder | Manufacturer | Acm Dermatological Laboratories | Acm Dermatological Laboratories | REGISTRATION | EDA registration no. | Not registered with EDA
+SHOT 11_b120_cos_detail_scroll2 211133 bytes
+   scroll2 texts: This gel attenuates the dark circles around the eyes thanks to its lightening action while reducing puffiness. Dépiwhite gel counters the effects of the main factors responsible for the formation of dark circles and puffiness around the eyes by activating micro-circulation. | Pharmacy prices | Same brand | 1 found | Availability | In prices | Remind me | Set reminder | Manufacturer | Acm Dermatological Laboratories | Acm Dermatological Laboratories | REGISTRATION | EDA registration no. | Not registered with EDA | LEAFLET | Composition & Strength | EDA Registration
+  sheet b120_cos_prices ready after 0 polls
+SHOT 12_b120_cos_prices 171565 bytes
+== b120_cos_prices (out/12_b120_cos_prices.png)
+   texts: Prices | Close | No average | The name does not state a pack size, so prices of different sizes are not averaged. Each pharmacy's own size is below. | Checked: just now | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | DEPIWHITE EYE CONTOUR GEL 15ML | 420 EGP
+SHOT 13_b120_cos_prices_scroll1 174081 bytes
+   scroll1 texts: Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | DEPIWHITE EYE CONTOUR GEL 15ML | Pack: 15ml | 420 EGP | 2 pharmacies | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+SHOT 14_b120_cos_prices_scroll2 174081 bytes
+   scroll2 texts: Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | DEPIWHITE EYE CONTOUR GEL 15ML | Pack: 15ml | 420 EGP | 2 pharmacies | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+SHOT 15_b120_cos_prices_scroll3 174081 bytes
+   scroll3 texts: Prices | Close | Chefaa | ACM | Depiwhite Eye Contour Gel | 15ml | Pack: 15ml | Open product page | 399 EGP | Bloom Pharmacy | No match at this source | Feel22 | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Open product page | 525 EGP | Drug Eye | DEPIWHITE EYE CONTOUR GEL 15ML | Pack: 15ml | 420 EGP | 2 pharmacies | Update price | Prices from Chefaa, Bloom, Feel22 and Drug Eye, checked once every 24 hours per product.
+  cos sheet flags: {"cos_detail_name": true, "cos_detail_same_brand": true, "cos_detail_availability": true, "cos_detail_no_placeholders": true, "cos_sheet_average": true, "cos_sheet_same_pack": false, "cos_sheet_sources": true, "cos_sheet_count": false, "cos_sheet_no_placeholders": true}
+SHOT 16_b120_settings_top 196454 bytes
+== b120_settings_top (out/16_b120_settings_top.png)
+   texts: Settings | moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | Verified account | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 17_b120_settings_top_scroll1 176680 bytes
+   scroll1 texts: Settings | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 48 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Medicines | Reminders | Talk | Notifications | Settings
+  settings verified label: Verified account
+  typed field = 'Augmentin' wanted 'Augmentin'
+  typed ok: True Augmentin
+SHOT 18_b120_regression_search 222616 bytes
+== b120_regression_search (out/18_b120_regression_search.png)
+   texts: Back | ypharma | ع | Augmentin | Clear | All | Human Medicines | Supplements | Herbal | Human medicines | Augmentin | 312.5 mg/5 ml | Powder for Oral Suspension, oral | 120 | EGP | Amoxicillin | Clavulanic acid potassium clavulanate | Augmentin | 99 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 19_b120_regression_search_scroll1 182222 bytes
+   scroll1 texts: Back | ypharma | ع | Augmentin to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 20_b120_regression_detail 182222 bytes
+== b120_regression_detail (out/20_b120_regression_detail.png)
+   texts: Back | ypharma | ع | Augmentin to | Clear | All | Human Medicines | Supplements | Herbal | No results found | No medicine matched your search. Try another spelling or the active substance. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 21_b120_regression_detail_scroll1 183050 bytes
+   scroll1 texts: Back | ypharma | ع | Augmentin to go | Clear | All | Human Medicines | Supplements | Herbal | Medicines | Reminders | Talk | Notifications | Settings
+  logcat b120: 39920 lines, 1015 fatal-ish
+  LC 12-04 16:49:12.899   285   285 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 16:49:12.997   285   285 I AndroidRuntime: Using default boot image
+  LC 12-04 16:49:12.997   285   285 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 16:49:13.064   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-04 16:49:13.085   286   286 I AndroidRuntime: Using default boot image
+  LC 12-04 16:49:13.085   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 16:49:19.503   841   841 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 16:49:19.529   848   848 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-04 16:54:58.870 11729 11729 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 16:54:58.873 11729 11729 D AndroidRuntime: Shutting down VM
+  LC 12-04 16:54:59.322 11743 11743 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 16:54:59.323 11743 11743 I AndroidRuntime: Using default boot image
+  LC 12-04 16:54:59.323 11743 11743 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 16:54:59.374 11743 11743 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 16:54:59.376 11743 11743 D AndroidRuntime: Shutting down VM
+  LC 12-04 16:54:59.825 11756 11756 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 16:54:59.828 11756 11756 I AndroidRuntime: Using default boot image
+  LC 12-04 16:54:59.828 11756 11756 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 16:54:59.873 11756 11756 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 16:54:59.876 11756 11756 D AndroidRuntime: Shutting down VM
+  LC 12-04 16:55:00.324 11769 11769 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-04 16:55:00.325 11769 11769 I AndroidRuntime: Using default boot image
+  LC 12-04 16:55:00.325 11769 11769 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-04 16:55:00.370 11769 11769 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-04 16:55:00.373 11769 11769 D AndroidRuntime: Shutting down VM
+  SUMMARY {"debounce_burst_ms": 2433, "debounce_samples": [[4.2, 5], [6.1, 7], [7.9, 7]], "debounce_settled_lists": 1, "debounce_first_list_is_final": true, "search_rows": 7, "drug_detail_opened": true, "drug_sheet_chefaa": true, "drug_sheet_drugeye": true, "drug_sheet_sources": true, "drug_sheet_egypt_rows": true, "drug_sheet_no_saudi": true, "drug_sheet_fetching_state": false, "cos_detail_name": true, "cos_detail_same_brand": true, "cos_detail_availability": true, "cos_detail_no_placeholders": true, "cos_sheet_average": true, "cos_sheet_same_pack": false, "cos_sheet_sources": true, "cos_sheet_count": false, "cos_sheet_no_placeholders": true, "settings_verified_label": "Verified account", "regression_rows": 7, "regression_detail": true, "regression_no_error": true}
