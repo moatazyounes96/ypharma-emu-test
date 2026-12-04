@@ -2154,7 +2154,7 @@ def edit_sweep_b116(tag, deep):
             break
         swipe_up(0.3); time.sleep(1)
     if deep:
-        for name, val in (('free', 'qa.free%d' % (int(time.time()) % 100000)), ('reserved', 'admin'), ('long31', 'a' * 31), ('taken', os.environ.get('TAKEN', 'ahmed.hassan88'))):
+        for name, val in (('free', 'qa.free%d' % (int(time.time()) % 100000)), ('reserved', 'admin'), ('long31', 'a' * 31), ('taken', os.environ.get('TAKEN', 'karim_fathy'))):
             if fill_field_by_label(r'^Username$|\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645', val):
                 key(4); time.sleep(4)
                 ns = step('b116_%s_user_%s' % (tag, name))
@@ -2179,6 +2179,49 @@ def edit_sweep_b116(tag, deep):
         key(4); time.sleep(1)
     key(4); time.sleep(2)
     return ok
+
+def set_arabic_ui():
+    """Arabic through the app's own Settings > Language control (no pref write)."""
+    bar_tap('Settings', wait=5); dismiss(); scroll_to_top(3)
+    hit = tap_scroll(r'^\u0627\u0644\u0639\u0631\u0628\u064a\u0629$', tries=25, wait=3)
+    log('  language control tapped:', hit)
+    time.sleep(3)
+    step('b116_lang_after_tap')
+    return hit
+
+def role_line_check():
+    res = {}
+    bar_tap('talk', wait=5); dismiss(); scroll_to_top(3)
+    for nm in (r'Karim Fathy', r'Tamer Gamal'):
+        if tap_scroll(nm, tries=30, wait=3):
+            ns = step('b116_role_profile', scroll=1)
+            t = ' | '.join(texts(ns))
+            res['profile_texts'] = t[:300]
+            res['role_pharmacist'] = bool(re.search(r'Pharmacist', t))
+            res['no_verified_badge'] = not re.search(r'Verified', t)
+            key(4); time.sleep(2)
+            return res
+    res['opened'] = False
+    return res
+
+def picker_check():
+    res = {}
+    adb('shell', 'am', 'force-stop', PKG); time.sleep(1)
+    adb('shell', 'pm', 'clear', PKG); time.sleep(2)
+    if not launch():
+        return {'launch': False}
+    if not tap(r'Create Account', wait=3):
+        return {'create_account': False}
+    tap(r'^User$|User', wait=1)
+    found = False
+    for _i in range(10):
+        if find(r'^Men$'):
+            found = True; break
+        swipe_up(0.3); time.sleep(1)
+    res['found_men_label'] = found
+    step('b116_picker', scroll=1)
+    ns = dump(); res['women_label'] = bool(find(r'^Women$'))
+    return res
 
 def suite_b116():
     res = {}
@@ -2222,13 +2265,14 @@ def suite_b116():
         tap(r'^Post$|^\u0646\u0634\u0631$', wait=6); time.sleep(6)
         ns = step('b116_after_plain_post', scroll=1)
         res['post_without_tag'] = bool(find(r'QA plain post')) or bool(find(r'Pending review'))
-    # Arabic
-    set_arabic(); time.sleep(2)
-    relaunch(10)
+    res['role_line'] = role_line_check()
+    # Arabic through the in-app control
+    set_arabic_ui()
     res['arabic'] = edit_sweep_b116('ar', False)
     ns = dump(); res['arabic_has_arabic'] = any(re.search(r'[\u0600-\u06FF]', (x['text'] or '')) for x in ns)
-    log('  SUMMARY', json.dumps(res, ensure_ascii=False))
     save_logcat('b116')
+    res['picker'] = picker_check()
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False))
 
 if SUITE in ('b116',):
     guard(suite_b116, 'b116')
