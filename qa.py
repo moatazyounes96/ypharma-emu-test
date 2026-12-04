@@ -1810,3 +1810,60 @@ def suite_b108():
 
 if SUITE in ('b108',):
     guard(suite_b108, 'b108')
+
+
+# ---------- suite b109: first-load check + every theme combination ----------
+def set_appearance(style, mode, bg, accent, shape=0):
+    xml = ('<?xml version=\'1.0\' encoding=\'utf-8\' standalone=\'yes\' ?>\n'
+           '<map>\n'
+           '    <int name="style" value="%d" />\n'
+           '    <int name="mode" value="%d" />\n'
+           '    <int name="bg" value="%d" />\n'
+           '    <int name="shape" value="%d" />\n'
+           '    <int name="accent" value="%d" />\n'
+           '</map>\n') % (style, mode, bg, shape, accent)
+    with open('/tmp/yp_appearance.xml', 'w') as f:
+        f.write(xml)
+    adb('push', '/tmp/yp_appearance.xml', '/data/local/tmp/yp_appearance.xml')
+    adb('shell', 'run-as', PKG, 'mkdir', '-p', 'shared_prefs')
+    adb('shell', 'run-as', PKG, 'cp', '/data/local/tmp/yp_appearance.xml', 'shared_prefs/yp_appearance.xml')
+    got = adb('shell', 'run-as', PKG, 'cat', 'shared_prefs/yp_appearance.xml')
+    return 'yp_appearance' in got and ('value="%d"' % accent) in got
+
+def relaunch(wait=7):
+    adb('shell', 'am', 'force-stop', PKG); time.sleep(1.5)
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
+    time.sleep(wait)
+
+def suite_b109():
+    """Every theme combination, on a fresh install, after the catalog retry fix."""
+    if not launch():
+        log('!! launch failed'); return
+    step('b109_login')
+    if not login_qa():
+        log('!! login failed'); return
+    time.sleep(2)
+    ns = step('b109_home_first_load')
+    log('  FIRST-LOAD error card:', bool(find(r'Unable to load catalog|\u062a\u0639\u0630\u0631 \u062c\u0644\u0628', ns=ns)))
+    log('  categories present:', bool(find(r'Human Medications|OFFICIAL EDA', ns=ns)))
+    STYLES = [0, 1]                      # standard, glass
+    MODES = [0, 1, 2]                    # light, dark, auto
+    BGS = [0, 1, 2, 3]                   # mesh, silk, plain, dots
+    MATRIX = [(st, md, bg, 0) for st in STYLES for md in MODES for bg in BGS]
+    MATRIX += [(0, 0, 0, a) for a in range(1, 6)] + [(1, 1, 3, a) for a in range(1, 6)]
+    log('  combinations:', len(MATRIX))
+    for (st, md, bg, ac) in MATRIX:
+        tag = 'st%d_m%d_bg%d_ac%d' % (st, md, bg, ac)
+        if not set_appearance(st, md, bg, ac):
+            log('  !! prefs not written for', tag); continue
+        relaunch()
+        step('t_' + tag + '_home')
+        if bar_tap('Settings', wait=3):
+            dismiss()
+            step('t_' + tag + '_settings')
+        bar_tap('Medicines', wait=3)
+    log('  theme matrix done:', len(MATRIX))
+    save_logcat('b109')
+
+if SUITE in ('b109',):
+    guard(suite_b109, 'b109')
