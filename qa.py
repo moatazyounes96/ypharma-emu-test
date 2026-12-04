@@ -165,7 +165,7 @@ def fg():
     m = re.search(r'mCurrentFocus=.*?(\S+)\}', o)
     return m.group(1) if m else '?'
 
-NAVX = {'Medicines': 135, 'Reminders': 405, 'talk': 675, 'Settings': 945}
+NAVX = {'Medicines': 108, 'Reminders': 324, 'talk': 540, 'Notifications': 756, 'Settings': 972}
 NAVY = 2054
 def nav(name, wait=3):
     tapxy(NAVX[name], NAVY, wait=wait)
@@ -1501,6 +1501,8 @@ def back_to_app():
         key(4); time.sleep(1.2)
 
 def try_taps(pats, label, wait=3):
+    if isinstance(pats, str):
+        pats = [pats]
     for p in pats:
         if tap(p, wait=wait):
             log('  tapped', label, 'via', p)
@@ -1630,7 +1632,7 @@ def suite_b106_notif():
 
 def suite_b106_settings():
     nav('Settings', wait=4); dismiss()
-    step('b106_settings_full', scroll=5)
+    step('b106_settings_full', scroll=9)
     subs = [((r'المحظور|Blocked'), 'blocked_users'),
             ((r'التخزين|Storage|المساحة'), 'storage'),
             ((r'السياسة|Privacy|الخصوصية|الشروط|Terms'), 'policy'),
@@ -1675,3 +1677,58 @@ def suite_b106():
 
 if SUITE in ('b106',):
     suite_b106()
+
+
+# ---------- suite b107: the real update path (older build installed, newer release live) ----------
+def notif_rows(ns):
+    return [x for x in ns if x['click'] and 300 < x['cy'] < 1900 and (x['text'] or x['desc'])]
+
+def suite_b107():
+    """The device carries an OLDER published build while app_versions has a newer
+    active row, so the update check has something real to find. Read-only: it opens
+    the update affordance, follows it to the Updates page and starts the download."""
+    if not launch():
+        log('!! launch failed'); return
+    time.sleep(3)
+    ns = dump()
+    log('  launch texts:', ' | '.join(texts(ns))[:300])
+    step('b107_launch')
+    if not login_qa():
+        log('!! login failed'); return
+    time.sleep(5); dismiss()
+    ns = step('b107_home')
+    log('  update-ish texts on home:', [t for t in texts(ns) if re.search(r'[Uu]pdate|\u062a\u062d\u062f\u064a\u062b|version', t)][:8])
+    # notifications tab (fifth-tab bar: Notifications sits at x=756)
+    nav('Notifications', wait=4); dismiss()
+    ns = step('b107_notifications', scroll=1)
+    log('  notif texts:', ' | '.join(texts(ns))[:400])
+    row = None
+    for x in notif_rows(ns):
+        t = (x['text'] or '') + ' ' + (x['desc'] or '')
+        if re.search(r'1\.0\.111|1\.0\.104|[Uu]pdate|\u062a\u062d\u062f\u064a\u062b', t):
+            row = x; break
+    if row:
+        adb('shell', 'input', 'tap', str(row['cx']), str(row['cy'])); time.sleep(4)
+        ns = step('b107_after_notif_tap', scroll=1)
+        log('  after tap texts:', ' | '.join(texts(ns))[:400])
+        log('  on updates page:', bool(find(r'[Uu]pdates|\u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a', ns=ns)))
+        log('  newest listed first:', [t for t in texts(ns) if re.search(r'1\.0\.1\d\d', t)][:6])
+        if tap(r'[Dd]ownload|\u062a\u0646\u0632\u064a\u0644|\u062a\u062d\u0645\u064a\u0644|[Uu]pdate now|\u062a\u062d\u062f\u064a\u062b', wait=4):
+            time.sleep(10); step('b107_download_started')
+            time.sleep(20); step('b107_download_later')
+            log('  fg after download tap:', fg())
+    else:
+        log('!! no update notification row to follow')
+    # also check the settings > updates entry
+    nav('Settings', wait=4); dismiss()
+    for _ in range(8):
+        adb('shell', 'input', 'swipe', '540', '1700', '540', '600', '350'); time.sleep(0.8)
+    step('b107_settings_bottom', scroll=2)
+    if tap_scroll(r'[Uu]pdates|\u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a', wait=3):
+        time.sleep(3)
+        ns = step('b107_updates_from_settings', scroll=1)
+        log('  updates page texts:', ' | '.join(texts(ns))[:400])
+    save_logcat('b107')
+
+if SUITE in ('b107',):
+    guard(suite_b107, 'b107')
