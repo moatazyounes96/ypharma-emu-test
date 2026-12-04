@@ -1411,12 +1411,22 @@ if SUITE in ('ardm',):
 
 
 # ---------- suite b105: build-105 regression frames ----------
+def navtxt(pat, wait=4):
+    for _try in range(2):
+        if tap(pat, wait=wait):
+            return True
+        time.sleep(1.5)
+    return False
+
 def suite_b105():
-    NAVX.update({'Settings': 108, 'Notifications': 324, 'talk': 540, 'Reminders': 756, 'Medicines': 972})
     if not login_qa():
         log('!! login failed'); return
+    BAR_SETTINGS = r'^Settings$|^الإعدادات$'
+    BAR_NOTIF = r'^Notifications$|^الإشعارات$'
+    BAR_TALK = r'^[Tt]alk$|^توك$|^نقاش$'
+    BAR_HOME = r'^Medicines$|^الأدوية$'
     # 1. Talk: drawn avatars (header/composer/posts), share-a-thought opens composer
-    nav('talk', wait=4); dismiss()
+    navtxt(BAR_TALK); dismiss()
     step('b105_talk_home', scroll=1)
     if tap(r'شارك فكرة|Share a thought', wait=3):
         step('b105_talk_composer_open')
@@ -1424,7 +1434,7 @@ def suite_b105():
     else:
         log('  share-a-thought row not found')
     # 2. Settings: avatar card (drawn, no letter) + plan expiry row; card opens Profile
-    nav('Settings', wait=4); dismiss()
+    navtxt(BAR_SETTINGS); dismiss()
     step('b105_settings_top', scroll=2)
     opened = tap(r'حسابي|My account|الملف|Profile', wait=3)
     if not opened:
@@ -1436,12 +1446,13 @@ def suite_b105():
             opened = True
     if opened:
         step('b105_profile_from_settings', scroll=1)
+        log('  profile reached:', bool(find(r'Edit|تعديل|Helpful|مفيد|Posts|منشورات')))
         key(4); time.sleep(2)
     # 3. Support page: InstaPay only, no Patreon
-    nav('Settings', wait=3); dismiss()
+    navtxt(BAR_SETTINGS); dismiss()
     found = tap(r'دعم التطبيق|SUPPORT THE APP', wait=3)
     if not found:
-        found = tap_scroll(r'دعم التطبيق|SUPPORT THE APP', wait=3)
+        found = tap_scroll(r'دعم التطبيق|SUPPORT THE APP|فتح صفحة الدعم|Open support page', wait=3)
     if found:
         step('b105_support', scroll=1)
         ns = dump()
@@ -1452,16 +1463,20 @@ def suite_b105():
     else:
         log('  support card not found')
     # 4. Notifications: bottom-bar navigation works; update notification opens Updates
-    nav('Medicines', wait=3)
-    nav('Notifications', wait=4); dismiss()
+    navtxt(BAR_HOME)
+    navtxt(BAR_NOTIF); dismiss()
     step('b105_notifications', scroll=1)
-    if tap(r'تحديث|إصدار|Version|Update', wait=3):
+    log('  notif screen reached:', bool(find(r'الإشعارات|Notifications|لا توجد إشعارات|No notifications')))
+    if tap(r'تحديث|إصدار|New update|Version', wait=3):
+        time.sleep(2)
         step('b105_update_tap')
         ns = dump()
+        on_upd = bool(find(r'التحديثات|Updates', ns=ns)) and 'ypharma' in fg()
+        log('  on updates page:', on_upd)
         log('  after update tap texts:', ' | '.join(texts(ns))[:300])
-        log('  on updates page:', bool(find(r'Updates|التحديثات|ما الجديد', ns=ns)))
     else:
         log('  no update notification row found')
 
 if SUITE in ('b105',):
+    guard(suite_b105, 'b105')
     guard(suite_b105, 'b105')
