@@ -2570,6 +2570,18 @@ def suite_b122():
     res['typo_near_label'] = bool(re.search(r'near match|Near match|قريب إملائياً', t))
     res['typo_found_tenotens'] = bool(re.search(r'Tenotens', t, re.I))
     log('  typo rows=%d label=%s found=%s' % (len(rows), res['typo_near_label'], res['typo_found_tenotens']))
+    # Tapping a near-match suggestion must search the plain name, not the label with its note.
+    hit = find(r'Tenotens')
+    if hit:
+        tapxy(hit['cx'], hit['cy'], wait=4.5)
+        ns2 = step('b122_typo_click')
+        t2 = ' | '.join(texts(ns2))
+        fld2 = next((x for x in ns2 if 'EditText' in x['cls']), None)
+        res['typo_click_field'] = (fld2['text'] if fld2 else None)
+        res['typo_click_clean_query'] = bool(fld2 and 'near match' not in (fld2['text'] or '').lower())
+        res['typo_click_rows'] = len(result_rows(ns2))
+        res['typo_click_no_empty'] = not bool(re.search(r'No results found|لا توجد نتائج', t2))
+        log('  typo click field=%r rows=%d empty=%s' % (res['typo_click_field'], res['typo_click_rows'], not res['typo_click_no_empty']))
     back_home()
 
     # ---- 6. an exact query keeps exact results, no near match on top ----
@@ -2582,8 +2594,8 @@ def suite_b122():
     back_home()
 
     # ---- 7. drug detail: Availability and Alternatives in plain words ----
-    ns, rows = query_rows('Augmentin', 'b122_drug_search')
-    if open_first_result('augmentin'):
+    ns, rows = query_rows('Panadol Extra', 'b122_drug_search')
+    if open_first_result('panadolextra'):
         ns = step('b122_drug_detail', scroll=1)
         t = ' | '.join(texts(ns))
         res['drug_detail_opened'] = bool(re.search(r'Augmentin', t, re.I))
@@ -2623,14 +2635,13 @@ def suite_b122():
         ns = step('b122_reminder_add', scroll=1)
         flds = [x for x in ns if 'EditText' in x['cls']]
         res['reminder_fields'] = len(flds)
-        hit = find(r'Medicine name|Drug name|اسم الدواء|Medicine|Drug')
-        if hit:
-            tapxy(hit['cx'], hit['cy'], wait=1.5)
-        elif flds:
-            tapxy(flds[0]['cx'], flds[0]['cy'], wait=1.5)
+        box = flds[0] if flds else find(r'Search catalog or enter custom name')
+        if box:
+            tapxy(box['cx'], box['cy'], wait=2)
+        log('  reminder box:', (box['text'] or box['desc'])[:40] if box else None)
         clear_all()
         adb('shell', 'input', 'text', shlex.quote('tenotns'))
-        time.sleep(3.5)
+        time.sleep(4.5)
         ns = step('b122_reminder_suggest')
         t = ' | '.join(texts(ns))
         res['reminder_suggest_found'] = bool(re.search(r'Tenotens', t, re.I))
@@ -2644,10 +2655,15 @@ def suite_b122():
     # The emulator's `input text` drops non-ASCII, so Arabic is reached the way a user would:
     # switch the app to Arabic, type latin letters, tap the Arabic name the app offers.
     nav('Medicines', wait=3)
-    if tap(r'^ع$', wait=3) or tapxy(990, 168, wait=3):
-        time.sleep(2)
+    ns0 = dump()
+    pill = next((x for x in ns0 if (x['text'] or '').strip() == 'ع' and x['b'][1] < 400), None)
+    res['pill_found'] = bool(pill)
+    log('  language pill:', pill['b'] if pill else None)
+    if pill:
+        tapxy(pill['cx'], pill['cy'], wait=3)
         ns = step('b122_ar_ui')
-        res['ar_ui_on'] = bool(re.search(r'[\u0600-\u06FF]', ' | '.join(texts(ns))))
+        t = ' | '.join(texts(ns))
+        res['ar_ui_on'] = bool(re.search(r'عن ماذا تبحث|ابحث عن|المبيدات', t))
         focus_search(); clear_all(); typ_slow('tenot'); time.sleep(3)
         ns = step('b122_ar_suggest')
         t = ' | '.join(texts(ns))
@@ -2664,8 +2680,10 @@ def suite_b122():
         key(4); time.sleep(1.2); key(4); time.sleep(1.5)
         # leave the app in English, as it was found
         nav('Medicines', wait=3)
-        if tap(r'^EN$', wait=3) or tapxy(990, 168, wait=3):
-            time.sleep(2)
+        ns3 = dump()
+        back = next((x for x in ns3 if (x['text'] or '').strip() == 'EN' and x['b'][1] < 400), None)
+        if back:
+            tapxy(back['cx'], back['cy'], wait=3)
         res['lang_back_to_english'] = bool(find(r'What are you looking for'))
         log('  language back to english:', res['lang_back_to_english'])
     else:
