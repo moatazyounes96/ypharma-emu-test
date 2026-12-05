@@ -1,4 +1,92 @@
 
+
+# ---------------- suite b131: another person's uploaded photo in Talk and in the DM header ----------------
+PHOTO_CRED_URL = 'https://ypharma.kineticegypt.com/qa-photo.txt'
+
+def _photo_creds():
+    try:
+        with urllib.request.urlopen(PHOTO_CRED_URL, timeout=20) as r:
+            parts = r.read().decode('utf8', 'ignore').split()
+        if len(parts) >= 2:
+            return parts[0], parts[1]
+    except Exception as e:
+        log('  creds fetch failed', repr(e))
+    return '', ''
+
+def _logout_to_signin():
+    nav('Settings', wait=4); dismiss(); time.sleep(1)
+    scroll_to_top(3)
+    if tap_scroll(r'Sign out|Log out|\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c', wait=4):
+        time.sleep(1.5)
+        tap(r'Sign out|Log out|\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c|^Yes$|^Log out$|\u0645\u0648\u0627\u0641\u0642', wait=4)
+        time.sleep(3)
+        return True
+    return False
+
+def suite_b131():
+    global QA_EMAIL, QA_PW
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    em, pw = _photo_creds()
+    if not em or not pw:
+        log('!! no photo credentials from', PHOTO_CRED_URL); return
+    QA_EMAIL, QA_PW = em, pw
+    if not login_qa():
+        log('!! photo account login failed'); return
+    ensure(); time.sleep(2)
+    nav('talk', wait=5); dismiss(); time.sleep(2)
+    step('b131_photo_talk')
+    if tap(r'Share a thought|\u0634\u0627\u0631\u0643 \u0641\u0643\u0631\u0629', wait=3):
+        fill_field_by_label(r'Share a thought|\u0634\u0627\u0631\u0643 \u0641\u0643\u0631\u0629', 'Avatar proof post from the photo account.')
+        key(4); time.sleep(1)
+        step('b131_compose')
+        tap(r'^Post$|^\u0646\u0634\u0631$', wait=6); time.sleep(7)
+        step('b131_after_post', scroll=1)
+        res['posted'] = bool(find(r'Avatar proof post'))
+    else:
+        res['posted'] = False
+        log('  [miss] composer row')
+    log('  posted:', res['posted'])
+    if not _logout_to_signin():
+        log('!! logout failed')
+    time.sleep(2)
+    QA_EMAIL = os.environ.get('QA_EMAIL', '')
+    QA_PW = os.environ.get('QA_PW', '')
+    if not login_qa():
+        log('!! viewer login failed'); return
+    ensure(); time.sleep(2)
+    nav('talk', wait=5); dismiss(); time.sleep(3)
+    ns = step('b131_talk', scroll=1)
+    res['talk_sees_post'] = bool(find(r'Avatar proof post'))
+    log('  talk sees post:', res['talk_sees_post'])
+    for x, y in ((856, 169), (733, 169)):
+        adb('shell', 'input', 'tap', str(x), str(y))
+        time.sleep(3.5)
+        ns2 = dump()
+        if find(r'Edit account|Verify your account', ns=ns2) or find(r'For you', ns=ns2):
+            key(4); time.sleep(2); continue
+        step('b131_dm_inbox')
+        rows = [r for r in ns2 if r['click'] and 260 < r['cy'] < 1900 and (r['text'] or r['desc'])]
+        if rows:
+            adb('shell', 'input', 'tap', str(rows[0]['cx']), str(rows[0]['cy']))
+            time.sleep(4)
+            step('b131_dm_header')
+            res['dm_opened'] = True
+        break
+    back_home()
+    save_logcat('b131')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:800])
+
+def _b131_main():
+    if SUITE in ('b131',):
+        guard(suite_b131, 'b131')
+
+# The suite block sits at the top of this file (the editor can only prepend), so the run is
+# deferred to the end of the script, after the helper definitions and the SUITE value exist.
+import atexit as _atexit
+_atexit.register(_b131_main)
+
 # B131_MARKER
 import subprocess, base64, re, time, os, shlex, json, urllib.request
 
