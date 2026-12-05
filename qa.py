@@ -3689,3 +3689,140 @@ def suite_b134():
 
 if SUITE in ('b134',):
     guard(suite_b134, 'b134')
+
+# ---------------- suite b135: aerosol icon, dated shop prices, offline cache, Arabic notifications ----------------
+# Build 1.0.135 changed four things this suite has to show:
+# 1. An aerosol product draws a spray can, not a medicine bottle. Two aerosol rows plus one non-aerosol row,
+#    so the change is visible side by side in the frames.
+# 2. An antiseptic row shows the shop's own photo on its card, and its price sheet lists the shops with the day
+#    each price was read.
+# 3. A record opened once opens again with the network off, from the device cache. The frame after the network
+#    is cut is the proof, together with the cache files listed from the app's own data directory.
+# 4. The Arabic notifications pass, which failed in 1.0.134 because the pref write never landed. This run uses
+#    the app's own language control instead of writing the pref behind its back.
+B135_REL = r'(Just now|\d+ min ago|\d+ h ago|Yesterday|\u0627\u0644\u0622\u0646|\u0642\u0628\u0644 \d+ \u062f\u0642\u064a\u0642\u0629|\u0642\u0628\u0644 \d+ \u0633\u0627\u0639\u0629|\u0623\u0645\u0633)'
+B135_DATE = r'\b\d{1,2} [A-Z][a-z]{2} \d{4}\b'
+
+def _b135_notif(tag):
+    ns = step(tag, scroll=1)
+    t = ' | '.join(texts(ns))
+    log('  %s texts:' % tag, t[:900])
+    rel = re.findall(B135_REL, t)
+    date = re.findall(B135_DATE, t)
+    return {'rows': len([x for x in ns if 300 < x['cy'] < 1900 and (x['text'] or x['desc'])]),
+            'relative': rel[:6], 'dates': date[:6], 'has_time': bool(rel or date),
+            'no_iso': not bool(re.search(r'\d{4}-\d{2}-\d{2}T', t)),
+            'arabic_ui': bool(re.search(r'[\u0600-\u06FF]', t))}
+
+def _b135_net(on):
+    if on:
+        adb('shell', 'svc', 'wifi', 'enable'); adb('shell', 'svc', 'data', 'enable')
+        adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable')
+    else:
+        adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
+        adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable')
+    time.sleep(3)
+    log('  network ->', 'on' if on else 'off')
+
+def _b135_cache_files(tag):
+    out = {}
+    for d in ('files/detail_cache', 'files/image_cache'):
+        try:
+            ls = adb('shell', 'run-as', PKG, 'ls', '-l', d)
+        except Exception as e:
+            ls = 'ERR %r' % e
+        n = len([l for l in (ls or '').splitlines() if '.json' in l or '.img' in l])
+        out[tag + '_' + d.split('/')[-1]] = n
+        log('  cache', d, 'files:', n)
+    return out
+
+def suite_b135():
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    # ---- 1. Aerosol rows: the spray can, next to a row that is not an aerosol ----
+    for tag, q in (('b135_aerosol_kafrosol', 'Kafrosol 2020 Aerosol'),
+                   ('b135_aerosol_raid', 'Raid Flying Insect Killer Aerosol'),
+                   ('b135_not_aerosol', 'Panadol Extra')):
+        ensure(); time.sleep(1)
+        res[tag + '_typed'] = type_in_search(q)
+        if open_first_result(tag):
+            time.sleep(3)
+            ns = step(tag + '_detail', scroll=1)
+            t = ' | '.join(texts(ns))
+            res[tag + '_name'] = t[:80]
+            res[tag + '_no_error'] = not bool(re.search(r'Unable to load|Could not load|\u062a\u0639\u0630\u0631', t))
+        else:
+            log('  [%s] detail did not open' % tag)
+        key(4); time.sleep(1.5); key(4); time.sleep(2)
+
+    # ---- 2. An antiseptic: the shop's photo on the card, and the shops' dated prices in the sheet ----
+    ensure(); time.sleep(1)
+    res['b135_betadine_typed'] = type_in_search('Betadine Antiseptic 120')
+    if open_first_result('b135_betadine'):
+        time.sleep(6)  # the photo is fetched and decoded off the main thread
+        ns = step('b135_betadine_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['b135_betadine_name'] = bool(re.search(r'Betadine', t, re.I))
+        # price sheet: the dated shop rows live behind the Price tile
+        hit = tap_scroll(r'(?i)^(price|\u0627\u0644\u0633\u0639\u0631)$', tries=12, wait=2)
+        res['b135_price_tile'] = bool(hit)
+        if hit:
+            time.sleep(6)
+            ps = step('b135_price_sheet', scroll=1)
+            pt = ' | '.join(texts(ps))
+            log('  price sheet texts:', pt[:1200])
+            res['b135_sheet_has_shop'] = bool(re.search(r'(?i)seif|\u0633\u064a\u0641|lotus|\u0644\u0648\u062a\u0633', pt))
+            res['b135_sheet_has_read'] = bool(re.search(r'(?i)Read:|\u0642\u064f\u0631\u0626|\u0642\u0631\u0626', pt))
+            res['b135_sheet_no_iso'] = not bool(re.search(r'\d{4}-\d{2}-\d{2}T', pt))
+            key(4); time.sleep(2)
+    else:
+        log('  [betadine] detail did not open')
+
+    # ---- 3. Cache: open once with the network, again without it ----
+    _b135_cache_files('b135_online')
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+    _b135_net(False)
+    ensure(); time.sleep(2)
+    res['b135_offline_typed'] = type_in_search('Betadine Antiseptic 120')
+    if open_first_result('b135_cache_offline'):
+        time.sleep(5)
+        ns = step('b135_cache_offline_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['b135_offline_name'] = bool(re.search(r'Betadine', t, re.I))
+        res['b135_offline_no_error'] = not bool(re.search(r'(?i)unable to load|could not load|no internet|offline|\u062a\u0639\u0630\u0631|\u0644\u0627 \u064a\u0648\u062c\u062f \u0627\u062a\u0635\u0627\u0644', t))
+    else:
+        log('  [cache] the second open did not reach the detail screen')
+    _b135_net(True)
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+
+    # ---- 4. Notifications, English then Arabic: a relative time for today, a date for an older row ----
+    bar_tap('Notifications', wait=4); dismiss(); time.sleep(1.5)
+    n = _b135_notif('b135_notifications')
+    res['notif_relative'] = n['relative']; res['notif_dates'] = n['dates']
+    res['notif_has_time'] = n['has_time']; res['notif_no_iso'] = n['no_iso']
+
+    try:
+        switched = set_arabic_ui()
+        res['arabic_switch'] = bool(switched)
+        if not switched:
+            set_arabic()
+        time.sleep(3)
+        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(10)
+        bar_tap('Notifications', wait=5); dismiss(); time.sleep(1.5)
+        na = _b135_notif('b135_notifications_ar')
+        res['notif_ar_arabic_ui'] = na['arabic_ui']
+        res['notif_ar_relative'] = na['relative']
+        res['notif_ar_dates'] = na['dates']
+        res['notif_ar_has_time'] = na['has_time']
+    except Exception as e:
+        log('!! arabic notifications step failed', repr(e))
+    save_logcat('b135')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False))
+
+if SUITE in ('b135',):
+    guard(suite_b135, 'b135')
