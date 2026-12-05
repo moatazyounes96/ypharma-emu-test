@@ -4708,6 +4708,135 @@ def suite_b139b():
     log('  SUMMARY b139b', json.dumps(res, ensure_ascii=False))
 
 
+
+# ---------------- suite b139c: the bottom tabs, the profile, and the Arabic half ----------------
+def _b139c_to_bar(res=None):
+    """Leave any detail screen first: a detail page has no bottom bar, so a bar tap there does nothing."""
+    for _ in range(5):
+        ns = dump()
+        t = ' '.join(((x['text'] or '') + ' ' + (x['desc'] or '')) for x in ns)
+        if re.search(r'(Medicines|الأدوية)', t) and re.search(r'(Settings|الإعدادات)', t):
+            return True
+        key(4); time.sleep(1.5)
+    if res is not None:
+        res.setdefault('miss', []).append('to_bar')
+    return False
+
+
+def _b139c_tab(name, tag):
+    _b139c_to_bar()
+    try:
+        bar_tap(name, wait=5)
+    except Exception as e:
+        log('  !! tab failed', name, repr(e))
+    time.sleep(2)
+    return step(tag)
+
+
+def _b139c_switch_arabic(res):
+    _b139c_to_bar()
+    for pat in (r'^ع$', r'^ع\s*$', r'ع'):
+        if _tap_text(pat, 'lang_toggle', wait=5):
+            time.sleep(4)
+            ns = dump()
+            t = ' '.join((x['text'] or '') for x in ns)
+            if not re.search(r'What are you looking for|RECENT SEARCHES', t):
+                res['ar_switched'] = True
+                res['ar_home'] = t[:200]
+                return True
+    res['ar_switched'] = False
+    res.setdefault('miss', []).append('ar_toggle')
+    return False
+
+
+def suite_b139c():
+    """1.0.146: the bottom tabs and the profile from a main screen (b139b tried them from a detail
+    page, which has no bottom bar), and the Arabic half through the in-app toggle."""
+    res = {'miss': [], 'failed': []}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    def _tabs():
+        _b139c_tab('Reminders', 'b139c_en_reminders')
+        if tap_scroll(r'(Add reminder|New reminder|Add|\+)', wait=3, tries=5):
+            time.sleep(2)
+            step('b139c_en_reminder_form')
+            _b139c_to_bar()
+        else:
+            res['miss'].append('en_reminder_form')
+        _b139c_tab('Notifications', 'b139c_en_notifications')
+        _b139c_tab('talk', 'b139c_en_talk')
+        swipe_up(0.45); time.sleep(2)
+        step('b139c_en_talk_scrolled')
+        _b139c_tab('Settings', 'b139c_en_settings')
+        swipe_up(0.4); time.sleep(2)
+        step('b139c_en_settings_scrolled')
+        if tap_scroll(r'(حسابي|My account|Profile|Dr\. QA Test|moatazyounes96)', wait=3, tries=6):
+            time.sleep(3)
+            step('b139c_en_profile')
+            swipe_up(0.4); time.sleep(2)
+            step('b139c_en_profile_scrolled')
+        else:
+            res['miss'].append('en_profile')
+        _b139c_to_bar()
+        _b139c_tab('Medicines', 'b139c_en_home')
+    _b139_try(res, 'tabs', _tabs)
+
+    def _arabic():
+        if not _b139c_switch_arabic(res):
+            return
+        step('b139c_ar_home')
+        _b139_cards('Yasmin', 'b139c_ar_search', res)
+        if not open_row_exact('Yasmin', 'b139c_ar_detail', expect=r'Yasmin'):
+            res['miss'].append('ar_detail'); return
+        time.sleep(4)
+        ns = step('b139c_ar_detail_top')
+        t = ' | '.join(texts(ns))
+        res['ar_detail_english_left'] = bool(re.search(r'\bImported\b|\bValid\b|Drug details|Pharmacy prices', t))
+        res['ar_detail_sample'] = t[:260]
+        scroll_to_top(6); time.sleep(1.5)
+        if _scroll_tap(r'موانع الاستعمال', 'b139c_ar_his_line', tries=10):
+            time.sleep(2)
+            step('b139c_ar_his_line_top')
+            swipe_up(0.3); time.sleep(2)
+            step('b139c_ar_his_line_scrolled')
+        else:
+            res['miss'].append('ar_his_line')
+        scroll_to_top(6); time.sleep(1.5)
+        if _scroll_tap(r'الجرعة وطريقة الاستعمال', 'b139c_ar_dose', tries=10):
+            time.sleep(2)
+            step('b139c_ar_dose_top')
+            swipe_up(0.35); time.sleep(2)
+            step('b139c_ar_dose_scrolled')
+        else:
+            res['miss'].append('ar_dose')
+        scroll_to_top(6); time.sleep(1.5)
+        if tap_scroll(r'الأسعار في الصيدليات', wait=3, tries=8):
+            wait_for(r'عروض المستودعات|متوسط السعر|لم يتم|تعذر|لا يوجد', tries=25, gap=2.0)
+            step('b139c_ar_prices')
+            _b139c_to_bar()
+        else:
+            res['miss'].append('ar_prices')
+        _b139c_tab('Reminders', 'b139c_ar_reminders')
+        _b139c_tab('Notifications', 'b139c_ar_notifications')
+        _b139c_tab('talk', 'b139c_ar_talk')
+        _b139c_tab('Settings', 'b139c_ar_settings')
+        if tap_scroll(r'(حسابي|الملف|Dr\. QA Test)', wait=3, tries=6):
+            time.sleep(3)
+            step('b139c_ar_profile')
+        else:
+            res['miss'].append('ar_profile')
+    _b139_try(res, 'arabic', _arabic)
+
+    log('  SUMMARY b139c', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE == 'b139c':
+    guard(suite_b139c, 'b139c')
+
 if SUITE == 'b139b':
     guard(suite_b139b, 'b139b')
 
