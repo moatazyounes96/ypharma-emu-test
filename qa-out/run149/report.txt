@@ -1,0 +1,59 @@
+DONE
+SHOT 01_qa_login_screen 718931 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 12 expected 12
+SHOT 02_b131_photo_talk 227066 bytes
+== b131_photo_talk (out/02_b131_photo_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | User | User · 14h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | User · 15h ago | QA plain post no tag will be removed | 0 | 0 | 0 | User | User · 15h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Dr. Samar Mohamed | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 03_b131_compose 77217 bytes
+== b131_compose (out/03_b131_compose.png)
+   texts: Create a post in Talk | Cancel | Topic | The topic is added automatically from a hashtag you type. | Talk about a specific drug (optional) | Avatar proof post from the photo account. | Add a poll (optional) | Post
+SHOT 04_b131_after_post 215173 bytes
+== b131_after_post (out/04_b131_after_post.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Avatar Proof | User · just now | Avatar proof post from the photo account. | 0 | 0 | 0 | User | User · 14h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | User · 15h ago | QA plain post no tag will be removed | 0 | 0 | 0 | User | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 05_b131_after_post_scroll1 229150 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | 0 | 0 | 0 | User | User · 15h ago | QA plain post no tag will be removed | 0 | 0 | 0 | User | User · 15h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Dr. Samar Mohamed | Pharmacist · 16h ago | بجرب | 2 | 0 | 0 | Medicines | Reminders | Talk | Notifications | Settings
+  posted: False
+  [tap miss] Sign out|Log out|\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c
+!! logout failed
+SHOT 06_qa_login_screen 193970 bytes
+== qa_login_screen (out/06_qa_login_screen.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+  already signed in
+SHOT 07_b131_talk 215285 bytes
+== b131_talk (out/07_b131_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Avatar Proof | User · 1m ago | Avatar proof post from the photo account. | 0 | 0 | 0 | User | User · 14h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | User · 15h ago | QA plain post no tag will be removed | 0 | 0 | 0 | User | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 08_b131_talk_scroll1 230915 bytes
+   scroll1 texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | User · 15h ago | QA plain post no tag will be removed | 0 | 0 | 0 | User | User · 16h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | Dr. Samar Mohamed | Pharmacist · 16h ago | بجرب | 2 | 0 | 0 | Medicines | Reminders | Talk | Notifications | Settings
+  talk sees post: False
+SHOT 09_b131_dm_inbox 193293 bytes
+== b131_dm_inbox (out/09_b131_dm_inbox.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+  logcat b131: 41117 lines, 905 fatal-ish
+  LC 12-05 07:09:55.612   287   287 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 07:09:55.654   287   287 I AndroidRuntime: Using default boot image
+  LC 12-05 07:09:55.654   287   287 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:09:55.730   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 07:09:55.752   288   288 I AndroidRuntime: Using default boot image
+  LC 12-05 07:09:55.752   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:10:02.607   837   837 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 07:10:02.610   844   844 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 07:12:57.614  9208  9208 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 07:12:58.645  9208  9208 D AndroidRuntime: Shutting down VM
+  LC 12-05 07:12:59.102  9227  9227 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:12:59.103  9227  9227 I AndroidRuntime: Using default boot image
+  LC 12-05 07:12:59.103  9227  9227 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:12:59.148  9227  9227 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 07:12:59.155  9227  9227 D AndroidRuntime: Shutting down VM
+  LC 12-05 07:13:09.617  9261  9261 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:13:09.618  9261  9261 I AndroidRuntime: Using default boot image
+  LC 12-05 07:13:09.619  9261  9261 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:13:09.662  9261  9261 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 07:13:10.702  9261  9261 D AndroidRuntime: Shutting down VM
+  LC 12-05 07:13:14.161  9281  9281 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:13:14.162  9281  9281 I AndroidRuntime: Using default boot image
+  LC 12-05 07:13:14.162  9281  9281 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:13:14.209  9281  9281 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 07:13:15.233  9281  9281 D AndroidRuntime: Shutting down VM
+  SUMMARY {"posted": false, "talk_sees_post": false}
