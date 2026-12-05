@@ -4098,5 +4098,53 @@ def suite_b137g():
     log('  SUMMARY b137g', json.dumps(res, ensure_ascii=False))
 
 
-if SUITE in ('b137c', 'b137e', 'b137g'):
-    guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g}[SUITE], SUITE)
+def _search_cards(q, tag):
+    """Type q, close the suggestion dropdown with BACK (it sits over the top result rows and eats
+    every tap - the cause of the b137c/b137e exact-row misses), then capture the result cards."""
+    if not type_in_search(q):
+        log('  [%s] type failed' % tag); return None
+    time.sleep(2)
+    key(4); time.sleep(2)
+    return step(tag)
+
+
+def suite_b137h():
+    """The two reproductions again, with the suggestion dropdown closed first: the Augmentin list
+    cards on 1.0.142 (does the strength chip draw), and the Yasmin leaflet in English then Arabic."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+    ns = _search_cards('Augmentin', 'b137h_augmentin_list')
+    t = ' | '.join(texts(ns or []))
+    res['aug_text'] = t[:400]
+    res['aug_has_mg'] = bool(re.search(r'\d+\s*(mg|mcg|gm|g)\b', t, re.I))
+    ns = _search_cards('Yasmin', 'b137h_yasmin_list')
+    if open_row_exact('Yasmin', 'b137h_yasmin_en', expect=r'Yasmin'):
+        time.sleep(5)
+        res['yas_en_opened'] = _open_leaflet_section(r'(?i)dosage|how to take|method of use')
+        time.sleep(2)
+        ns = step('b137h_leaflet_en')
+        res['yas_en_text'] = ' | '.join(texts(ns))[:260]
+    else:
+        log('  [yasmin en] detail did not open')
+    set_arabic(); time.sleep(3)
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(9)
+    ensure(); time.sleep(2)
+    assert_arabic('home_before_yasmin')
+    ns = _search_cards('Yasmin', 'b137h_yasmin_list_ar')
+    if open_row_exact('Yasmin', 'b137h_yasmin_ar', expect=r'Yasmin'):
+        time.sleep(5)
+        res['yas_ar_opened'] = _open_leaflet_section(r'الجرعة')
+        time.sleep(2)
+        ns = step('b137h_leaflet_ar')
+        res['yas_ar_text'] = ' | '.join(texts(ns))[:260]
+    else:
+        log('  [yasmin ar] detail did not open')
+    log('  SUMMARY b137h', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE in ('b137c', 'b137e', 'b137g', 'b137h'):
+    guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g, 'b137h': suite_b137h}[SUITE], SUITE)
