@@ -4589,6 +4589,128 @@ def suite_b139():
     log('  SUMMARY b139', json.dumps(res, ensure_ascii=False))
 
 
+
+# ---------------- suite b139b: the parts b139 could not reach ----------------
+def _b139b_tab(name, tag):
+    """bar_tap alone: b139 pressed BACK after each tab and walked itself back to the search screen."""
+    try:
+        bar_tap(name, wait=5)
+    except Exception as e:
+        log('  !! tab failed', name, repr(e))
+    time.sleep(2)
+    return step(tag)
+
+
+def _b139b_section(pat, tag, res):
+    scroll_to_top(6); time.sleep(1.5)
+    if not _scroll_tap(pat, tag + '_hdr', tries=10):
+        res.setdefault('miss', []).append(tag)
+        return False
+    time.sleep(2)
+    step(tag + '_top')
+    swipe_up(0.35); time.sleep(2)
+    step(tag + '_scrolled')
+    return True
+
+
+def suite_b139b():
+    """1.0.146, the half of the wide pass that b139 missed: Moa's contraindications line in both
+    languages, the four bottom tabs and the profile, the reminder form, the biocide detail, and the
+    Arabic UI through the in-app toggle (the pref write cannot work on a release APK)."""
+    res = {'miss': [], 'failed': []}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    def _en():
+        _b139_cards('Yasmin', 'b139b_en_search', res)
+        if not open_row_exact('Yasmin', 'b139b_en_detail', expect=r'Yasmin'):
+            res['miss'].append('en_detail'); return
+        time.sleep(4)
+        step('b139b_en_detail_top')
+        _b139b_section(r'^Contraindications$', 'b139b_en_his_line', res)
+    _b139_try(res, 'en', _en)
+
+    def _tabs():
+        _b139b_tab('Reminders', 'b139b_en_reminders')
+        if tap_scroll(r'(Add reminder|Add|New reminder|إضافة|^\+$)', wait=3, tries=5):
+            time.sleep(2)
+            step('b139b_en_reminder_form')
+            key(4); time.sleep(2)
+        else:
+            res['miss'].append('en_reminder_form')
+        _b139b_tab('Notifications', 'b139b_en_notifications')
+        _b139b_tab('talk', 'b139b_en_talk')
+        swipe_up(0.45); time.sleep(2)
+        step('b139b_en_talk_scrolled')
+        _b139b_tab('Settings', 'b139b_en_settings')
+        if tap_scroll(r'(حسابي|My account|Profile|Dr\. QA Test|moatazyounes96)', wait=3, tries=6):
+            time.sleep(3)
+            step('b139b_en_profile')
+            swipe_up(0.4); time.sleep(2)
+            step('b139b_en_profile_scrolled')
+        else:
+            res['miss'].append('en_profile')
+    _b139_try(res, 'tabs', _tabs)
+
+    def _biocide():
+        _b139_tab('Medicines', 'b139b_en_home')
+        _b139_cards('Raid', 'b139b_en_raid_search', res)
+        if open_row_exact('Raid Flying Insect Killer Aerosol', 'b139b_en_raid', expect=r'Raid'):
+            time.sleep(4)
+            step('b139b_en_raid_top')
+            swipe_up(0.4); time.sleep(2)
+            step('b139b_en_raid_tiles')
+        else:
+            res['miss'].append('en_raid_detail')
+    _b139_try(res, 'biocide', _biocide)
+
+    def _arabic():
+        _b139_tab('Medicines', 'b139b_ar_before')
+        if not _tap_text(r'^ع$', 'lang_toggle', wait=5):
+            res['miss'].append('ar_toggle'); return
+        time.sleep(4)
+        ensure(); time.sleep(2)
+        ns = step('b139b_ar_home')
+        t = ' | '.join(texts(ns))
+        res['ar_home_english_left'] = bool(re.search(r'What are you looking for|RECENT SEARCHES|OFFICIAL EDA', t))
+        res['ar_home_sample'] = t[:200]
+        _b139_cards('Yasmin', 'b139b_ar_search', res)
+        if not open_row_exact('Yasmin', 'b139b_ar_detail', expect=r'Yasmin'):
+            res['miss'].append('ar_detail'); return
+        time.sleep(4)
+        ns = step('b139b_ar_detail_top')
+        t = ' | '.join(texts(ns))
+        res['ar_detail_english_left'] = bool(re.search(r'\bImported\b|\bValid\b|Drug details|Pharmacy prices', t))
+        res['ar_detail_sample'] = t[:260]
+        _b139b_section(r'موانع الاستعمال', 'b139b_ar_his_line', res)
+        _b139b_section(r'الجرعة وطريقة الاستعمال', 'b139b_ar_dose', res)
+        scroll_to_top(6); time.sleep(1.5)
+        if tap_scroll(r'الأسعار في الصيدليات', wait=3, tries=8):
+            wait_for(r'عروض المستودعات|متوسط السعر|لم يتم|تعذر|لا يوجد', tries=25, gap=2.0)
+            step('b139b_ar_prices')
+            key(4); time.sleep(2)
+        else:
+            res['miss'].append('ar_prices')
+        _b139b_tab('Reminders', 'b139b_ar_reminders')
+        _b139b_tab('Notifications', 'b139b_ar_notifications')
+        _b139b_tab('talk', 'b139b_ar_talk')
+        _b139b_tab('Settings', 'b139b_ar_settings')
+        if tap_scroll(r'(حسابي|الملف|Dr\. QA Test)', wait=3, tries=6):
+            time.sleep(3)
+            step('b139b_ar_profile')
+        else:
+            res['miss'].append('ar_profile')
+    _b139_try(res, 'arabic', _arabic)
+
+    log('  SUMMARY b139b', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE == 'b139b':
+    guard(suite_b139b, 'b139b')
+
 if SUITE == 'b139':
     guard(suite_b139, 'b139')
 
