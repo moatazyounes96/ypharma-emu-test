@@ -3705,7 +3705,15 @@ B135_DATE = r'\b\d{1,2} [A-Z][a-z]{2} \d{4}\b'
 
 def _b135_notif(tag):
     ns = step(tag, scroll=1)
-    t = ' | '.join(texts(ns))
+    seen = list(texts(ns))
+    # The list is newest-first and can hold 15+ rows; a dated row sits below the fold, so
+    # keep scrolling and accumulate what each screen shows before judging.
+    for i in range(4):
+        swipe_up(0.5); time.sleep(1.2)
+        ns2 = dump()
+        seen += texts(ns2)
+        ns = ns2
+    t = ' | '.join(seen)
     log('  %s texts:' % tag, t[:900])
     rel = re.findall(B135_REL, t)
     date = re.findall(B135_DATE, t)
@@ -3762,8 +3770,8 @@ def suite_b135():
 
     # ---- 2. An antiseptic: the shop's photo on the card, and the shops' dated prices in the sheet ----
     ensure(); time.sleep(1)
-    res['b135_betadine_typed'] = type_in_search('Betadine Antiseptic 120')
-    if open_first_result('b135_betadine'):
+    res['b135_betadine_typed'] = type_in_search('Betadine Antiseptic')
+    if open_row_by_text('Betadine Antiseptic', 'b135_betadine'):
         time.sleep(6)  # the photo is fetched and decoded off the main thread
         ns = step('b135_betadine_detail', scroll=1)
         t = ' | '.join(texts(ns))
@@ -3788,8 +3796,8 @@ def suite_b135():
     key(4); time.sleep(1.5); key(4); time.sleep(2)
     _b135_net(False)
     ensure(); time.sleep(2)
-    res['b135_offline_typed'] = type_in_search('Betadine Antiseptic 120')
-    if open_first_result('b135_cache_offline'):
+    res['b135_offline_typed'] = type_in_search('Betadine Antiseptic')
+    if open_row_by_text('Betadine Antiseptic', 'b135_cache_offline'):
         time.sleep(5)
         ns = step('b135_cache_offline_detail', scroll=1)
         t = ' | '.join(texts(ns))
