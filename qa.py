@@ -3602,3 +3602,90 @@ def suite_headers():
 
 if SUITE in ('headers',):
     guard(suite_headers, 'headers')
+
+
+# ---------------- suite b134: notification time, cosmetics image fill, medicine placeholder frame ----------------
+# Build 1.0.134 (commit 6279977) changed three visible things and this suite captures one frame for
+# each: a notifications row with its time, a cosmetics detail card whose product image fills the
+# 84dp tile with no frame, and a medicine detail card that has no image source and keeps its framed
+# placeholder. The Arabic pass at the end shows the time string follows the app's language.
+B134_REL = r'(Just now|\d+ min ago|\d+ h ago|Yesterday|\u0627\u0644\u0622\u0646|\u0642\u0628\u0644 \d+ \u062f\u0642\u064a\u0642\u0629|\u0642\u0628\u0644 \d+ \u0633\u0627\u0639\u0629|\u0623\u0645\u0633)'
+B134_DATE = r'\b\d{1,2} [A-Z][a-z]{2} \d{4}\b'
+
+def _b134_notif(tag):
+    ns = step(tag, scroll=1)
+    t = ' | '.join(texts(ns))
+    log('  %s texts:' % tag, t[:900])
+    rel = re.findall(B134_REL, t)
+    date = re.findall(B134_DATE, t)
+    return {
+        'rows': len([x for x in ns if 300 < x['cy'] < 1900 and (x['text'] or x['desc'])]),
+        'relative': rel[:6],
+        'dates': date[:6],
+        'has_time': bool(rel or date),
+        'no_iso': not bool(re.search(r'\d{4}-\d{2}-\d{2}T', t)),
+        'arabic_ui': bool(re.search(r'[\u0600-\u06FF]', t)),
+    }
+
+def suite_b134():
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    # ---- 1. Notifications: a row carries a time (relative for today, a date for older) ----
+    bar_tap('Notifications', wait=4); dismiss(); time.sleep(1.5)
+    n = _b134_notif('b134_notifications')
+    res['notif_rows'] = n['rows']
+    res['notif_relative'] = n['relative']
+    res['notif_dates'] = n['dates']
+    res['notif_has_time'] = n['has_time']
+    res['notif_no_iso'] = n['no_iso']
+    log('  notif flags:', json.dumps({k: res[k] for k in res}, ensure_ascii=False))
+
+    # ---- 2. Cosmetics detail: the product image fills its tile, no frame around it ----
+    ensure(); time.sleep(1)
+    res['cos_typed'] = type_in_search('ACM Depiwhite Eye Contour Gel 15ml')
+    if open_first_result('b134_cos'):
+        # the image is fetched and decoded off the main thread, so give it a beat before the frame
+        time.sleep(5)
+        ns = step('b134_cos_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['cos_name'] = bool(re.search(r'Depiwhite', t, re.I))
+        res['cos_no_error'] = not bool(re.search(r'Unable to load|Could not load|\u062a\u0639\u0630\u0631', t))
+    else:
+        log('  [cos] detail did not open')
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+
+    # ---- 3. Medicine detail: no image source, so the framed placeholder stays ----
+    ensure(); time.sleep(1)
+    res['med_typed'] = type_in_search('Panadol Extra')
+    if open_first_result('b134_med'):
+        time.sleep(2)
+        ns = step('b134_med_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['med_name'] = bool(re.search(r'Panadol', t, re.I))
+        res['med_no_error'] = not bool(re.search(r'Unable to load|Could not load|\u062a\u0639\u0630\u0631', t))
+    else:
+        log('  [med] detail did not open')
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+
+    # ---- 4. the same notifications screen in Arabic: the time string follows the app's language ----
+    try:
+        set_arabic(); time.sleep(3)
+        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(10)
+        bar_tap('Notifications', wait=5); dismiss(); time.sleep(1.5)
+        na = _b134_notif('b134_notifications_ar')
+        res['notif_ar_arabic_ui'] = na['arabic_ui']
+        res['notif_ar_relative'] = na['relative']
+        res['notif_ar_dates'] = na['dates']
+        res['notif_ar_has_time'] = na['has_time']
+    except Exception as e:
+        log('!! arabic notifications step failed', repr(e))
+    save_logcat('b134')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False))
+
+if SUITE in ('b134',):
+    guard(suite_b134, 'b134')
