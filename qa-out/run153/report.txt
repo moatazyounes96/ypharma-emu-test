@@ -1,0 +1,84 @@
+DONE
+SHOT 01_qa_login_screen 719039 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Kafrosol 2020 Aerosol' wanted 'Kafrosol 2020 Aerosol'
+  typed ok: True Kafrosol 2020 Aerosol
+SHOT 02_b135_aerosol_kafrosol_detail 147603 bytes
+== b135_aerosol_kafrosol_detail (out/02_b135_aerosol_kafrosol_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Kafrosol 2020 Aerosol | 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalation | Pharmacy prices | Alternatives | Availability | Remind me
+SHOT 03_b135_aerosol_kafrosol_detail_scroll1 136020 bytes
+   scroll1 texts: Kafrosol 2020 Aerosol | 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalation | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 1868 | Valid
+  typed field = 'Raid Flying Insect Killer Aerosol' wanted 'Raid Flying Insect Killer Aerosol'
+  typed ok: True Raid Flying Insect Killer Aerosol
+SHOT 04_b135_aerosol_raid_detail 150485 bytes
+== b135_aerosol_raid_detail (out/04_b135_aerosol_raid_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Raid Flying Insect Killer Aerosol | 0.136 % | Inhalation | Active ingredients | 0.136 % | Sumithrin | 0.109 % | Etoc | Dosage form | Inhalation | Pharmacy prices
+SHOT 05_b135_aerosol_raid_detail_scroll1 133804 bytes
+   scroll1 texts: 0.136 % | Inhalation | Active ingredients | 0.136 % | Sumithrin | 0.109 % | Etoc | Dosage form | Inhalation | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 1627/2022 | Valid
+  typed field = 'Panadol Extra' wanted 'Panadol Extra'
+  typed ok: True Panadol Extra
+  [result tap did not open] b135_not_aerosol |  |  |  |  |  |  |  |  |  |  | ع | Panadol Extra Optizorb |  |  |  |  |  | All |  | Human Medicines |  | Cosmetics |  | B
+SHOT 06_b135_not_aerosol_detail 150077 bytes
+== b135_not_aerosol_detail (out/06_b135_not_aerosol_detail.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet | Alexandria | Panadol Extra Optizorb | 500 mg | Film-coated tablet | Active ingredients | 500 mg | Caffeine | 65 mg | Paracetamol(acetaminophen) | Dosage form | Film-coated tablet | 116.00 | EGP | Pharmacy prices
+SHOT 07_b135_not_aerosol_detail_scroll1 186409 bytes
+   scroll1 texts: 500 mg | Film-coated tablet | Active ingredients | 500 mg | Caffeine | 65 mg | Paracetamol(acetaminophen) | Dosage form | Film-coated tablet | Pharmacy prices | Alternatives | 3 found | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Alexandria | Alexandria | LEAFLET
+  typed field = 'Betadine Antiseptic 120' wanted 'Betadine Antiseptic 120'
+  typed ok: True Betadine Antiseptic 120
+  [result tap did not open] b135_betadine |  |  |  |  |  |  |  |  |  |  | ع | Betadine Antiseptic 120 |  |  |  |  |  | All |  | Human Medicines |  | Cosmetics |  | 
+  [result tap did not open] b135_betadine |  |  |  |  |  |  |  |  |  |  | ع | Betadine Antiseptic 120 |  |  |  |  |  | All |  | Human Medicines |  | Cosmetics |  | 
+  [betadine] detail did not open
+  cache files/detail_cache files: 3
+  cache files/image_cache files: 0
+  network -> off
+  typed field = 'Betadine Antiseptic 120' wanted 'Betadine Antiseptic 120'
+  typed ok: True Betadine Antiseptic 120
+  [result tap did not open] b135_cache_offline |  |  |  |  |  |  |  |  |  |  | ع | Betadine Antiseptic 120 |  |  |  |  |  | All |  | Human Medicines |  | Cosmetics |  | 
+  [result tap did not open] b135_cache_offline |  |  |  |  |  |  |  |  |  |  | ع | Betadine Antiseptic 120 |  |  |  |  |  | All |  | Human Medicines |  | Cosmetics |  | 
+  [cache] the second open did not reach the detail screen
+  network -> on
+SHOT 08_b135_notifications 181551 bytes
+== b135_notifications (out/08_b135_notifications.png)
+   texts: New update | 1 h ago | Version 1.0.133 is available. | New update | 2 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 09_b135_notifications_scroll1 174783 bytes
+   scroll1 texts: Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Version 1.0.118 is available. | بحبك | Yesterday | معتز بيحب سمر | New update | Yesterday | Version 1.0.114 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+  b135_notifications texts: New update | 1 h ago | Version 1.0.133 is available. | New update | 2 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+  language control tapped: True
+SHOT 10_b116_lang_after_tap 172120 bytes
+== b116_lang_after_tap (out/10_b116_lang_after_tap.png)
+   texts: الإعدادات والمظهر | اللون المميز (Accent Color) | تصنيف المستخدم وحد الاستعلام | متبقي 47 من 50 | حماية قاعدة البيانات ضد السحب الشامل (Scraping Guard) مع حد استعلام يومي. | مجاني (50) | تقدر تغيّر الباقة من لوحة الإدارة أو بكود دعوة. | عندك كود دعوة؟ | PRO-XXXX-XXXX | تفعيل | اللغة والأرقام | English | عربي | الأرقام العربية المشرقية (١٢٣) | عرض الأسعار والتواريخ بصيغة ١٢٣ | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات
+SHOT 11_b135_notifications_ar 105999 bytes
+== b135_notifications_ar (out/11_b135_notifications_ar.png)
+   texts: جرعات اليوم | اليوم · السبت, ٥ ديسمبر | الخميس ٣ | أمس | اليوم | غداً | الاثنين ٧ | + | تسجيل جرعة جديدة | ربط مباشر بقاعدة بيانات الأدوية الرسمية | لا توجد جرعات مجدولة لهذا اليوم | اضغط على زر (+) لإضافة دواء وتحديد مواعيد الجرعات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات | +
+SHOT 12_b135_notifications_ar_scroll1 105999 bytes
+   scroll1 texts: جرعات اليوم | اليوم · السبت, ٥ ديسمبر | الخميس ٣ | أمس | اليوم | غداً | الاثنين ٧ | + | تسجيل جرعة جديدة | ربط مباشر بقاعدة بيانات الأدوية الرسمية | لا توجد جرعات مجدولة لهذا اليوم | اضغط على زر (+) لإضافة دواء وتحديد مواعيد الجرعات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات | +
+  b135_notifications_ar texts: جرعات اليوم | اليوم · السبت, ٥ ديسمبر | الخميس ٣ | أمس | اليوم | غداً | الاثنين ٧ | + | تسجيل جرعة جديدة | ربط مباشر بقاعدة بيانات الأدوية الرسمية | لا توجد جرعات مجدولة لهذا اليوم | اضغط على زر (+) لإضافة دواء وتحديد مواعيد الجرعات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات | +
+  logcat b135: 41335 lines, 797 fatal-ish
+  LC 12-05 09:13:41.950   849   849 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 09:13:42.089   856   856 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 09:22:54.682 15477 15477 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 09:22:55.701 15477 15477 D AndroidRuntime: Shutting down VM
+  LC 12-05 09:22:58.148 15496 15496 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 09:22:58.149 15496 15496 I AndroidRuntime: Using default boot image
+  LC 12-05 09:22:58.149 15496 15496 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 09:22:58.185 15496 15496 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 09:22:59.205 15496 15496 D AndroidRuntime: Shutting down VM
+  LC 12-05 09:22:59.653 15514 15514 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 09:22:59.654 15514 15514 I AndroidRuntime: Using default boot image
+  LC 12-05 09:22:59.654 15514 15514 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 09:22:59.696 15514 15514 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 09:22:59.704 15514 15514 D AndroidRuntime: Shutting down VM
+  LC 12-05 09:23:04.144 15528 15528 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 09:23:04.145 15528 15528 I AndroidRuntime: Using default boot image
+  LC 12-05 09:23:04.145 15528 15528 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 09:23:04.192 15528 15528 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 09:23:05.210 15528 15528 D AndroidRuntime: Shutting down VM
+  LC 12-05 09:23:07.159 15550 15550 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 09:23:07.160 15550 15550 I AndroidRuntime: Using default boot image
+  LC 12-05 09:23:07.160 15550 15550 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 09:23:07.202 15550 15550 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 09:23:08.218 15550 15550 D AndroidRuntime: Shutting down VM
+  LC 12-05 09:23:08.662 15568 15568 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  SUMMARY {"b135_aerosol_kafrosol_typed": true, "b135_aerosol_kafrosol_name": "Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Kafrosol 2020 Aeros", "b135_aerosol_kafrosol_no_error": true, "b135_aerosol_raid_typed": true, "b135_aerosol_raid_name": "Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Raid Flying Insect ", "b135_aerosol_raid_no_error": true, "b135_not_aerosol_typed": true, "b135_not_aerosol_name": "Back | Drug details | ع | Save drug | DRUG | Film-coated tablet | Alexandria | P", "b135_not_aerosol_no_error": true, "b135_betadine_typed": true, "b135_offline_typed": true, "notif_relative": ["1 h ago", "2 h ago", "Yesterday", "Yesterday", "Yesterday", "Yesterday"], "notif_dates": [], "notif_has_time": true, "notif_no_iso": true, "arabic_switch": true, "notif_ar_arabic_ui": true, "notif_ar_relative": ["أمس"], "notif_ar_dates": [], "notif_ar_has_time": true}
