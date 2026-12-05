@@ -1,0 +1,38 @@
+DONE
+SHOT 01_qa_login_screen 720613 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Augmentin' wanted 'Augmentin'
+  typed ok: True Augmentin
+SHOT 02_b137g_augmentin_list 181964 bytes
+== b137g_augmentin_list (out/02_b137g_augmentin_list.png)
+   texts: Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  [tap miss exact] b137g_yasmin_en 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137g_yasmin_en 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137g_yasmin_en 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137g_yasmin_en 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [no exact row] b137g_yasmin_en round 1
+  [no exact row] b137g_yasmin_en round 2
+  [yasmin en] detail did not open
+  prefs written: False 
+  arabic ok at home_before_yasmin : ع | الأدوية البشرية | مستحضرات التجميل و | المبيدات والمطهرات | المستحضرات الحيوية | حاسبة الجرعات
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 03_b137g_yasmin_list_ar 200774 bytes
+== b137g_yasmin_list_ar (out/03_b137g_yasmin_list_ar.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  [tap miss exact] b137g_yasmin_ar 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137g_yasmin_ar 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137g_yasmin_ar 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137g_yasmin_ar 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [no exact row] b137g_yasmin_ar round 1
+  [no exact row] b137g_yasmin_ar round 2
+  [yasmin ar] detail did not open
+  SUMMARY b137g {"aug_typed": true, "aug_text": "Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings", "aug_has_mg": false, "yas_en_typed": true, "yas_ar_typed": true}
