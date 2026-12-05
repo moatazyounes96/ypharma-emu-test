@@ -4038,5 +4038,65 @@ def suite_b137e():
     log('  SUMMARY b137e', json.dumps(res, ensure_ascii=False))
 
 
-if SUITE in ('b137c', 'b137e'):
-    guard(suite_b137c if SUITE == 'b137c' else suite_b137e, SUITE)
+def _open_leaflet_section(pat):
+    """Scroll the detail page to the leaflet accordion whose header matches pat and open it."""
+    for _ in range(7):
+        ns = dump()
+        hit = [x for x in ns if re.search(pat, (x['text'] or ''), re.I)]
+        if hit:
+            tapxy(hit[0]['cx'], hit[0]['cy'], wait=3)
+            return True
+        swipe_up(0.45); time.sleep(1)
+    return False
+
+
+def suite_b137g():
+    """Two reproductions on 1.0.142, no fixes. (1) Moa msg 63209990: does the medicine list draw
+    the strength chip for Augmentin. (2) Moa msg 63164192: does the Arabic leaflet body still run
+    past the card edges - captured at the section he screenshotted, plus the English LTR frame."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+    res['aug_typed'] = type_in_search('Augmentin')
+    time.sleep(3)
+    ns = step('b137g_augmentin_list')
+    t = ' | '.join(texts(ns))
+    res['aug_text'] = t[:420]
+    res['aug_has_mg'] = bool(re.search(r'\d+\s*(mg|mcg|g)\b', t, re.I))
+    # English leaflet frame first, while the app is still in English
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+    ensure(); time.sleep(1)
+    res['yas_en_typed'] = type_in_search('Yasmin')
+    time.sleep(3)
+    if open_row_exact('Yasmin', 'b137g_yasmin_en', expect=r'Yasmin'):
+        time.sleep(5)
+        res['yas_en_opened'] = _open_leaflet_section(r'(?i)dosage|how to take|method of use')
+        time.sleep(2)
+        ns = step('b137g_leaflet_en')
+        res['yas_en_text'] = ' | '.join(texts(ns))[:300]
+    else:
+        log('  [yasmin en] detail did not open')
+    # Arabic pass: same product, same section
+    set_arabic(); time.sleep(4)
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(9)
+    ensure(); time.sleep(2)
+    assert_arabic('home_before_yasmin')
+    res['yas_ar_typed'] = type_in_search('Yasmin')
+    time.sleep(3)
+    step('b137g_yasmin_list_ar')
+    if open_row_exact('Yasmin', 'b137g_yasmin_ar', expect=r'Yasmin'):
+        time.sleep(5)
+        res['yas_ar_opened'] = _open_leaflet_section(r'الجرعة')
+        time.sleep(2)
+        ns = step('b137g_leaflet_ar')
+        res['yas_ar_text'] = ' | '.join(texts(ns))[:300]
+    else:
+        log('  [yasmin ar] detail did not open')
+    log('  SUMMARY b137g', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE in ('b137c', 'b137e', 'b137g'):
+    guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g}[SUITE], SUITE)
