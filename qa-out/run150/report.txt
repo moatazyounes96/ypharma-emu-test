@@ -1,0 +1,56 @@
+DONE
+SHOT 01_qa_login_screen 719347 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 12 expected 12
+SHOT 02_b131b_photo_talk 219906 bytes
+== b131b_photo_talk (out/02_b131b_photo_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Avatar Proof | User · 12m ago | Avatar proof post from the photo account. | 0 | 0 | 0 | User | User · 15h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | User · 16h ago | QA plain post no tag will be removed | 0 | 0 | 0 | User | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 03_b131b_after_post 211803 bytes
+== b131b_after_post (out/03_b131b_after_post.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Avatar Proof | User · just now | Ring avatar proof from the photo account. | 0 | 0 | 0 | Avatar Proof | User · 14m ago | Avatar proof post from the photo account. | 0 | 0 | 0 | User | User · 15h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | Medicines | Reminders | Talk | Notifications | Settings
+  posted: True
+SHOT 04_b131b_signin_after_clear 734829 bytes
+== b131b_signin_after_clear (out/04_b131b_signin_after_clear.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  sign-in screen after clear: True
+SHOT 05_qa_login_screen 719463 bytes
+== qa_login_screen (out/05_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 06_b131b_talk_second 238867 bytes
+== b131b_talk_second (out/06_b131b_talk_second.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Avatar Proof | User · 3m ago | Ring avatar proof from the photo account. | 0 | 0 | 0 | Avatar Proof | User · 17m ago | Avatar proof post from the photo account. | 0 | 0 | 0 | User | User · 15h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | Medicines | Reminders | Talk | 14 | Notifications | Settings
+  second account sees post: True
+SHOT 07_b131b_dm_inbox 93613 bytes
+== b131b_dm_inbox (out/07_b131b_dm_inbox.png)
+   texts: Messages | Search chats... | All | Unread | Groups | Avatar Proof | 44m | Avatar proof message | 1 | Dr. Moataz Younes | 3 Dec | can you please reply me | 2
+  dm inbox reached: True | Messages | Search chats... | All | Unread | Groups | Avatar Proof | 44m | Avatar proof message | 1 | Dr. Moataz Younes | 3 Dec | can you please reply me | 2
+  [miss] no conversation row
+  logcat b131b: 41327 lines, 1060 fatal-ish
+  LC 12-05 07:23:58.600   284   284 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 07:23:58.656   284   284 I AndroidRuntime: Using default boot image
+  LC 12-05 07:23:58.656   284   284 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:23:58.983   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 07:23:59.043   288   288 I AndroidRuntime: Using default boot image
+  LC 12-05 07:23:59.043   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:24:23.966   868   868 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 07:24:23.983   882   882 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 07:30:06.179 11704 11704 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 07:30:06.183 11704 11704 D AndroidRuntime: Shutting down VM
+  LC 12-05 07:30:06.626 11717 11717 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:30:06.628 11717 11717 I AndroidRuntime: Using default boot image
+  LC 12-05 07:30:06.628 11717 11717 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:30:06.674 11717 11717 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 07:30:06.677 11717 11717 D AndroidRuntime: Shutting down VM
+  LC 12-05 07:30:07.124 11730 11730 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:30:07.125 11730 11730 I AndroidRuntime: Using default boot image
+  LC 12-05 07:30:07.125 11730 11730 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:30:07.166 11730 11730 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 07:30:07.169 11730 11730 D AndroidRuntime: Shutting down VM
+  LC 12-05 07:30:07.615 11743 11743 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:30:07.619 11743 11743 I AndroidRuntime: Using default boot image
+  LC 12-05 07:30:07.619 11743 11743 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:30:07.661 11743 11743 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 07:30:07.664 11743 11743 D AndroidRuntime: Shutting down VM
+  SUMMARY {"composer": true, "posted": true, "signin_after_clear": true, "talk_sees_post": true, "left_talk_feed": true, "dm_header": false}
