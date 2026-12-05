@@ -3862,3 +3862,82 @@ def suite_b137():
 
 if SUITE in ('b137',):
     guard(suite_b137, 'b137')
+
+
+def open_row_exact(q, tag):
+    """Opens the row whose text is exactly q, not the longest match: the catalog has several
+    Hyseac rows and only the plain one carries a price, so the largest box is the wrong pick."""
+    ns = dump()
+    fld = next((x for x in ns if 'EditText' in x['cls']), None)
+    bottom = fld['b'][3] if fld else 0
+    hits = [x for x in ns if (x['text'] or '').strip().lower() == q.strip().lower() and x['b'][1] >= bottom]
+    if not hits:
+        hits = [x for x in ns if (x['text'] or '').strip().lower() == q.strip().lower()]
+    if not hits:
+        log('  [no exact row]', tag)
+        return False
+    for h in hits[:6]:
+        log('  exact cand', h['text'][:20], h['b'])
+    hits.sort(key=lambda x: -((x['b'][2] - x['b'][0]) * (x['b'][3] - x['b'][1])))
+    t = hits[0]
+    for (x, y) in ((t['cx'], t['cy']), (t['cx'], min(t['cy'] + 30, t['b'][3]))):
+        tapxy(x, y, wait=4)
+        s2 = ' | '.join(z['text'] or '' for z in dump())
+        if 'Drug details' in s2:
+            log('  exact row opened at', x, y, 'box', t['b'])
+            return True
+        log('  [tap miss exact]', tag, x, y, '|', s2[:70])
+    return False
+
+
+PAT_SHOPS = r'(?i)seif|\u0633\u064a\u0641|lotus|\u0644\u0648\u062a\u0633'
+PAT_ISO = r'\d{4}-\d{2}-\d{2}T'
+
+
+def suite_b137c():
+    """The two proofs b137 missed: the cosmetics gold price badge on a row that actually carries a
+    price (plain Hyseac, 309.00 EGP), and the Betadine price sheet - its tile is labelled
+    "Pharmacy prices", which the b135 regex never matched, so the sheet never opened."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+    ensure(); time.sleep(1)
+    res['cos_typed'] = type_in_search('Hyseac')
+    if open_row_exact('Hyseac', 'b137c_cosmetics'):
+        time.sleep(5)
+        ns = step('b137c_cosmetics_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['cos_text'] = t[:300]
+        res['cos_badge_309'] = bool(re.search(r'309', t))
+        res['cos_badge_egp'] = bool(re.search(r'EGP', t))
+    else:
+        log('  [cosmetics] detail did not open')
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+    ensure(); time.sleep(1)
+    res['bet_typed'] = type_in_search('Betadine Antiseptic')
+    opened = open_row_by_text('Betadine Antiseptic', 'b137c_betadine')
+    if opened:
+        time.sleep(6)
+        ns = step('b137c_betadine_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['bet_has_name'] = bool(re.search(r'Betadine', t, re.I))
+        hit = tap_scroll(r'(?i)^(pharmacy prices|price|\u0627\u0644\u0633\u0639\u0631)$', tries=14, wait=2)
+        res['bet_sheet_open'] = bool(hit)
+        if hit:
+            time.sleep(6)
+            ps = step('b137c_price_sheet', scroll=1)
+            pt = ' | '.join(texts(ps))
+            log('  price sheet texts:', pt[:1200])
+            res['bet_sheet_shop'] = bool(re.search(PAT_SHOPS, pt))
+            res['bet_sheet_no_iso'] = not bool(re.search(PAT_ISO, pt))
+            key(4); time.sleep(2)
+    else:
+        log('  [betadine] detail did not open')
+    log('  SUMMARY b137c', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE in ('b137c',):
+    guard(suite_b137c, 'b137c')
