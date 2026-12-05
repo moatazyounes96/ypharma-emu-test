@@ -1,0 +1,11 @@
+DONE
+SHOT 01_qa_login_screen 719045 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Kafrosol 2020 Aerosol' wanted 'Kafrosol 2020 Aerosol'
+  typed ok: True Kafrosol 2020 Aerosol
+SHOT 02_b137e_kafrosol_list 216902 bytes
+== b137e_kafrosol_list (out/02_b137e_kafrosol_list.png)
+   texts: Back | ypharma | ع | Kafrosol 2020 Aerosol | Clear | Kafrosol 2020 Aerosol | All | Human Medicines | Cosmetics | Biocides | Pesticides and disinfectants | Kafrosol 2020 Aerosol | Aerosol | D- phenothrin | D-tetramethrin | Medicines | Reminders | Talk | Notifications | Settings
+!! step failed b137e TypeError("open_row_exact() got an unexpected keyword argument 'expect'")
