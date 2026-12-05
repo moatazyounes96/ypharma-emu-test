@@ -1,0 +1,44 @@
+DONE
+SHOT 01_qa_login_screen 719154 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Kafrosol 2020 Aerosol' wanted 'Kafrosol 2020 Aerosol'
+  typed ok: True Kafrosol 2020 Aerosol
+SHOT 02_b137c_biocide_list 217013 bytes
+== b137c_biocide_list (out/02_b137c_biocide_list.png)
+   texts: Back | ypharma | ع | Kafrosol 2020 Aerosol | Clear | Kafrosol 2020 Aerosol | All | Human Medicines | Cosmetics | Biocides | Pesticides and disinfectants | Kafrosol 2020 Aerosol | Aerosol | D- phenothrin | D-tetramethrin | Medicines | Reminders | Talk | Notifications | Settings
+  cand Kafrosol 2020 Aeroso [150, 453, 505, 525] -
+  cand Kafrosol 2020 Aeroso [276, 899, 745, 991] -
+  row opened at 510 945 box [276, 899, 745, 991]
+SHOT 03_b137c_biocide_icon_detail 148199 bytes
+== b137c_biocide_icon_detail (out/03_b137c_biocide_icon_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Kafrosol 2020 Aerosol | 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalation | Pharmacy prices | Alternatives | Availability | Remind me
+  typed field = 'Hyseac' wanted 'Hyseac'
+  typed ok: True Hyseac
+  exact cand Hyseac [150, 453, 268, 525]
+  exact cand Hyseac [150, 581, 268, 653]
+  exact cand Hyseac [150, 709, 268, 781]
+  [tap miss exact] b137c_cosmetics 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac |  |  |  |  | Hyseac |  | Hys
+  [tap miss exact] b137c_cosmetics 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac |  |  |  |  | Hyseac |  | Hys
+  [cosmetics] detail did not open
+  typed field = 'Betadine Antiseptic' wanted 'Betadine Antiseptic'
+  typed ok: True Betadine Antiseptic
+  cand Betadine Antiseptic [150, 453, 463, 525] -
+  cand Betadine Antiseptic [150, 581, 463, 653] -
+  cand Betadine Antiseptic  [150, 709, 543, 781] -
+  cand Betadine Antiseptic  [150, 837, 543, 909] -
+  [tap miss] b137c_betadine 346 745 |  |  |  |  |  |  |  |  |  |  | ع | Betadine Antiseptic Litre |  |  |  |
+  row opened at 346 775 box [150, 709, 543, 781]
+SHOT 04_b137c_betadine_detail 149737 bytes
+== b137c_betadine_detail (out/04_b137c_betadine_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Solution · Topical | Betadine Antiseptic Litre | 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone- Iodine | Route | Topical | Dosage form | Solution | 1600.00 | EGP | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder
+SHOT 05_b137c_betadine_detail_scroll1 160856 bytes
+   scroll1 texts: 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone- Iodine | Route | Topical | Dosage form | Solution | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 0002 / 2011 | Valid | LEAFLET | Form & Manufacturer
+SHOT 06_b137c_price_sheet 150673 bytes
+== b137c_price_sheet (out/06_b137c_price_sheet.png)
+   texts: Prices | Close | Set price: 1600.00 EGP | Availability: Not checked yet | Chefaa | Checked: just now | Not found on Chefaa. | Warehouse offers (DrugEye) | Updated: just now | No public price source for this category yet. | Sources | Chefaa and Drug Eye. Cosmetics are also checked at Bloom and Feel22. | Update price | A pharmacy price can differ from the official set price. Warehouse offers change often.
+SHOT 07_b137c_price_sheet_scroll1 150673 bytes
+   scroll1 texts: Prices | Close | Set price: 1600.00 EGP | Availability: Not checked yet | Chefaa | Checked: just now | Not found on Chefaa. | Warehouse offers (DrugEye) | Updated: just now | No public price source for this category yet. | Sources | Chefaa and Drug Eye. Cosmetics are also checked at Bloom and Feel22. | Update price | A pharmacy price can differ from the official set price. Warehouse offers change often.
+  price sheet texts: Prices | Close | Set price: 1600.00 EGP | Availability: Not checked yet | Chefaa | Checked: just now | Not found on Chefaa. | Warehouse offers (DrugEye) | Updated: just now | No public price source for this category yet. | Sources | Chefaa and Drug Eye. Cosmetics are also checked at Bloom and Feel22. | Update price | A pharmacy price can differ from the official set price. Warehouse offers change often.
+  SUMMARY b137c {"icon_typed": true, "icon_list_text": "Back | ypharma | ع | Kafrosol 2020 Aerosol | Clear | Kafrosol 2020 Aerosol | All | Human Medicines | Cosmetics | Biocides | Pesticides and disinfectants | Kafrosol 2020 Aerosol | Aerosol | D- phenothr", "icon_detail_text": "Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Kafrosol 2020 Aerosol | 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalati", "cos_typed": true, "bet_typed": true, "bet_has_name": true, "bet_sheet_open": true, "bet_sheet_shop": false, "bet_sheet_no_iso": true}
