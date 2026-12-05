@@ -3864,7 +3864,7 @@ if SUITE in ('b137',):
     guard(suite_b137, 'b137')
 
 
-def open_row_exact(q, tag):
+def open_row_exact(q, tag, expect=None, avoid=None):
     """Opens the row whose text is exactly q, not the longest match: the catalog has several
     Hyseac rows and only the plain one carries a price, so the largest box is the wrong pick.
     b137c showed the top two result rows swallowing taps, so try every exact row and swipe the
