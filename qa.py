@@ -4287,9 +4287,13 @@ def suite_b138():
     res['praz_text'] = t[:260]
     res['praz_has_strength'] = bool(re.search(r'\d+\s*(mg|gm|mcg)\b', t, re.I))
 
-    # Arabic detail page: no English catalog chips left
+    # Leaflet headings: the English Contraindications lead-in, then the Arabic pair for the same section
     if open_row_exact('Yasmin', 'b138_yasmin_en', expect=r'Yasmin'):
         time.sleep(5)
+        if _scroll_tap(r'^Contraindications$', 'section_en'):
+            time.sleep(2)
+            ns = step('b138_leaflet_en_contra')
+            res['en_contra'] = ' | '.join(texts(ns))[:300]
         if _scroll_tap(r'^ع$', 'lang_toggle', tries=3):
             time.sleep(3)
             ns = step('b138_detail_ar_top')
@@ -4303,6 +4307,20 @@ def suite_b138():
             res['ar_manu'] = t[:300]
             res['ar_manu_has_imported'] = 'Imported' in t
             res['ar_manu_has_valid'] = bool(re.search(r'\bValid\b', t))
+            # Arabic leaflet headings: his exact contraindications line, then the weeks in the dosage section
+            if _scroll_tap(r'موانع الاستعمال', 'section_ar'):
+                time.sleep(2)
+                ns = step('b138_leaflet_ar_contra')
+                res['ar_contra'] = ' | '.join(texts(ns))[:300]
+                swipe_up(0.4); time.sleep(2)
+                step('b138_leaflet_ar_contra_scrolled')
+            scroll_to_top(6); time.sleep(2)
+            if _scroll_tap(r'الجرعة وطريقة الاستعمال', 'section_ar_dose'):
+                time.sleep(2)
+                step('b138_leaflet_ar_dose_top')
+                swipe_up(0.5); time.sleep(2)
+                ns = step('b138_leaflet_ar_dose_weeks')
+                res['ar_dose'] = ' | '.join(texts(ns))[:300]
         else:
             log('  [language toggle not found]')
     else:
