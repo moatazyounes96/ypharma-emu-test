@@ -3832,7 +3832,7 @@ def suite_b135():
     save_logcat('b135')
     log('  SUMMARY', json.dumps(res, ensure_ascii=False))
 
-if SUITE in ('b135',):
+if SUITE in ('b135', 'b135b'):
     guard(suite_b135, 'b135')
 
 def suite_b137():
