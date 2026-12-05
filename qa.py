@@ -3904,6 +3904,19 @@ def suite_b137c():
     if not login_qa():
         log('!! login failed'); return
     ensure(); time.sleep(2)
+    # 0. the glyph itself: the biocide card in the result list, then the detail, so both are on record
+    ensure(); time.sleep(1)
+    res['icon_typed'] = type_in_search('Kafrosol 2020 Aerosol')
+    time.sleep(2)
+    ls = step('b137c_biocide_list')
+    res['icon_list_text'] = ' | '.join(texts(ls))[:200]
+    if open_row_by_text('Kafrosol', 'b137c_biocide_icon'):
+        time.sleep(4)
+        ds = step('b137c_biocide_icon_detail', scroll=0)
+        res['icon_detail_text'] = ' | '.join(texts(ds))[:200]
+    else:
+        log('  [biocide] detail did not open')
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
     ensure(); time.sleep(1)
     res['cos_typed'] = type_in_search('Hyseac')
     if open_row_exact('Hyseac', 'b137c_cosmetics'):
