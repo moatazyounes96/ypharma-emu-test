@@ -1,3 +1,44 @@
+# ---------------- suite b131c: DM header frame from the second account ----------------
+# Run 150 proved the Talk half from the second account and reached the DM inbox, but its row finder
+# only accepted nodes marked clickable, and a Compose list row is not, so no header frame was taken.
+# This suite only needs the second account: the ring-photo post already exists in the feed.
+def suite_b131c():
+    res = {}
+    adb('shell', 'pm', 'clear', PKG); time.sleep(3)
+    if not launch():
+        log('!! launch failed'); return
+    time.sleep(2)
+    res['signin'] = bool(find(r'Sign In to ypharma|name@example\.com'))
+    if not login_qa():
+        log('!! viewer login failed'); return
+    ensure(); time.sleep(2)
+    nav('talk', wait=5); dismiss(); time.sleep(3)
+    ns = step('b131c_talk_second')
+    res['talk_sees_post'] = bool(find(r'Ring avatar proof', ns=ns))
+    log('  second account sees post:', res['talk_sees_post'])
+    adb('shell', 'input', 'tap', '731', '172'); time.sleep(4)
+    ns = step('b131c_dm_inbox')
+    res['dm_inbox'] = 'Share a thought' not in ' | '.join(texts(ns))
+    hit = find(r'^Avatar Proof$', ns=ns) or find(r'Avatar Proof', ns=ns)
+    if hit:
+        adb('shell', 'input', 'tap', str(hit['cx']), str(hit['cy'])); time.sleep(4)
+        ns2 = step('b131c_dm_header')
+        t2 = ' | '.join(texts(ns2))
+        res['dm_header'] = bool(find(r'Type a message|Send a message|Avatar proof message', ns=ns2))
+        log('  dm header:', res['dm_header'], '|', t2[:400])
+    else:
+        res['dm_header'] = False
+        log('  [miss] no Avatar Proof node in the inbox')
+    back_home()
+    save_logcat('b131c')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:600])
+
+def _b131c_main():
+    if SUITE in ('b131c',):
+        guard(suite_b131c, 'b131c')
+import atexit as _atexit_b131c
+_atexit_b131c.register(_b131c_main)
+# B131C_MARKER
 # ---------------- suite b131b: ring-photo avatar proof, second account genuinely switched ----------------
 # Fixes for run 149: (1) switch accounts with pm clear instead of the Settings sign-out tap and
 # assert the sign-in screen, (2) verdicts read the node set the step already dumped, not a re-dump
