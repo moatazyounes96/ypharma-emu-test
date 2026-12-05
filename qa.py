@@ -1,3 +1,85 @@
+# ---------------- suite b131b: ring-photo avatar proof, second account genuinely switched ----------------
+# Fixes for run 149: (1) switch accounts with pm clear instead of the Settings sign-out tap and
+# assert the sign-in screen, (2) verdicts read the node set the step already dumped, not a re-dump
+# after a scroll, (3) the DM list is entered from the Talk header DM icon by its own bounds and the
+# inbox screen is asserted before the header frame is taken.
+B131B_POST = 'Ring avatar proof from the photo account.'
+
+def _b131b_dm_tap():
+    # 1080x2280 screen: the chat bubble in the Talk header is at about (731,172);
+    # (856,172) is the search icon, which is what derailed run 149.
+    adb('shell', 'input', 'tap', '731', '172'); time.sleep(4)
+
+def suite_b131b():
+    global QA_EMAIL, QA_PW
+    res = {}
+    em, pw = _photo_creds()
+    if not em or not pw:
+        log('!! no photo credentials'); return
+    adb('shell', 'pm', 'clear', PKG); time.sleep(3)
+    QA_EMAIL, QA_PW = em, pw
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! photo account login failed'); return
+    ensure(); time.sleep(2)
+    nav('talk', wait=5); dismiss(); time.sleep(2)
+    step('b131b_photo_talk')
+    res['composer'] = tap(r'Share a thought', wait=3)
+    if res['composer']:
+        fill_field_by_label(r'Share a thought', B131B_POST)
+        key(4); time.sleep(1)
+        tap(r'^Post$', wait=6); time.sleep(8)
+    else:
+        log('  [miss] composer row')
+    ns = step('b131b_after_post')
+    res['posted'] = bool(find(r'Ring avatar proof', ns=ns))
+    log('  posted:', res['posted'])
+    # real account switch: wipe app data, so the next login cannot be the photo account again
+    adb('shell', 'pm', 'clear', PKG); time.sleep(3)
+    if not launch():
+        log('!! relaunch after pm clear failed'); return
+    time.sleep(2)
+    res['signin_after_clear'] = bool(find(r'Sign In to ypharma|name@example\.com'))
+    step('b131b_signin_after_clear')
+    log('  sign-in screen after clear:', res['signin_after_clear'])
+    QA_EMAIL = os.environ.get('QA_EMAIL', '')
+    QA_PW = os.environ.get('QA_PW', '')
+    if not login_qa():
+        log('!! second account login failed'); return
+    ensure(); time.sleep(2)
+    nav('talk', wait=5); dismiss(); time.sleep(3)
+    ns = step('b131b_talk_second')
+    res['talk_sees_post'] = bool(find(r'Ring avatar proof', ns=ns))
+    log('  second account sees post:', res['talk_sees_post'])
+    _b131b_dm_tap()
+    ns = step('b131b_dm_inbox')
+    t = ' | '.join(texts(ns))
+    res['left_talk_feed'] = 'Share a thought' not in t
+    log('  dm inbox reached:', res['left_talk_feed'], '|', t[:400])
+    row = None
+    for x in ns:
+        if x['click'] and 300 < x['cy'] < 1900 and (x['text'] or x['desc']):
+            row = x; break
+    if row:
+        adb('shell', 'input', 'tap', str(row['cx']), str(row['cy'])); time.sleep(4)
+        ns2 = step('b131b_dm_header')
+        t2 = ' | '.join(texts(ns2))
+        res['dm_header'] = bool(find(r'Avatar Proof|Ring avatar proof|Message|Type a message', ns=ns2))
+        log('  dm header:', res['dm_header'], '|', t2[:400])
+    else:
+        res['dm_header'] = False
+        log('  [miss] no conversation row')
+    back_home()
+    save_logcat('b131b')
+    log('  SUMMARY', json.dumps(res, ensure_ascii=False)[:800])
+
+def _b131b_main():
+    if SUITE in ('b131b',):
+        guard(suite_b131b, 'b131b')
+import atexit as _atexit_b131b
+_atexit_b131b.register(_b131b_main)
+# B131B_MARKER
 
 
 # ---------------- suite b131: another person's uploaded photo in Talk and in the DM header ----------------
