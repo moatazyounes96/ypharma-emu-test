@@ -1,0 +1,28 @@
+DONE
+SHOT 01_qa_login_screen 719904 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 02_b137i_yasmin_list_en 190444 bytes
+== b137i_yasmin_list_en (out/02_b137i_yasmin_list_en.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Human medicines | Yasmin | Tablet | 205 | EGP | Ethinyl Estradiol | Drospirenone | Cosmetics | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  exact cand Yasmin [276, 1539, 429, 1631]
+  [tap miss exact] b137i_yasmin_en 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137i_yasmin_en 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137i_yasmin_en 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137i_yasmin_en 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  exact row opened at 352 1585 box [276, 1539, 429, 1631]
+SHOT 03_b137i_detail_en_top 137906 bytes
+== b137i_detail_en_top (out/03_b137i_detail_en_top.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Tablet | Bayer | Yasmin | 0.03/3 mg | Tablet | Active ingredients | Ethinyl Estradiol | Drospirenone | Strength in the data: 0.03/3 mg | Dosage form | Tablet | 205.00 | EGP | Pharmacy prices
+SHOT 04_b137i_sections_en 193067 bytes
+== b137i_sections_en (out/04_b137i_sections_en.png)
+   texts: Yasmin | 0.03/3 mg | Tablet | Active ingredients | Ethinyl Estradiol | Drospirenone | Strength in the data: 0.03/3 mg | Dosage form | Tablet | Pharmacy prices | Alternatives | 1 found | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Bayer | Imported | Bayer
+  [not found] section_en ^Contraindications$
+  [not found] lang_toggle ^ع$
+  [language toggle not found]
+  SUMMARY b137i {}
