@@ -1,0 +1,64 @@
+DONE
+SHOT 01_qa_login_screen 719151 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 02_b128_search_open 127020 bytes
+== b128_search_open (out/02_b128_search_open.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Search the official catalog | Type medicine name or active substance above to browse registered drugs. | Medicines | Reminders | Talk | 13 | Notifications | Settings
+SHOT 03_b128_cat_list 213982 bytes
+== b128_cat_list (out/03_b128_cat_list.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Human medicines | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Medicines | Reminders | Talk | 13 | Notifications | Settings
+  category list before: Tenotens | Nebilet Plus | Samsca
+  cand Samsca [276, 1640, 441, 1732] -
+  row opened at 358 1686 box [276, 1640, 441, 1732]
+SHOT 04_b128_detail1 150081 bytes
+== b128_detail1 (out/04_b128_detail1.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Tablet · Oral | Egypt Otsuka | Samsca | 30 mg | Tablet | Active ingredient | 30 mg + 15 mg | Tolvaptan | Route | Oral | Dosage form | Tablet | 3500.00 | EGP | Pharmacy prices | Alternatives | Availability | Remind me
+SHOT 05_b128_after_open1 212592 bytes
+== b128_after_open1 (out/05_b128_after_open1.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Varnova | 10 mg | Film Coated Tablets, oral | 325 | EGP | Vardenafil | Medicines | Reminders | Talk | 13 | Notifications | Settings
+  after first: Tenotens | Nebilet Plus | Varnova cat_kept= True leads= False
+  cand Nebilet Plus [276, 1119, 532, 1211] -
+  row opened at 404 1165 box [276, 1119, 532, 1211]
+SHOT 06_b128_detail2 154640 bytes
+== b128_detail2 (out/06_b128_detail2.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet · Oral | Medsites Pharmaceutical Trading | Nebilet Plus | 5 mg | Film-coated tablet | Active ingredient | 5 mg + 2.5 mg + 12.5 mg | Nebivolol | Route | Oral | Dosage form | Film-coated tablet | 101.00 | EGP | Pharmacy prices | Alternatives | Availability | Remind me
+SHOT 07_b128_after_open2 223303 bytes
+== b128_after_open2 (out/07_b128_after_open2.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Varnova | 10 mg | Film Coated Tablets, oral | 325 | EGP | Vardenafil | Tribatens | 40 mg | Film Coated Tablets, oral | 73.50 | EGP | Olmesartan medoxomil | Amlodipine | Hydrochlorothiazide | Medicines | Reminders | Talk | 13 | Notifications | Settings
+  after second: Tenotens | Varnova | Tribatens False False
+SHOT 08_b128_lang_arabic 199606 bytes
+== b128_lang_arabic (out/08_b128_lang_arabic.png)
+   texts: Back | ypharma | EN | الكل | أدوية بشرية | مستحضرات تجميل | مبيدات ومطهرات | تينوتينس | 50 مجم | أقراص مغلفة | 8 | جنيه | أتينولول | فارنوفا | 10 مجم | أقراص مغلفة | 325 | جنيه | فاردينافيل | تريباتينس | 40 مجم | أقراص مغلفة | 73.50 | جنيه | أولمسارتان ميدوكسوميل | أملوديبين | هيدروكلوروثيازيد | الأدوية | التنبيهات | توك | 13 | الإشعارات | الإعدادات
+  language toggle: True False
+SHOT 09_b128_lang_back 222771 bytes
+== b128_lang_back (out/09_b128_lang_back.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Varnova | 10 mg | Film Coated Tablets, oral | 325 | EGP | Vardenafil | Tribatens | 40 mg | Film Coated Tablets, oral | 73.50 | EGP | Olmesartan medoxomil | Amlodipine | Hydrochlorothiazide | Medicines | Reminders | Talk | 13 | Notifications | Settings
+  logcat b128: 39099 lines, 1128 fatal-ish
+  LC 12-05 05:45:56.781   286   286 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 05:45:56.851   286   286 I AndroidRuntime: Using default boot image
+  LC 12-05 05:45:56.851   286   286 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 05:45:56.996   287   287 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 05:45:57.045   287   287 I AndroidRuntime: Using default boot image
+  LC 12-05 05:45:57.045   287   287 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 05:46:05.452   837   837 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 05:46:05.538   845   845 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 05:47:23.590  6500  6500 I AndroidRuntime: Using default boot image
+  LC 12-05 05:47:23.590  6500  6500 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 05:47:23.780  6500  6500 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 05:47:23.802  6500  6500 D AndroidRuntime: Shutting down VM
+  LC 12-05 05:47:23.810  6500  6513 I AndroidRuntime: NOTE: attach of thread 'Binder:6500_2' failed
+  LC 12-05 05:47:24.333  6515  6515 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 05:47:24.335  6515  6515 I AndroidRuntime: Using default boot image
+  LC 12-05 05:47:24.335  6515  6515 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 05:47:24.418  6515  6515 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 05:47:24.423  6515  6515 D AndroidRuntime: Shutting down VM
+  LC 12-05 05:47:24.911  6528  6528 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 05:47:24.925  6528  6528 I AndroidRuntime: Using default boot image
+  LC 12-05 05:47:24.925  6528  6528 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 05:47:25.027  6528  6528 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 05:47:25.032  6528  6528 D AndroidRuntime: Shutting down VM
+  LC 12-05 05:47:25.546  6541  6541 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 05:47:25.554  6541  6541 I AndroidRuntime: Using default boot image
+  SUMMARY {"cat_names_before": "Tenotens | Nebilet Plus | Samsca", "picked": "Samsca / Nebilet Plus", "open1": true, "cat_kept_1": true, "after1_names": "Tenotens | Nebilet Plus | Varnova", "lead_1": false, "open2": true, "cat_kept_2": true, "after2_names": "Tenotens | Varnova | Tribatens", "lead_2": false, "second_is_t1": false, "lang_switched": true, "lang_still_english": false}
