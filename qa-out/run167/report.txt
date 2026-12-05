@@ -1,0 +1,62 @@
+DONE
+SHOT 01_qa_login_screen 718810 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 02_b139e_en_search_suggest 204457 bytes
+== b139e_en_search_suggest (out/02_b139e_en_search_suggest.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 03_b139e_en_search_cards 200192 bytes
+== b139e_en_search_cards (out/03_b139e_en_search_cards.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Human medicines | Yasmin | 0.030 mg | Film Coated Tablets, oral | 205 | EGP | Ethinylestradiol | Drospirenone | Medicines | Reminders | Talk | Notifications | Settings
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  exact cand Yasmin [276, 1539, 429, 1631]
+  [tap miss exact] b139e_en_detail 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139e_en_detail 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139e_en_detail 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139e_en_detail 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  exact row opened at 352 1585 box [276, 1539, 429, 1631]
+SHOT 04_b139e_en_detail_top 151786 bytes
+== b139e_en_detail_top (out/04_b139e_en_detail_top.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet · Oral | Bayer | Yasmin | 0.030 mg | Film-coated tablet | Active ingredients | Ethinylestradiol | Drospirenone | Strength in the data: 0.030 mg · 3 mg · 46 mg · 48.17 mg | Route | Oral | Dosage form | Film-coated tablet | 205.00 | EGP | Pharmacy prices
+  tapped lang_toggle ع 820 199
+SHOT 05_b139e_ar_detail_top 132978 bytes
+== b139e_ar_detail_top (out/05_b139e_ar_detail_top.png)
+   texts: رجوع | تفاصيل الدواء | EN | حفظ الدواء | دواء | قرص مغلف · فموي | باير | ياسمين | 0.030 mg | Yasmin | المواد الفعالة | إثينيليستراديول | دروسبيرينون | التركيز في البيانات: ٠.٠٣٠ مجم · ٣ مجم · ٤٦ مجم · ٤٨.١٧ مجم | طريقة التناول | فموي | الشكل الدوائي | قرص مغلف | 205.00 | ج.م
+SHOT 06_b139e_ar_detail_tiles 135373 bytes
+== b139e_ar_detail_tiles (out/06_b139e_ar_detail_tiles.png)
+   texts: ياسمين | 0.030 mg | Yasmin | المواد الفعالة | إثينيليستراديول | دروسبيرينون | التركيز في البيانات: ٠.٠٣٠ مجم · ٣ مجم · ٤٦ مجم · ٤٨.١٧ مجم | طريقة التناول | فموي | الشكل الدوائي | قرص مغلف | 205.00 | ج.م | الأسعار في الصيدليات | البدائل | لا توجد بدائل | التوفر | لم يُفحص بعد | ذكّرني | ضبط تذكير | المصنع
+  tapped b139e_ar_his_line موانع الاستعمال 824 1989
+SHOT 07_b139e_ar_his_line_top 155517 bytes
+== b139e_ar_his_line_top (out/07_b139e_ar_his_line_top.png)
+   texts: البدائل | لا توجد بدائل | التوفر | لم يُفحص بعد | ذكّرني | ضبط تذكير | المصنع | باير | مستورد | باير | التسجيل | رقم التسجيل بهيئة الدواء | 22642 | ساري | النشرة الدوائية | التركيب والتركيز | الشكل الصيدلاني والشركة المصنعة | دواعي الاستعمال | الجرعة وطريقة الاستعمال | موانع الاستعمال | لا تُستخدم موانع الحمل الهرمونية المشتركة (CHCs) في هذه الحالات:
+SHOT 08_b139e_ar_his_line_scrolled 141115 bytes
+== b139e_ar_his_line_scrolled (out/08_b139e_ar_his_line_scrolled.png)
+   texts: مستورد | التسجيل | رقم التسجيل بهيئة الدواء | 22642 | ساري | النشرة الدوائية | التركيب والتركيز | الشكل الصيدلاني والشركة المصنعة | دواعي الاستعمال | الجرعة وطريقة الاستعمال | موانع الاستعمال | لا تُستخدم موانع الحمل الهرمونية المشتركة (CHCs) في هذه الحالات: | أوقف الدواء فورًا إذا ظهرت أي حالة لأول مرة أثناء استخدام CHCs. | جلطة وريدية (VTE) حالية أو سابقة مثل DVT أو PE، أو استخدام مضادات التخثر لها.
+  tapped b139e_ar_dose الجرعة وطريقة الاستعمال 748 1764
+SHOT 09_b139e_ar_dose_top 158309 bytes
+== b139e_ar_dose_top (out/09_b139e_ar_dose_top.png)
+   texts: البدائل | لا توجد بدائل | التوفر | لم يُفحص بعد | ذكّرني | ضبط تذكير | المصنع | باير | مستورد | باير | التسجيل | رقم التسجيل بهيئة الدواء | 22642 | ساري | النشرة الدوائية | التركيب والتركيز | الشكل الصيدلاني والشركة المصنعة | دواعي الاستعمال | الجرعة وطريقة الاستعمال | الاستعمال الفموي | كيفية تناول Yasmin. | تُؤخذ الأقراص كل يوم في وقت متقارب مع قليل من السائل عند الحاجة وبالترتيب المبين على شريط الأقراص.
+SHOT 10_b139e_ar_dose_scrolled 131684 bytes
+== b139e_ar_dose_scrolled (out/10_b139e_ar_dose_scrolled.png)
+   texts: التسجيل | رقم التسجيل بهيئة الدواء | 22642 | ساري | النشرة الدوائية | التركيب والتركيز | الشكل الصيدلاني والشركة المصنعة | دواعي الاستعمال | الجرعة وطريقة الاستعمال | الاستعمال الفموي | كيفية تناول Yasmin. | تُؤخذ الأقراص كل يوم في وقت متقارب مع قليل من السائل عند الحاجة وبالترتيب المبين على شريط الأقراص. | يُؤخذ قرص واحد يوميًا لمدة 21 يومًا متتاليًا. | يُبدأ كل شريط تالٍ بعد فترة 7 أيام بلا أقراص، وخلالها. | يحدث عادةً نزف انسحابي.
+SHOT 11_b139e_ar_prices 156441 bytes
+== b139e_ar_prices (out/11_b139e_ar_prices.png)
+   texts: الأسعار في الصيدليات | إغلاق | السعر المسعّر: 205.00 ج.م | التوفر: لم يُفحص بعد | شفا | آخر فحص: قبل ساعة | لا يوجد هذا الدواء في شفا. | عروض المخازن (درج آي) | آخر تحديث: قبل ساعة | Safa aloroba | مصر، خصم 25 بالمئة | العبوة: 21 قرص | 23.80 ج.م | السعر 4 ديسمبر | i pharm | مصر، خصم 17 بالمئة | العبوة: 21 قرص | 23.80 ج.م | السعر 3 ديسمبر | TANMIYAT MED | مصر، خصم 25 بالمئة | العبوة: 21 قرص | 23.80 ج.م | السعر 3 ديسمبر | عرض كل العروض، 40 عروض
+SHOT 12_b139e_ar_reminders 122054 bytes
+== b139e_ar_reminders (out/12_b139e_ar_reminders.png)
+   texts: Today's Doses | Today · Saturday, 5 December | Thu 3 | Yesterday | Today | Tomorrow | Mon 7 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | Notifications | Settings | +
+SHOT 13_b139e_ar_notifications 181238 bytes
+== b139e_ar_notifications (out/13_b139e_ar_notifications.png)
+   texts: New update | 4 h ago | Version 1.0.142 is available. | New update | 8 h ago | Version 1.0.133 is available. | New update | 9 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 14_b139e_ar_talk 267171 bytes
+== b139e_ar_talk (out/14_b139e_ar_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Dr. Samar Mohamed | Pharmacist · 1d ago | بجرب | 2 | 0 | 0 | Yasmine Reda | User · 1d ago | What is the minimum routine you would keep? Mine is cleanser, moisturizer, sunscreen. Anything I am missing? | 13 | 0 | 0 | Youssef Nabil | User · 1d ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 15_b139e_ar_settings 197373 bytes
+== b139e_ar_settings (out/15_b139e_ar_settings.png)
+   texts: Settings | moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | Verified account | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | Notifications | Settings
+  [tap miss] (حسابي|الملف|Dr\. QA Test)
+  SUMMARY b139e {"miss": ["ar_profile"], "failed": [], "ar_detail_english_left": false, "ar_detail_sample": "رجوع | تفاصيل الدواء | EN | حفظ الدواء | دواء | قرص مغلف · فموي | باير | ياسمين | 0.030 mg | Yasmin | المواد الفعالة | إثينيليستراديول | دروسبيرينون | التركيز في البيانات: ٠.٠٣٠ مجم · ٣ مجم · ٤٦ مجم · ٤٨.١٧ مجم | طريقة التناول | فموي | الشكل الدوائي | قرص مغلف | 205.00 | ج.م"}
