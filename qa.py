@@ -3834,3 +3834,31 @@ def suite_b135():
 
 if SUITE in ('b135',):
     guard(suite_b135, 'b135')
+
+def suite_b137():
+    """The batch's proof set: both dosage-form variants and both price badges in one English pass,
+    then everything b135 proves (Betadine photo and shop rows, offline reopen, notification dates)."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+    for tag, q, row in (('b137_biocide_detail', 'Kafrosol 2020 Aerosol', 'Kafrosol'),
+                        ('b137_medicine_detail', 'Panadol Extra', 'Panadol Extra'),
+                        ('b137_cosmetics_detail', 'Hyseac', 'Hyseac')):
+        ensure(); time.sleep(1)
+        res[tag + '_typed'] = type_in_search(q)
+        if open_row_by_text(row, tag):
+            time.sleep(4)
+            ns = step(tag, scroll=1)
+            t = ' | '.join(texts(ns))
+            res[tag + '_text'] = t[:220]
+        else:
+            log('  [%s] detail did not open' % tag)
+        key(4); time.sleep(1.5); key(4); time.sleep(2)
+    log('  SUMMARY b137', json.dumps(res, ensure_ascii=False))
+    suite_b135()
+
+if SUITE in ('b137',):
+    guard(suite_b137, 'b137')
