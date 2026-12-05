@@ -19,9 +19,9 @@ jobs:
       - name: Get APK
         run: |
           # The QA build under test is pinned by hash: the sweep refuses to run on any other APK.
-          curl -fL -o app.apk https://github.com/moatazyounes96/ypharma/releases/download/qa-1148/ypharma-1148-qa.apk
+          curl -fL -o app.apk https://github.com/moatazyounes96/ypharma/releases/download/qa-1149/ypharma-1149.apk
           sha256sum app.apk
-          echo "dd9fc24761fb76b4b694edee7bb1ecf0b35bfbc47ca96ab416fb9b374f22bf20  app.apk" | sha256sum -c -
+          echo "d6ccb79648e45c46c50a81eca2209bd3c47760ef434909b87a88b0e950e62992  app.apk" | sha256sum -c -
       - name: Get the suite
         run: |
           # The suite lives with the app repo, where this run has a write token; emu-test only runs it.
