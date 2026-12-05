@@ -1,0 +1,43 @@
+DONE
+SHOT 01_qa_login_screen 718966 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 02_b131c_talk_second 239530 bytes
+== b131c_talk_second (out/02_b131c_talk_second.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Avatar Proof | User · 10m ago | Ring avatar proof from the photo account. | 0 | 0 | 0 | Avatar Proof | User · 24m ago | Avatar proof post from the photo account. | 0 | 0 | 0 | User | User · 15h ago | QA hashtag post #qahashtag will be removed | 0 | 0 | 0 | User | Medicines | Reminders | Talk | 14 | Notifications | Settings
+  second account sees post: True
+SHOT 03_b131c_dm_inbox 94042 bytes
+== b131c_dm_inbox (out/03_b131c_dm_inbox.png)
+   texts: Messages | Search chats... | All | Unread | Groups | Avatar Proof | 51m | Avatar proof message | 1 | Dr. Moataz Younes | 3 Dec | can you please reply me | 2
+SHOT 04_b131c_dm_header 51716 bytes
+== b131c_dm_header (out/04_b131c_dm_header.png)
+   texts: Avatar Proof | Last seen 51 min ago | Write a message...
+  dm header: False | Avatar Proof | Last seen 51 min ago | Write a message...
+  logcat b131c: 39864 lines, 1199 fatal-ish
+  LC 12-05 07:36:06.767   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 07:36:06.795   288   288 I AndroidRuntime: Using default boot image
+  LC 12-05 07:36:06.795   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:36:06.949   289   289 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 07:36:06.998   289   289 I AndroidRuntime: Using default boot image
+  LC 12-05 07:36:06.998   289   289 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:36:11.851   833   833 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 07:36:11.873   839   839 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 07:36:17.979  1631  1631 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:36:17.987  1631  1631 I AndroidRuntime: Using default boot image
+  LC 12-05 07:36:17.987  1631  1631 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:36:18.439  1631  1631 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 07:36:18.886  1631  1631 D AndroidRuntime: Shutting down VM
+  LC 12-05 07:36:33.949  3972  3972 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:36:33.959  3972  3972 I AndroidRuntime: Using default boot image
+  LC 12-05 07:36:33.959  3972  3972 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:36:34.345  3972  3972 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+  LC 12-05 07:36:34.479  3972  3972 I AndroidRuntime: VM exiting with result code 0.
+  LC 12-05 07:36:34.927  4035  4035 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:36:34.929  4035  4035 I AndroidRuntime: Using default boot image
+  LC 12-05 07:36:34.929  4035  4035 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 07:36:35.087  4035  4035 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 07:36:38.517  4035  4035 D AndroidRuntime: Shutting down VM
+  LC 12-05 07:36:42.794  4802  4802 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 07:36:42.800  4802  4802 I AndroidRuntime: Using default boot image
+  SUMMARY {"signin": true, "talk_sees_post": true, "dm_inbox": true, "dm_header": false}
