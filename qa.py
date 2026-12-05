@@ -4146,5 +4146,59 @@ def suite_b137h():
     log('  SUMMARY b137h', json.dumps(res, ensure_ascii=False))
 
 
-if SUITE in ('b137c', 'b137e', 'b137g', 'b137h'):
-    guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g, 'b137h': suite_b137h}[SUITE], SUITE)
+def _tap_text(pat, tag, wait=2.5):
+    ns = dump()
+    h = find(pat, ns)
+    if not h:
+        log('  [not found]', tag, pat); return False
+    tapxy(h['cx'], h['cy'], wait=wait)
+    log('  tapped', tag, h['text'][:30], h['cx'], h['cy'])
+    return True
+
+
+def suite_b137i():
+    """Leaflet padding, English then Arabic on the same product and the same section, switching
+    language with the in-app toggle (the pref write never took, so b137h's Arabic pass ran in English)."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+    if not type_in_search('Yasmin'):
+        log('!! type failed'); return
+    time.sleep(2); key(4); time.sleep(2)
+    step('b137i_yasmin_list_en')
+    if not open_row_exact('Yasmin', 'b137i_yasmin_en', expect=r'Yasmin'):
+        log('  [detail did not open]'); return
+    time.sleep(4)
+    step('b137i_detail_en_top')
+    swipe_up(0.45); time.sleep(2)
+    step('b137i_sections_en')
+    if _tap_text(r'^Contraindications$', 'section_en'):
+        time.sleep(2)
+        step('b137i_leaflet_en_top')
+        swipe_up(0.4); time.sleep(2)
+        step('b137i_leaflet_en_scrolled')
+        res['en_leaflet_text'] = ' | '.join(texts(dump()))[:400]
+    # Same page, in-app language toggle
+    if _tap_text(r'^ع$', 'lang_toggle', wait=4):
+        time.sleep(3)
+        step('b137i_detail_ar')
+        res['ar_ui'] = ' | '.join(texts(dump()))[:300]
+        swipe_up(0.3); time.sleep(2)
+        step('b137i_sections_ar')
+        if _tap_text(r'موانع الاستعمال', 'section_ar'):
+            time.sleep(2)
+            step('b137i_leaflet_ar_top')
+            swipe_up(0.4); time.sleep(2)
+            step('b137i_leaflet_ar_scrolled')
+            res['ar_leaflet_text'] = ' | '.join(texts(dump()))[:400]
+    else:
+        log('  [language toggle not found]')
+    log('  SUMMARY b137i', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE in ('b137c', 'b137e', 'b137g', 'b137h', 'b137i'):
+    guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g,
+           'b137h': suite_b137h, 'b137i': suite_b137i}[SUITE], SUITE)
