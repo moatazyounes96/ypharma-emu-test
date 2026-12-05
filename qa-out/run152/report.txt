@@ -1,0 +1,61 @@
+DONE
+SHOT 01_qa_login_screen 720768 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 02_b134_notifications 181597 bytes
+== b134_notifications (out/02_b134_notifications.png)
+   texts: New update | 29 min ago | Version 1.0.133 is available. | New update | 1 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 03_b134_notifications_scroll1 173411 bytes
+   scroll1 texts: Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Version 1.0.118 is available. | بحبك | Yesterday | معتز بيحب سمر | New update | Yesterday | Version 1.0.114 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+  b134_notifications texts: New update | 29 min ago | Version 1.0.133 is available. | New update | 1 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+  notif flags: {"notif_rows": 20, "notif_relative": ["29 min ago", "1 h ago", "Yesterday", "Yesterday", "Yesterday", "Yesterday"], "notif_dates": [], "notif_has_time": true, "notif_no_iso": true}
+  typed field = 'ACM Depiwhite Eye Contour Gel 15ml' wanted 'ACM Depiwhite Eye Contour Gel 15ml'
+  typed ok: True ACM Depiwhite Eye Contour Gel 15ml
+SHOT 04_b134_cos_detail 182210 bytes
+== b134_cos_detail (out/04_b134_cos_detail.png)
+   texts: Back | Drug details | ع | Save drug | COSMETIC | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Set price: 399 EGP | About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | Pharmacy prices | Same brand | 2 found | Availability | In prices | Remind me | Set reminder
+SHOT 05_b134_cos_detail_scroll1 182210 bytes
+   scroll1 texts: Back | Drug details | ع | Save drug | COSMETIC | ACM Depiwhite Eye Contour Gel 15ml | Pack: 15ml | Set price: 399 EGP | About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | Pharmacy prices | Same brand | 2 found | Availability | In prices | Remind me | Set reminder
+  typed field = 'Panadol Extra' wanted 'Panadol Extra'
+  typed ok: True Panadol Extra
+  [result tap did not open] b134_med |  |  |  |  |  |  |  |  |  |  | ع | Panadol Extra Optizorb |  |  |  |  |  | All |  | Human Medicines |  | Cosmetics |  | B
+SHOT 06_b134_med_detail 150137 bytes
+== b134_med_detail (out/06_b134_med_detail.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet | Alexandria | Panadol Extra Optizorb | 500 mg | Film-coated tablet | Active ingredients | 500 mg | Caffeine | 65 mg | Paracetamol(acetaminophen) | Dosage form | Film-coated tablet | 116.00 | EGP | Pharmacy prices
+SHOT 07_b134_med_detail_scroll1 199275 bytes
+   scroll1 texts: Panadol Extra Optizorb | 500 mg | Film-coated tablet | Active ingredients | 500 mg | Caffeine | 65 mg | Paracetamol(acetaminophen) | Dosage form | Film-coated tablet | Pharmacy prices | Alternatives | 3 found | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Alexandria | Alexandria
+  prefs written: False 
+SHOT 08_b134_notifications_ar 181901 bytes
+== b134_notifications_ar (out/08_b134_notifications_ar.png)
+   texts: New update | 33 min ago | Version 1.0.133 is available. | New update | 1 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 09_b134_notifications_ar_scroll1 171609 bytes
+   scroll1 texts: New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Version 1.0.118 is available. | بحبك | Yesterday | معتز بيحب سمر | New update | Yesterday | Version 1.0.114 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+  b134_notifications_ar texts: New update | 33 min ago | Version 1.0.133 is available. | New update | 1 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+  logcat b134: 39545 lines, 895 fatal-ish
+  LC 12-05 08:07:28.329   284   284 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 08:07:28.429   284   284 I AndroidRuntime: Using default boot image
+  LC 12-05 08:07:28.429   284   284 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 08:07:28.686   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 08:07:28.736   288   288 I AndroidRuntime: Using default boot image
+  LC 12-05 08:07:28.736   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 08:07:36.904   839   839 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 08:07:36.963   846   846 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 08:12:18.817 10066 10066 I AndroidRuntime: Using default boot image
+  LC 12-05 08:12:18.817 10066 10066 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 08:12:18.866 10066 10066 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 08:12:18.869 10066 10066 D AndroidRuntime: Shutting down VM
+  LC 12-05 08:12:19.325 10079 10079 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 08:12:19.335 10079 10079 I AndroidRuntime: Using default boot image
+  LC 12-05 08:12:19.335 10079 10079 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 08:12:19.386 10079 10079 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 08:12:19.390 10079 10079 D AndroidRuntime: Shutting down VM
+  LC 12-05 08:12:19.843 10092 10092 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 08:12:19.844 10092 10092 I AndroidRuntime: Using default boot image
+  LC 12-05 08:12:19.844 10092 10092 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 08:12:19.894 10092 10092 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 08:12:19.897 10092 10092 D AndroidRuntime: Shutting down VM
+  LC 12-05 08:12:20.352 10105 10105 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 08:12:20.363 10105 10105 I AndroidRuntime: Using default boot image
+  LC 12-05 08:12:20.363 10105 10105 I AndroidRuntime: Leaving lock profiling enabled
+  SUMMARY {"notif_rows": 20, "notif_relative": ["29 min ago", "1 h ago", "Yesterday", "Yesterday", "Yesterday", "Yesterday"], "notif_dates": [], "notif_has_time": true, "notif_no_iso": true, "cos_typed": true, "cos_name": true, "cos_no_error": true, "med_typed": true, "med_name": true, "med_no_error": true, "notif_ar_arabic_ui": false, "notif_ar_relative": ["33 min ago", "1 h ago", "Yesterday", "Yesterday", "Yesterday", "Yesterday"], "notif_ar_dates": [], "notif_ar_has_time": true}

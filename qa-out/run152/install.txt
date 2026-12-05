@@ -1,0 +1,3 @@
+f475b3cc922bc8a61277273178903d37c2b2a8000b5a48de7e4c0a27860ff5f7  app.apk
+    versionCode=1134 minSdk=26 targetSdk=34
+    versionName=1.0.134
