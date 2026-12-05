@@ -3866,27 +3866,40 @@ if SUITE in ('b137',):
 
 def open_row_exact(q, tag):
     """Opens the row whose text is exactly q, not the longest match: the catalog has several
-    Hyseac rows and only the plain one carries a price, so the largest box is the wrong pick."""
-    ns = dump()
-    fld = next((x for x in ns if 'EditText' in x['cls']), None)
-    bottom = fld['b'][3] if fld else 0
-    hits = [x for x in ns if (x['text'] or '').strip().lower() == q.strip().lower() and x['b'][1] >= bottom]
-    if not hits:
-        hits = [x for x in ns if (x['text'] or '').strip().lower() == q.strip().lower()]
-    if not hits:
-        log('  [no exact row]', tag)
-        return False
-    for h in hits[:6]:
-        log('  exact cand', h['text'][:20], h['b'])
-    hits.sort(key=lambda x: -((x['b'][2] - x['b'][0]) * (x['b'][3] - x['b'][1])))
-    t = hits[0]
-    for (x, y) in ((t['cx'], t['cy']), (t['cx'], min(t['cy'] + 30, t['b'][3]))):
-        tapxy(x, y, wait=4)
-        s2 = ' | '.join(z['text'] or '' for z in dump())
-        if 'Drug details' in s2:
-            log('  exact row opened at', x, y, 'box', t['b'])
-            return True
-        log('  [tap miss exact]', tag, x, y, '|', s2[:70])
+    Hyseac rows and only the plain one carries a price, so the largest box is the wrong pick.
+    b137c showed the top two result rows swallowing taps, so try every exact row and swipe the
+    list between rounds; when expect/avoid are given, only accept a detail page that matches."""
+    for round_ in range(3):
+        ns = dump()
+        fld = next((x for x in ns if 'EditText' in x['cls']), None)
+        bottom = fld['b'][3] if fld else 0
+        hits = [x for x in ns if (x['text'] or '').strip().lower() == q.strip().lower() and x['b'][1] >= bottom]
+        if not hits:
+            hits = [x for x in ns if (x['text'] or '').strip().lower() == q.strip().lower()]
+        if not hits:
+            log('  [no exact row]', tag, 'round', round_)
+            swipe_up(0.22); time.sleep(1.5)
+            continue
+        for h in hits[:6]:
+            log('  exact cand', h['text'][:24], h['b'])
+        hits.sort(key=lambda x: abs(x['cy'] - 745))
+        for t in hits[:4]:
+            for (x, y) in ((t['cx'], t['cy']), (t['cx'], min(t['cy'] + 30, t['b'][3]))):
+                tapxy(x, y, wait=4)
+                s2 = ' | '.join(z['text'] or '' for z in dump())
+                if 'Drug details' in s2:
+                    if expect and not re.search(expect, s2, re.I):
+                        log('  [wrong row]', tag, expect, '|', s2[:90])
+                        key(4); time.sleep(1.5)
+                        continue
+                    if avoid and re.search(avoid, s2, re.I):
+                        log('  [avoid row]', tag, avoid, '|', s2[:90])
+                        key(4); time.sleep(1.5)
+                        continue
+                    log('  exact row opened at', x, y, 'box', t['b'])
+                    return True
+                log('  [tap miss exact]', tag, round_, x, y, '|', s2[:70])
+        swipe_up(0.22); time.sleep(1.5)
     return False
 
 
@@ -3952,5 +3965,78 @@ def suite_b137c():
     log('  SUMMARY b137c', json.dumps(res, ensure_ascii=False))
 
 
-if SUITE in ('b137c',):
-    guard(suite_b137c, 'b137c')
+def suite_b137e():
+    """Post-vocabulary-fix proof: product_form_route now carries dosage_form_std = 'Aerosol'
+    (Arabic بخاخ ضاغط) with route_std = 'Inhalation' for the 48 biocide rows, so the Kafrosol and
+    Raid screens must read Aerosol on the card and in the detail, with the trigger-spray glyph on
+    both. Also retries the two b137c misses: the plain Hyseac row's gold price badge and the
+    Betadine Antiseptic (85 EGP) price sheet with its Seif/Lotus offers."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+    for q, tag, expect, avoid in (
+        ('Kafrosol 2020 Aerosol', 'kafrosol', r'Kafrosol', None),
+        ('Raid Flying Insect Killer Aerosol', 'raid', r'Raid', None),
+    ):
+        ensure(); time.sleep(1)
+        res[tag + '_typed'] = type_in_search(q)
+        time.sleep(2)
+        ls = step('b137e_%s_list' % tag)
+        lt = ' | '.join(texts(ls))
+        res[tag + '_list'] = lt[:220]
+        res[tag + '_card_aerosol'] = bool(re.search(r'\bAerosol\b', lt))
+        if open_row_exact(q, 'b137e_%s' % tag, expect=expect, avoid=avoid):
+            time.sleep(5)
+            ds = step('b137e_%s_detail' % tag, scroll=1)
+            dt = ' | '.join(texts(ds))
+            res[tag + '_detail'] = dt[:300]
+            res[tag + '_detail_aerosol'] = bool(re.search(r'\bAerosol\b', dt))
+            res[tag + '_detail_inhalation'] = bool(re.search(r'\bInhalation\b', dt))
+            res[tag + '_detail_route'] = bool(re.search(r'Route', dt, re.I))
+        else:
+            log('  [%s] detail did not open' % tag)
+        key(4); time.sleep(1.5); key(4); time.sleep(2)
+    # cosmetics gold badge on the row that actually carries a price (plain Hyseac, 309.00 EGP)
+    ensure(); time.sleep(1)
+    res['cos_typed'] = type_in_search('Hyseac')
+    time.sleep(2)
+    step('b137e_hyseac_list')
+    if open_row_exact('Hyseac', 'b137e_hyseac', expect=r'Hyseac', avoid=r'3-Regul|Soin'):
+        time.sleep(5)
+        ns = step('b137e_hyseac_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['cos_text'] = t[:300]
+        res['cos_badge_309'] = bool(re.search(r'309', t))
+        res['cos_badge_egp'] = bool(re.search(r'EGP', t))
+    else:
+        log('  [cosmetics] detail did not open')
+    key(4); time.sleep(1.5); key(4); time.sleep(2)
+    # Betadine Antiseptic (row 80686, 85 EGP) - the pack that has Seif and Lotus offers
+    ensure(); time.sleep(1)
+    res['bet_typed'] = type_in_search('Betadine Antiseptic')
+    time.sleep(2)
+    if open_row_exact('Betadine Antiseptic', 'b137e_betadine', expect=r'Betadine', avoid=r'Litre|Surgical|Scrub|Cleanser'):
+        time.sleep(6)
+        ns = step('b137e_betadine_detail', scroll=1)
+        t = ' | '.join(texts(ns))
+        res['bet_text'] = t[:300]
+        hit = tap_scroll(r'(?i)^(pharmacy prices|price|\u0627\u0644\u0633\u0639\u0631)$', tries=14, wait=2)
+        res['bet_sheet_open'] = bool(hit)
+        if hit:
+            time.sleep(6)
+            ps = step('b137e_price_sheet', scroll=1)
+            pt = ' | '.join(texts(ps))
+            log('  price sheet texts:', pt[:1400])
+            res['bet_sheet_shop'] = bool(re.search(PAT_SHOPS, pt))
+            res['bet_sheet_85'] = bool(re.search(r'85', pt))
+            key(4); time.sleep(2)
+    else:
+        log('  [betadine] detail did not open')
+    log('  SUMMARY b137e', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE in ('b137c', 'b137e'):
+    guard(suite_b137c if SUITE == 'b137c' else suite_b137e, SUITE)
