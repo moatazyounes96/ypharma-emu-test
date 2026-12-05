@@ -4250,6 +4250,66 @@ def suite_b137j():
     log('  SUMMARY b137j', json.dumps(res, ensure_ascii=False))
 
 
-if SUITE in ('b137c', 'b137e', 'b137g', 'b137h', 'b137i', 'b137j'):
+def _cards_after_search(q, tag):
+    """Type the query, let the suggestion list settle, then capture the result cards."""
+    if not type_in_search(q):
+        log('  [%s] type failed' % tag); return None
+    time.sleep(2.5)
+    key(4); time.sleep(2)
+    return step(tag)
+
+
+def suite_b138():
+    """1.0.143 proof for the batch: strength chips on the local-index path (Augmentin family no longer
+    collapses), a drug with no strength shown clean, and the Arabic detail page with no English
+    catalog chips left (Imported / Valid)."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    ns = _cards_after_search('Augmentin', 'b138_augmentin_list')
+    t = ' | '.join(texts(ns or []))
+    res['aug_has_mg'] = bool(re.search(r'\d+\s*(mg|gm)\b', t, re.I))
+    res['aug_cards'] = len(re.findall(r'Augmentin', t))
+    swipe_up(0.35); time.sleep(1.5)
+    ns2 = step('b138_augmentin_list_scrolled')
+    res['aug_scrolled_has_mg'] = bool(re.search(r'\d+\s*(mg|gm)\b', ' | '.join(texts(ns2)), re.I))
+
+    ns = _cards_after_search('Yasmin', 'b138_yasmin_list')
+    t = ' | '.join(texts(ns or []))
+    res['yas_has_strength'] = bool(re.search(r'0\.03\s*/\s*3\s*mg', t, re.I))
+
+    ns = _cards_after_search('Praziquantel', 'b138_praziquantel_list')
+    t = ' | '.join(texts(ns or []))
+    res['praz_text'] = t[:260]
+    res['praz_has_strength'] = bool(re.search(r'\d+\s*(mg|gm|mcg)\b', t, re.I))
+
+    # Arabic detail page: no English catalog chips left
+    if open_row_exact('Yasmin', 'b138_yasmin_en', expect=r'Yasmin'):
+        time.sleep(5)
+        if _scroll_tap(r'^ع$', 'lang_toggle', tries=3):
+            time.sleep(3)
+            ns = step('b138_detail_ar_top')
+            t = ' | '.join(texts(ns))
+            res['ar_top'] = t[:300]
+            res['ar_has_imported'] = 'Imported' in t
+            res['ar_has_valid'] = bool(re.search(r'\bValid\b', t))
+            swipe_up(0.4); time.sleep(2)
+            ns = step('b138_detail_ar_manufacturer')
+            t = ' | '.join(texts(ns))
+            res['ar_manu'] = t[:300]
+            res['ar_manu_has_imported'] = 'Imported' in t
+            res['ar_manu_has_valid'] = bool(re.search(r'\bValid\b', t))
+        else:
+            log('  [language toggle not found]')
+    else:
+        log('  [detail did not open]')
+    log('  SUMMARY b138', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE in ('b137c', 'b137e', 'b137g', 'b137h', 'b137i', 'b137j', 'b138'):
     guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g, 'b137h': suite_b137h,
-           'b137i': suite_b137i, 'b137j': suite_b137j}[SUITE], SUITE)
+           'b137i': suite_b137i, 'b137j': suite_b137j, 'b138': suite_b138}[SUITE], SUITE)
