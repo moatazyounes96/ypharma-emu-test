@@ -1,0 +1,34 @@
+DONE
+SHOT 01_qa_login_screen 719118 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  exact cand Yasmin [276, 1539, 429, 1631]
+  [tap miss exact] b137j_yasmin_en 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137j_yasmin_en 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137j_yasmin_en 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137j_yasmin_en 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  exact row opened at 352 1585 box [276, 1539, 429, 1631]
+  tapped section_en Contraindications 261 1620
+SHOT 02_b137j_leaflet_en_top 180876 bytes
+== b137j_leaflet_en_top (out/02_b137j_leaflet_en_top.png)
+   texts: Manufacturer | Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Do not use combined hormonal contraceptives (CHCs) in these conditions: | Stop immediately if any condition first appears during CHC use. | Current or past venous thromboembolism (VTE), such as DVT or PE, or anticoagulant use for VTE.
+SHOT 03_b137j_leaflet_en_scrolled 180025 bytes
+== b137j_leaflet_en_scrolled (out/03_b137j_leaflet_en_scrolled.png)
+   texts: EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Do not use combined hormonal contraceptives (CHCs) in these conditions: | Stop immediately if any condition first appears during CHC use. | Current or past venous thromboembolism (VTE), such as DVT or PE, or anticoagulant use for VTE. | Hereditary or acquired VTE predisposition (APC resistance, Factor V Leiden, antithrombin-III, protein C, or protein S deficiency). | Major surgery with prolonged immobilisation, or high VTE risk from multiple risk factors. | Current or past arterial thromboembolism (ATE), such as myocardial infarction, angina, stroke, or TIA.
+  tapped lang_toggle ع 820 199
+SHOT 04_b137j_detail_ar 117192 bytes
+== b137j_detail_ar (out/04_b137j_detail_ar.png)
+   texts: رجوع | تفاصيل الدواء | EN | حفظ الدواء | دواء | قرص | باير | ياسمين | 0.03/3 mg | Yasmin | المواد الفعالة | إثينيليستراديول | دروسبيرينون | التركيز في البيانات: ٠.٠٣/٣ مجم | الشكل الدوائي | قرص | 205.00 | ج.م | الأسعار في الصيدليات
+  tapped section_ar موانع الاستعمال 824 2004
+SHOT 05_b137j_leaflet_ar_top 167023 bytes
+== b137j_leaflet_ar_top (out/05_b137j_leaflet_ar_top.png)
+   texts: البدائل | 1 بديل | التوفر | لم يُفحص بعد | ذكّرني | ضبط تذكير | المصنع | باير | Imported | باير | التسجيل | رقم التسجيل بهيئة الدواء | 22642 | Valid | النشرة الدوائية | التركيب والتركيز | الشكل الصيدلاني والشركة المصنعة | دواعي الاستعمال | الجرعة وطريقة الاستعمال | موانع الاستعمال | لا تُستخدم موانع الحمل الهرمونية المشتركة (CHCs) في هذه الحالات:
+SHOT 06_b137j_leaflet_ar_scrolled 142774 bytes
+== b137j_leaflet_ar_scrolled (out/06_b137j_leaflet_ar_scrolled.png)
+   texts: التسجيل | رقم التسجيل بهيئة الدواء | 22642 | Valid | النشرة الدوائية | التركيب والتركيز | الشكل الصيدلاني والشركة المصنعة | دواعي الاستعمال | الجرعة وطريقة الاستعمال | موانع الاستعمال | لا تُستخدم موانع الحمل الهرمونية المشتركة (CHCs) في هذه الحالات: | أوقف الدواء فورًا إذا ظهرت أي حالة لأول مرة أثناء استخدام CHCs. | جلطة وريدية (VTE) حالية أو سابقة مثل DVT أو PE، أو استخدام مضادات التخثر لها. | استعداد وراثي أو مكتسب للجلطات الوريدية (مقاومة APC، عامل V لايدن، نقص مضاد الثرومبين-III أو بروتين C أو S).
+  SUMMARY b137j {"en": "EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Do not use combined hormonal contraceptives (CHCs) in these conditions: | Stop immediately if any condition first appears during CHC use. | Current or past venous thromboembolism (VTE), such as DVT or PE, or anticoagulant use for VTE. | Hereditary or acquired VTE pr", "ar_ui": "رجوع | تفاصيل الدواء | EN | حفظ الدواء | دواء | قرص | باير | ياسمين | 0.03/3 mg | Yasmin | المواد الفعالة | إثينيليستراديول | دروسبيرينون | التركيز في البيانات: ٠.٠٣/٣ مجم | الشكل الدوائي | قرص | 205.00 | ج.م | الأسعار في الصيدليات", "ar": "التسجيل | رقم التسجيل بهيئة الدواء | 22642 | Valid | النشرة الدوائية | التركيب والتركيز | الشكل الصيدلاني والشركة المصنعة | دواعي الاستعمال | الجرعة وطريقة الاستعمال | موانع الاستعمال | لا تُستخدم موانع الحمل الهرمونية المشتركة (CHCs) في هذه الحالات: | أوقف الدواء فورًا إذا ظهرت أي حالة لأول مرة أثناء استخدام CHCs. | جلطة وريدية (VTE) حالية أو سابقة مثل DVT أو PE، أو استخدام مضادات التخثر لها. | ا"}
