@@ -1,0 +1,234 @@
+DONE
+SHOT 01_qa_login_screen 718806 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Augmentin' wanted 'Augmentin'
+  typed ok: True Augmentin
+SHOT 02_b139_en_augmentin_suggest 181820 bytes
+== b139_en_augmentin_suggest (out/02_b139_en_augmentin_suggest.png)
+   texts: Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 03_b139_en_augmentin_cards 177409 bytes
+== b139_en_augmentin_cards (out/03_b139_en_augmentin_cards.png)
+   texts: Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Human medicines | Augmentin | 312 mg/5ml | Oral suspension | 120 | EGP | Amoxicillin | Clavulanic Acid | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 04_b139_en_augmentin_scrolled 176545 bytes
+== b139_en_augmentin_scrolled (out/04_b139_en_augmentin_scrolled.png)
+   texts: Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Amoxicillin | Clavulanic Acid | Augmentin | 156 mg/5 ml | Oral suspension | 99 | EGP | Amoxicillin | Clavulanic Acid | Augmentin | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 05_b139_en_yasmin_suggest 200475 bytes
+== b139_en_yasmin_suggest (out/05_b139_en_yasmin_suggest.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 06_b139_en_yasmin_cards 200755 bytes
+== b139_en_yasmin_cards (out/06_b139_en_yasmin_cards.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Human medicines | Yasmin | 0.030 mg | Film Coated Tablets, oral | 205 | EGP | Ethinylestradiol | Drospirenone | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  typed field = 'Praziquantel' wanted 'Praziquantel'
+  typed ok: True Praziquantel
+SHOT 07_b139_en_praziquantel_suggest 179162 bytes
+== b139_en_praziquantel_suggest (out/07_b139_en_praziquantel_suggest.png)
+   texts: Back | ypharma | ع | Praziquantel | Clear | Praziquantel | Praziquantel | Praziquantel | Epiquantel® | Biltricide | Bilharzid | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 08_b139_en_praziquantel_cards 163578 bytes
+== b139_en_praziquantel_cards (out/08_b139_en_praziquantel_cards.png)
+   texts: Back | ypharma | ع | Praziquantel | Clear | Praziquantel | Praziquantel | Praziquantel | Epiquantel® | Biltricide | Bilharzid | All | Human Medicines | Cosmetics | Biocides | Human medicines | Praziquantel | Lozenges / gummies | Praziquantel | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 09_b139_en_detail_search_suggest 200475 bytes
+== b139_en_detail_search_suggest (out/09_b139_en_detail_search_suggest.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 10_b139_en_detail_search_cards 200642 bytes
+== b139_en_detail_search_cards (out/10_b139_en_detail_search_cards.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Human medicines | Yasmin | 0.030 mg | Film Coated Tablets, oral | 205 | EGP | Ethinylestradiol | Drospirenone | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  exact cand Yasmin [276, 1539, 429, 1631]
+  [tap miss exact] b139_en_detail 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139_en_detail 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139_en_detail 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139_en_detail 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  exact row opened at 352 1585 box [276, 1539, 429, 1631]
+SHOT 11_b139_en_detail_top 151508 bytes
+== b139_en_detail_top (out/11_b139_en_detail_top.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet · Oral | Bayer | Yasmin | 0.030 mg | Film-coated tablet | Active ingredients | Ethinylestradiol | Drospirenone | Strength in the data: 0.030 mg · 3 mg · 46 mg · 48.17 mg | Route | Oral | Dosage form | Film-coated tablet | 205.00 | EGP | Pharmacy prices
+SHOT 12_b139_en_detail_tiles 206095 bytes
+== b139_en_detail_tiles (out/12_b139_en_detail_tiles.png)
+   texts: Yasmin | 0.030 mg | Film-coated tablet | Active ingredients | Ethinylestradiol | Drospirenone | Strength in the data: 0.030 mg · 3 mg · 46 mg · 48.17 mg | Route | Oral | Dosage form | Film-coated tablet | Pharmacy prices | Alternatives | No alternatives | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Bayer | Imported | Bayer
+  b139_en prices ready after 0 polls
+SHOT 13_b139_en_prices 195274 bytes
+== b139_en_prices (out/13_b139_en_prices.png)
+   texts: Prices | Close | Set price: 205.00 EGP | Availability: Not checked yet | Chefaa | Warehouse offers (DrugEye) | Fetching prices… a few seconds | Sources | Chefaa and Drug Eye. Cosmetics are also checked at Bloom and Feel22. | Updating… | A pharmacy price can differ from the official set price. Warehouse offers change often.
+SHOT 14_b139_en_alternatives 170336 bytes
+== b139_en_alternatives (out/14_b139_en_alternatives.png)
+   texts: Alternatives | Close | Same active ingredient and strength, same form first, then cheapest | No alternatives with the same active ingredient and strength.
+SHOT 15_b139_en_availability 195274 bytes
+== b139_en_availability (out/15_b139_en_availability.png)
+   texts: Prices | Close | Set price: 205.00 EGP | Availability: Not checked yet | Chefaa | Checked: just now | Not found on Chefaa. | Warehouse offers (DrugEye) | Updated: just now | Safa aloroba | مصر، discount 25% | Pack: 21 tablets | 23.80 EGP | Price 4 Dec | i pharm | مصر، discount 17% | Pack: 21 tablets | 23.80 EGP | Price 3 Dec | TANMIYAT MED | مصر، discount 25% | Pack: 21 tablets | 23.80 EGP | Price 3 Dec | Show all 40 offers
+  tapped b139_en_sec0_Indications_hdr Indications 204 2068
+SHOT 16_b139_en_sec0_Indications_open 202266 bytes
+== b139_en_sec0_Indications_open (out/16_b139_en_sec0_Indications_open.png)
+   texts: Route | Oral | Dosage form | Film-coated tablet | Pharmacy prices | Alternatives | No alternatives | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications
+  tapped b139_en_sec0_Indications_hdr2 Indications 204 1646
+  tapped b139_en_sec1_Dosage_hdr Dosage & Administration 325 1840
+SHOT 17_b139_en_sec1_Dosage_open 192672 bytes
+== b139_en_sec1_Dosage_open (out/17_b139_en_sec1_Dosage_open.png)
+   texts: Pharmacy prices | Alternatives | No alternatives | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Oral use | How to take Yasmin.
+  tapped b139_en_sec1_Dosage_hdr2 Dosage & Administration 325 1943
+  tapped b139_en_sec2_Contraindications_hdr Contraindications 261 2123
+SHOT 18_b139_en_sec2_Contraindications_open 196867 bytes
+== b139_en_sec2_Contraindications_open (out/18_b139_en_sec2_Contraindications_open.png)
+   texts: Pharmacy prices | Alternatives | No alternatives | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications
+  tapped b139_en_sec2_Contraindications_hdr2 Contraindications 261 1997
+  tapped b139_en_sec3_Warnings_hdr Warnings & Precautions 318 1671
+SHOT 19_b139_en_sec3_Warnings_open 188967 bytes
+== b139_en_sec3_Warnings_open (out/19_b139_en_sec3_Warnings_open.png)
+   texts: Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Warnings & Precautions | General: if any condition or risk factor below is present, discuss suitability of Yasmin with the woman; if one worsens or first appears, she should contact her doctor about discontinuing. In suspected or confirmed VTE/ATE stop the CHC; if anticoagulant therapy (coumarins, teratogenic) is started, use adequate alternative contraception.
+  tapped b139_en_sec3_Warnings_hdr2 Warnings & Precautions 318 1917
+  tapped b139_en_sec4_Adverse_hdr Adverse Effects 247 2110
+SHOT 20_b139_en_sec4_Adverse_open 191591 bytes
+== b139_en_sec4_Adverse_open (out/20_b139_en_sec4_Adverse_open.png)
+   texts: No alternatives | Not checked yet | Set reminder | Manufacturer | Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Warnings & Precautions | Adverse Effects
+  tapped b139_en_sec4_Adverse_hdr2 Adverse Effects 247 1810
+  tapped b139_en_sec5_Drug_hdr Drug Interactions 259 2004
+SHOT 21_b139_en_sec5_Drug_open 153199 bytes
+== b139_en_sec5_Drug_open (out/21_b139_en_sec5_Drug_open.png)
+   texts: Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Warnings & Precautions | Adverse Effects | Drug Interactions | Note: The prescribing details of concurrent medications needs to be consulted to identify possible interactions.
+  tapped b139_en_sec5_Drug_hdr2 Drug Interactions 259 2020
+  tapped b139_en_sec6_Pregnancy_hdr Pregnancy & Lactation 305 1558
+SHOT 22_b139_en_sec6_Pregnancy_open 153332 bytes
+== b139_en_sec6_Pregnancy_open (out/22_b139_en_sec6_Pregnancy_open.png)
+   texts: LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Warnings & Precautions | Adverse Effects | Drug Interactions | Pregnancy & Lactation | Pregnancy | Yasmin is not indicated during pregnancy. | If pregnancy occurs during use of Yasmin, the preparation should be withdrawn immediately. | Extensive epidemiological studies have revealed neither an increased risk of birth defects in children born to women who used COCs prior to pregnancy, nor a teratogenic effect when COCs were taken inadvertently during pregnancy.
+  tapped b139_en_sec6_Pregnancy_hdr2 Pregnancy & Lactation 305 2024
+  tapped b139_en_sec7_Overdose_hdr Overdose Management 313 1694
+SHOT 23_b139_en_sec7_Overdose_open 157717 bytes
+== b139_en_sec7_Overdose_open (out/23_b139_en_sec7_Overdose_open.png)
+   texts: Composition & Strength | Indications | Dosage & Administration | Contraindications | Warnings & Precautions | Adverse Effects | Drug Interactions | Pregnancy & Lactation | Overdose Management | There has not yet been any experience of overdose with Yasmin. | On the basis of general experience with combined oral contraceptives, symptoms that may possibly occur in this case are: nausea, vomiting and withdrawal bleeding.
+  tapped b139_en_sec7_Overdose_hdr2 Overdose Management 313 1769
+  tapped b139_en_sec8_Storage_hdr Storage & Shelf Life 281 1963
+SHOT 24_b139_en_sec8_Storage_open 141144 bytes
+== b139_en_sec8_Storage_open (out/24_b139_en_sec8_Storage_open.png)
+   texts: LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Warnings & Precautions | Adverse Effects | Drug Interactions | Pregnancy & Lactation | Overdose Management | Storage & Shelf Life | Do not store above 30 °C Store in the original package.
+  tapped b139_en_sec8_Storage_hdr2 Storage & Shelf Life 281 2083
+  tapped b139_en_sec9_Pharmacological_hdr Pharmacological Properties 348 2095
+SHOT 25_b139_en_sec9_Pharmacological_open 162766 bytes
+== b139_en_sec9_Pharmacological_open (out/25_b139_en_sec9_Pharmacological_open.png)
+   texts: Indications | Dosage & Administration | Contraindications | Warnings & Precautions | Adverse Effects | Drug Interactions | Pregnancy & Lactation | Overdose Management | Storage & Shelf Life | Driving & Using Machines | Pharmacological Properties
+  tapped b139_en_sec9_Pharmacological_hdr2 Pharmacological Properties 348 1717
+  [not found] b139_en_sec10_Composition_hdr ^Composition\ \&\ Strength$
+  [not found] b139_en_his_line ^Contraindications$
+  typed field = 'Hyseac' wanted 'Hyseac'
+  typed ok: True Hyseac
+SHOT 26_b139_en_cos_search_suggest 200567 bytes
+== b139_en_cos_search_suggest (out/26_b139_en_cos_search_suggest.png)
+   texts: Back | ypharma | ع | Hyseac | Clear | Hyseac | Hyseac | Hyseac | Hyse Ac Masque Purifiant | Hyseac 3-Regul + Soin Global Anti-Imperfections | Hyseac 3-Regul Soin Global Teinte SPF30 | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 27_b139_en_cos_search_cards 182356 bytes
+== b139_en_cos_search_cards (out/27_b139_en_cos_search_cards.png)
+   texts: Back | ypharma | ع | Hyseac | Clear | Hyseac | Hyseac | Hyseac | Hyse Ac Masque Purifiant | Hyseac 3-Regul + Soin Global Anti-Imperfections | Hyseac 3-Regul Soin Global Teinte SPF30 | All | Human Medicines | Cosmetics | Biocides | Cosmetics | Hyseac | 309 | EGP | Hyseac | Hyse Ac Masque Purifiant | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Hyseac [150, 453, 268, 525]
+  exact cand Hyseac [150, 581, 268, 653]
+  exact cand Hyseac [150, 709, 268, 781]
+  exact cand Hyseac [276, 1565, 431, 1657]
+  exact cand Hyseac [186, 1752, 287, 1814]
+  [tap miss exact] b139_en_cos 0 209 745 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac |  |  |  |  | Hyseac |  | Hys
+  [tap miss exact] b139_en_cos 0 209 775 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac |  |  |  |  | Hyseac |  | Hys
+  [tap miss exact] b139_en_cos 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac |  |  |  |  | Hyseac |  | Hys
+  [tap miss exact] b139_en_cos 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac |  |  |  |  | Hyseac |  | Hys
+  [tap miss exact] b139_en_cos 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac |  |  |  |  | Hyseac |  | Hys
+  [tap miss exact] b139_en_cos 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac |  |  |  |  | Hyseac |  | Hys
+  exact row opened at 353 1611 box [276, 1565, 431, 1657]
+SHOT 28_b139_en_cos_top 180735 bytes
+== b139_en_cos_top (out/28_b139_en_cos_top.png)
+   texts: Back | Drug details | ع | Save drug | COSMETIC | Uriage Dermatological Laboratories | Hyseac | About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | 309 | EGP | Pharmacy prices | Same brand | 8 found | Availability | In prices | Remind me | Set reminder | LEAFLET | Composition & Strength
+SHOT 29_b139_en_cos_tiles 159960 bytes
+== b139_en_cos_tiles (out/29_b139_en_cos_tiles.png)
+   texts: About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | Pharmacy prices | Same brand | 8 found | Availability | In prices | Remind me | Set reminder | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Storage & Shelf Life
+SHOT 30_b139_en_cos_prices 128696 bytes
+== b139_en_cos_prices (out/30_b139_en_cos_prices.png)
+   texts: Prices | Close | No average | The name does not state a pack size, so prices of different sizes are not averaged. Each pharmacy's own size is below. | Checked: 2 h ago | Chefaa | No match at this source | Bloom Pharmacy | No match at this source | Feel22 | No match at this source | Drug Eye | No match at this source | Update price
+  typed field = 'Raid' wanted 'Raid'
+  typed ok: True Raid
+SHOT 31_b139_en_biocide_search_suggest 212828 bytes
+== b139_en_biocide_search_suggest (out/31_b139_en_biocide_search_suggest.png)
+   texts: Back | ypharma | ع | Raid | Clear | Raid Flying Insect Killer - Eucalyptus Scent | Raid Flying Insect Killer Aerosol | Raid Odorless Flying Insect Killer | Raid Crawling Insect Killer | Raid Roach And Crawling Insect Killer | Raid Flying insect killer | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 32_b139_en_biocide_search_cards 207602 bytes
+== b139_en_biocide_search_cards (out/32_b139_en_biocide_search_cards.png)
+   texts: Back | ypharma | ع | Raid | Clear | Raid Flying Insect Killer - Eucalyptus Scent | Raid Flying Insect Killer Aerosol | Raid Odorless Flying Insect Killer | Raid Crawling Insect Killer | Raid Roach And Crawling Insect Killer | Raid Flying insect killer | All | Human Medicines | Cosmetics | Biocides | Pesticides and disinfectants | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 33_b139_en_biocide_top 214564 bytes
+== b139_en_biocide_top (out/33_b139_en_biocide_top.png)
+   texts: Back | ypharma | ع | Raid | Clear | Raid Flying Insect Killer - Eucalyptus Scent | Raid Flying Insect Killer Aerosol | Raid Odorless Flying Insect Killer | Raid Crawling Insect Killer | Raid Roach And Crawling Insect Killer | Raid Flying insect killer | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 34_b139_en_biocide_tiles 220199 bytes
+== b139_en_biocide_tiles (out/34_b139_en_biocide_tiles.png)
+   texts: Back | ypharma | ع | Raid to | Clear | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | All | Human Medicines | Cosmetics | Biocides | Cosmetics | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | Viscous Liquid | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 35_b139_en_reminders 419740 bytes
+== b139_en_reminders (out/35_b139_en_reminders.png)
+   texts: Back | ypharma | ع | Raid to | Clear | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | All | Human Medicines | Cosmetics | Biocides | Cosmetics | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | Viscous Liquid | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  [tap miss] (Add|New|إضافة|\+)
+SHOT 36_b139_en_notifications 183706 bytes
+== b139_en_notifications (out/36_b139_en_notifications.png)
+   texts: Back | ypharma | ع | Raid to | Clear | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | All | Human Medicines | Cosmetics | Biocides | Cosmetics | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 37_b139_en_talk 684870 bytes
+== b139_en_talk (out/37_b139_en_talk.png)
+   texts: Back | ypharma | ع | Raid to | Clear | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | All | Human Medicines | Cosmetics | Biocides | Cosmetics | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 38_b139_en_talk_scrolled 524709 bytes
+== b139_en_talk_scrolled (out/38_b139_en_talk_scrolled.png)
+   texts: Back | ypharma | ع | Raid to | Clear | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | All | Human Medicines | Cosmetics | Biocides | Cosmetics | Mac Dazzleshadow Liquid(Not Afraid To Sparkle - Blinking Brilliant – Panthertized - Flash And Dash - Beam Time - Love Yourself -- Every Day Is Sunshine - Stars In My Eyes - Rayon Rays -Diamond Crumbles) | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 39_b139_en_settings 518703 bytes
+== b139_en_settings (out/39_b139_en_settings.png)
+   texts: Back | ypharma | ع | Raid  | Clear | Raid Flying Insect Killer - Eucalyptus Scent | Raid Flying Insect Killer Aerosol | Raid Odorless Flying Insect Killer | Raid Crawling Insect Killer | Raid Roach And Crawling Insect Killer
+  [tap miss] (حسابي|My account|Profile|Dr\. QA Test|moatazyounes96)
+SHOT 40_b139_en_home 209381 bytes
+== b139_en_home (out/40_b139_en_home.png)
+   texts: Back | ypharma | ع | Raid  | Clear | Raid Flying Insect Killer - Eucalyptus Scent | Raid Flying Insect Killer Aerosol | Raid Odorless Flying Insect Killer | Raid Crawling Insect Killer | Raid Roach And Crawling Insect Killer | Raid Flying insect killer | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  prefs written: False 
+  arabic ok at b139_ar_home : ع | الأدوية البشرية | مستحضرات التجميل و | المبيدات والمطهرات | المستحضرات الحيوية
+SHOT 41_b139_ar_home 188642 bytes
+== b139_ar_home (out/41_b139_ar_home.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | RECENT SEARCHES | Clear | Hyseac | Yasmin | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  typed field = 'Augmentin' wanted 'Augmentin'
+  typed ok: True Augmentin
+SHOT 42_b139_ar_augmentin_suggest 181660 bytes
+== b139_ar_augmentin_suggest (out/42_b139_ar_augmentin_suggest.png)
+   texts: Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 43_b139_ar_augmentin_cards 177241 bytes
+== b139_ar_augmentin_cards (out/43_b139_ar_augmentin_cards.png)
+   texts: Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Human medicines | Augmentin | 312 mg/5ml | Oral suspension | 120 | EGP | Amoxicillin | Clavulanic Acid | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 44_b139_ar_yasmin_suggest 200373 bytes
+== b139_ar_yasmin_suggest (out/44_b139_ar_yasmin_suggest.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 45_b139_ar_yasmin_cards 200676 bytes
+== b139_ar_yasmin_cards (out/45_b139_ar_yasmin_cards.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Human medicines | Yasmin | 0.030 mg | Film Coated Tablets, oral | 205 | EGP | Ethinylestradiol | Drospirenone | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  exact cand Yasmin [276, 1539, 429, 1631]
+  [tap miss exact] b139_ar_detail 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139_ar_detail 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139_ar_detail 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139_ar_detail 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  exact row opened at 352 1585 box [276, 1539, 429, 1631]
+SHOT 46_b139_ar_detail_top 152055 bytes
+== b139_ar_detail_top (out/46_b139_ar_detail_top.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet · Oral | Bayer | Yasmin | 0.030 mg | Film-coated tablet | Active ingredients | Ethinylestradiol | Drospirenone | Strength in the data: 0.030 mg · 3 mg · 46 mg · 48.17 mg | Route | Oral | Dosage form | Film-coated tablet | 205.00 | EGP | Pharmacy prices
+SHOT 47_b139_ar_detail_tiles 182203 bytes
+== b139_ar_detail_tiles (out/47_b139_ar_detail_tiles.png)
+   texts: Yasmin | 0.030 mg | Film-coated tablet | Active ingredients | Ethinylestradiol | Drospirenone | Strength in the data: 0.030 mg · 3 mg · 46 mg · 48.17 mg | Route | Oral | Dosage form | Film-coated tablet | 205.00 | EGP | Pharmacy prices | Alternatives | No alternatives | Availability | Not checked yet | Remind me | Set reminder
+  [tap miss] الأسعار في الصيدليات
+  [not found] b139_ar_sec_contra_hdr موانع الاستعمال
+  [not found] b139_ar_sec_dose_hdr الجرعة وطريقة الاستعمال
+  [not found] b139_ar_sec_adverse_hdr الآثار الجانبية
+  [not found] b139_ar_sec_preg_hdr الحمل والرضاعة
+  [not found] b139_ar_his_line موانع الاستعمال
+SHOT 48_b139_ar_reminders 102218 bytes
+== b139_ar_reminders (out/48_b139_ar_reminders.png)
+   texts: ATC Classification | EDA Registration | Rating & reviews | No ratings yet | 5 | 0 | 4 | 0 | 3 | 0 | 2 | 0 | 1 | 0 | Be the first to rate this information | Add a comment (optional) | Write a comment about this drug | Submit | No comments yet
+SHOT 49_b139_ar_notifications 102218 bytes
+== b139_ar_notifications (out/49_b139_ar_notifications.png)
+   texts: ATC Classification | EDA Registration | Rating & reviews | No ratings yet | 5 | 0 | 4 | 0 | 3 | 0 | 2 | 0 | 1 | 0 | Be the first to rate this information | Add a comment (optional) | Write a comment about this drug | Submit | No comments yet
+SHOT 50_b139_ar_talk 102218 bytes
+== b139_ar_talk (out/50_b139_ar_talk.png)
+   texts: ATC Classification | EDA Registration | Rating & reviews | No ratings yet | 5 | 0 | 4 | 0 | 3 | 0 | 2 | 0 | 1 | 0 | Be the first to rate this information | Add a comment (optional) | Write a comment about this drug | Submit | No comments yet
+SHOT 51_b139_ar_settings 102218 bytes
+== b139_ar_settings (out/51_b139_ar_settings.png)
+   texts: ATC Classification | EDA Registration | Rating & reviews | No ratings yet | 5 | 0 | 4 | 0 | 3 | 0 | 2 | 0 | 1 | 0 | Be the first to rate this information | Add a comment (optional) | Write a comment about this drug | Submit | No comments yet
+  [tap miss] (حسابي|الملف|Dr\. QA Test)
+  SUMMARY b139 {"miss": ["b139_en_sec10_Composition", "en_reminder_add", "en_profile", "ar_prices", "b139_ar_sec_contra", "b139_ar_sec_dose", "b139_ar_sec_adverse", "b139_ar_sec_preg", "ar_profile"], "failed": [], "aug_mg": true, "aug_cards": 8, "aug_text": "Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Human medicines | Augmentin | 312 mg/5ml | Oral suspension | 120 | EGP | Amoxici", "aug_scrolled_mg": true, "yas_strength": false, "yas_text": "Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmeti", "praz_text": "Back | ypharma | ع | Praziquantel | Clear | Praziquantel | Praziquantel | Praziquantel | Epiquantel® | Biltricide | Bilharzid | All | Human Medicines | Cosmetics | Biocides | Human medicines | Praziquantel | Lozenges / gummies | Praziquante", "praz_strength": false, "cos_cards": "Back | ypharma | ع | Hyseac | Clear | Hyseac | Hyseac | Hyseac | Hyse Ac Masque Purifiant | Hyseac 3-Regul + Soin Global Anti-Imperfections | Hyseac 3-Regul Soin Global Teinte SPF30 | All | Human Medicines | Cosmetics | Biocides | Cosmetics", "bio_cards": "Back | ypharma | ع | Raid | Clear | Raid Flying Insect Killer - Eucalyptus Scent | Raid Flying Insect Killer Aerosol | Raid Odorless Flying Insect Killer | Raid Crawling Insect Killer | Raid Roach And Crawling Insect Killer | Raid Flying in", "ar_aug_mg": true, "ar_aug_text": "Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Human medicines | Augmentin | 312 mg/5ml | Oral suspension | 120 | EGP | Amoxici", "ar_has_imported": false, "ar_has_valid": false, "ar_tiles_imported": false, "ar_tiles_valid": false}
