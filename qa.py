@@ -4328,6 +4328,270 @@ def suite_b138():
     log('  SUMMARY b138', json.dumps(res, ensure_ascii=False))
 
 
+
+# ---------------- suite b139: the whole app, English then Arabic ----------------
+B139_SECS = [
+    ("Indications", "دواعي الاستعمال"),
+    ("Dosage & Administration", "الجرعة وطريقة الاستعمال"),
+    ("Contraindications", "موانع الاستعمال"),
+    ("Warnings & Precautions", "التحذيرات والاحتياطات"),
+    ("Adverse Effects", "الآثار الجانبية"),
+    ("Drug Interactions", "التداخلات الدوائية"),
+    ("Pregnancy & Lactation", "الحمل والرضاعة"),
+    ("Overdose Management", "الجرعة الزائدة وعلاجها"),
+    ("Storage & Shelf Life", "الحفظ ومدة الصلاحية"),
+    ("Pharmacological Properties", "الخواص الدوائية والفارماكولوجية"),
+    ("Composition & Strength", "التركيب والتركيز"),
+]
+
+
+def _b139_try(res, name, fn):
+    try:
+        return fn()
+    except Exception as e:
+        log('  !! step failed', name, repr(e))
+        res.setdefault('failed', []).append(name)
+        try:
+            key(4)
+        except Exception:
+            pass
+        return None
+
+
+def _b139_cards(q, tag, res):
+    """suggestion list, then the result cards after BACK closes the dropdown"""
+    if not type_in_search(q):
+        res.setdefault('miss', []).append(tag + '_type')
+        return None, None
+    time.sleep(2.5)
+    sug = step(tag + '_suggest')
+    key(4); time.sleep(2)
+    cards = step(tag + '_cards')
+    return sug, cards
+
+
+def _b139_accordion(pat, tag, res, close=True):
+    """open one leaflet accordion, capture it, then close it again"""
+    if not _scroll_tap(pat, tag + '_hdr', tries=8):
+        res.setdefault('miss', []).append(tag)
+        return False
+    time.sleep(2)
+    step(tag + '_open')
+    if close:
+        scroll_to_top(3); time.sleep(1)
+        if _scroll_tap(pat, tag + '_hdr2', tries=8):
+            time.sleep(1.5)
+            if tag.endswith('_1'):
+                step(tag + '_closed')
+        else:
+            res.setdefault('miss', []).append(tag + '_close')
+    return True
+
+
+def _b139_tab(name, tag):
+    try:
+        bar_tap(name, wait=4); dismiss(); time.sleep(1.5)
+    except Exception as e:
+        log('  !! tab failed', name, repr(e))
+    return step(tag)
+
+
+def _b139_detail_walk(prefix, lang, res):
+    """one drug detail: top, tiles, prices sheet, alternatives, availability, every accordion"""
+    time.sleep(4)
+    step(prefix + '_detail_top')
+    swipe_up(0.4); time.sleep(2)
+    step(prefix + '_detail_tiles')
+    # pharmacy prices
+    pat_prices = r'^Pharmacy prices$' if lang == 'en' else r'الأسعار في الصيدليات'
+    if tap_scroll(pat_prices, wait=3, tries=6):
+        ns, waited = wait_for(r'Warehouse offers|Average price|No average|Prices not checked|Could not fetch|No match at this source', tries=30, gap=2.0)
+        log('  %s prices ready after %d polls' % (prefix, waited))
+        step(prefix + '_prices')
+        key(4); time.sleep(2)
+    else:
+        res.setdefault('miss', []).append(prefix + '_prices')
+    # alternatives
+    pat_alts = r'^(Alternatives|Same brand)$' if lang == 'en' else r'(البدائل|من نفس الماركة)'
+    if tap_scroll(pat_alts, wait=3, tries=6):
+        time.sleep(3)
+        step(prefix + '_alternatives')
+        key(4); time.sleep(2)
+    else:
+        res.setdefault('miss', []).append(prefix + '_alternatives')
+    # availability
+    pat_av = r'^Availability$' if lang == 'en' else r'^التوفر$'
+    if tap_scroll(pat_av, wait=3, tries=6):
+        time.sleep(2)
+        step(prefix + '_availability')
+        key(4); time.sleep(2)
+    else:
+        res.setdefault('miss', []).append(prefix + '_availability')
+    # every leaflet accordion, opened and closed
+    scroll_to_top(4); time.sleep(1)
+    for i, (en, ar) in enumerate(B139_SECS):
+        title = en if lang == 'en' else ar
+        pat = r'^%s$' % re.escape(title)
+        _b139_accordion(pat, '%s_sec%d_%s' % (prefix, i, title.split()[0]), res, close=True)
+    # his line: the contraindications lead-in, opened and scrolled
+    pat_contra = r'^Contraindications$' if lang == 'en' else r'موانع الاستعمال'
+    if _scroll_tap(pat_contra, prefix + '_his_line', tries=8):
+        time.sleep(2)
+        step(prefix + '_his_line_top')
+        swipe_up(0.35); time.sleep(2)
+        step(prefix + '_his_line_scrolled')
+
+
+def suite_b139():
+    """The wide pass on 1.0.145: the three fixes proven, then the app walked the way he walks it,
+    English and Arabic, capturing every screen that could look broken."""
+    res = {'miss': [], 'failed': []}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+
+    # ---------- the three fixes ----------
+    def _fixes():
+        sug, cards = _b139_cards('Augmentin', 'b139_en_augmentin', res)
+        t = ' | '.join(texts(cards or []))
+        res['aug_mg'] = bool(re.search(r'\d+\s*(mg|gm)\b', t, re.I))
+        res['aug_cards'] = len(re.findall('Augmentin', t))
+        res['aug_text'] = t[:240]
+        swipe_up(0.3); time.sleep(1.5)
+        t2 = ' | '.join(texts(step('b139_en_augmentin_scrolled')))
+        res['aug_scrolled_mg'] = bool(re.search(r'\d+\s*(mg|gm)\b', t2, re.I))
+        sug, cards = _b139_cards('Yasmin', 'b139_en_yasmin', res)
+        t = ' | '.join(texts(cards or []))
+        res['yas_strength'] = bool(re.search(r'0\.03\s*/\s*3\s*mg', t, re.I))
+        res['yas_text'] = t[:240]
+        sug, cards = _b139_cards('Praziquantel', 'b139_en_praziquantel', res)
+        t = ' | '.join(texts(cards or []))
+        res['praz_text'] = t[:240]
+        res['praz_strength'] = bool(re.search(r'\d+\s*(mg|gm|mcg)\b', t, re.I))
+    _b139_try(res, 'fixes', _fixes)
+
+    # ---------- the rest of the app in English ----------
+    def _drug_detail_en():
+        sug, cards = _b139_cards('Yasmin', 'b139_en_detail_search', res)
+        if not open_row_exact('Yasmin', 'b139_en_detail', expect=r'Yasmin'):
+            res['miss'].append('en_detail_open'); return
+        _b139_detail_walk('b139_en', 'en', res)
+    _b139_try(res, 'drug_detail_en', _drug_detail_en)
+
+    def _cos_detail_en():
+        sug, cards = _b139_cards('Hyseac', 'b139_en_cos_search', res)
+        t = ' | '.join(texts(cards or []))
+        res['cos_cards'] = t[:240]
+        if not open_row_exact('Hyseac', 'b139_en_cos', expect=r'Hyseac'):
+            res['miss'].append('en_cos_open'); return
+        time.sleep(4)
+        step('b139_en_cos_top')
+        swipe_up(0.4); time.sleep(2)
+        step('b139_en_cos_tiles')
+        if tap_scroll(r'^(Pharmacy prices)$', wait=3, tries=6):
+            wait_for(r'Warehouse offers|Average price|No average|not checked|Could not fetch', tries=25, gap=2.0)
+            step('b139_en_cos_prices')
+            key(4); time.sleep(2)
+        else:
+            res['miss'].append('en_cos_prices')
+    _b139_try(res, 'cos_detail_en', _cos_detail_en)
+
+    def _biocide_en():
+        sug, cards = _b139_cards('Raid', 'b139_en_biocide_search', res)
+        t = ' | '.join(texts(cards or []))
+        res['bio_cards'] = t[:240]
+        if cards and re.search(r'(?i)raid', t):
+            h = find(r'(?i)raid', cards)
+            if h:
+                tapxy(h['cx'], h['cy'], wait=4)
+                time.sleep(3)
+                step('b139_en_biocide_top')
+                swipe_up(0.4); time.sleep(2)
+                step('b139_en_biocide_tiles')
+        else:
+            res['miss'].append('en_biocide_row')
+    _b139_try(res, 'biocide_en', _biocide_en)
+
+    def _tabs_en():
+        _b139_tab('Reminders', 'b139_en_reminders')
+        if tap_scroll(r'(Add|New|إضافة|\+)', wait=3, tries=4):
+            time.sleep(2)
+            step('b139_en_reminder_add')
+            key(4); time.sleep(2)
+        else:
+            res['miss'].append('en_reminder_add')
+        _b139_tab('Notifications', 'b139_en_notifications')
+        _b139_tab('talk', 'b139_en_talk')
+        swipe_up(0.5); time.sleep(2)
+        step('b139_en_talk_scrolled')
+        _b139_tab('Settings', 'b139_en_settings')
+        if tap_scroll(r'(حسابي|My account|Profile|Dr\. QA Test|moatazyounes96)', wait=3, tries=5):
+            time.sleep(3)
+            step('b139_en_profile')
+        else:
+            res['miss'].append('en_profile')
+        _b139_tab('Medicines', 'b139_en_home')
+    _b139_try(res, 'tabs_en', _tabs_en)
+
+    # ---------- the same walk in Arabic ----------
+    def _arabic():
+        set_arabic(); time.sleep(3)
+        adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1'); time.sleep(9)
+        assert_arabic('b139_ar_home')
+        ensure(); time.sleep(2)
+        step('b139_ar_home')
+        sug, cards = _b139_cards('Augmentin', 'b139_ar_augmentin', res)
+        t = ' | '.join(texts(cards or []))
+        res['ar_aug_mg'] = bool(re.search(r'\d+\s*(mg|gm)\b', t, re.I))
+        res['ar_aug_text'] = t[:240]
+        sug, cards = _b139_cards('Yasmin', 'b139_ar_yasmin', res)
+        if not open_row_exact('Yasmin', 'b139_ar_detail', expect=r'Yasmin'):
+            res['miss'].append('ar_detail_open'); return
+        time.sleep(4)
+        step('b139_ar_detail_top')
+        t = ' | '.join(texts(dump()))
+        res['ar_has_imported'] = 'Imported' in t
+        res['ar_has_valid'] = bool(re.search(r'\bValid\b', t))
+        swipe_up(0.4); time.sleep(2)
+        step('b139_ar_detail_tiles')
+        t = ' | '.join(texts(dump()))
+        res['ar_tiles_imported'] = 'Imported' in t
+        res['ar_tiles_valid'] = bool(re.search(r'\bValid\b', t))
+        if tap_scroll(r'الأسعار في الصيدليات', wait=3, tries=6):
+            wait_for(r'عروض المستودعات|متوسط السعر|لم يتم|تعذر', tries=25, gap=2.0)
+            step('b139_ar_prices')
+            key(4); time.sleep(2)
+        else:
+            res['miss'].append('ar_prices')
+        _b139_accordion(r'موانع الاستعمال', 'b139_ar_sec_contra', res, close=True)
+        _b139_accordion(r'الجرعة وطريقة الاستعمال', 'b139_ar_sec_dose', res, close=True)
+        _b139_accordion(r'الآثار الجانبية', 'b139_ar_sec_adverse', res, close=True)
+        _b139_accordion(r'الحمل والرضاعة', 'b139_ar_sec_preg', res, close=True)
+        # his circled line, at the same scroll he screenshotted
+        if _scroll_tap(r'موانع الاستعمال', 'b139_ar_his_line', tries=8):
+            time.sleep(2)
+            step('b139_ar_his_line_top')
+            swipe_up(0.3); time.sleep(2)
+            step('b139_ar_his_line_scrolled')
+        _b139_tab('Reminders', 'b139_ar_reminders')
+        _b139_tab('Notifications', 'b139_ar_notifications')
+        _b139_tab('talk', 'b139_ar_talk')
+        _b139_tab('Settings', 'b139_ar_settings')
+        if tap_scroll(r'(حسابي|الملف|Dr\. QA Test)', wait=3, tries=5):
+            time.sleep(3)
+            step('b139_ar_profile')
+        else:
+            res['miss'].append('ar_profile')
+    _b139_try(res, 'arabic', _arabic)
+
+    log('  SUMMARY b139', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE == 'b139':
+    guard(suite_b139, 'b139')
+
 if SUITE in ('b137c', 'b137e', 'b137g', 'b137h', 'b137i', 'b137j', 'b138'):
     guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g, 'b137h': suite_b137h,
            'b137i': suite_b137i, 'b137j': suite_b137j, 'b138': suite_b138}[SUITE], SUITE)
