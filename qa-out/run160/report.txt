@@ -1,0 +1,45 @@
+DONE
+SHOT 01_qa_login_screen 719225 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Augmentin' wanted 'Augmentin'
+  typed ok: True Augmentin
+SHOT 02_b137h_augmentin_list 179663 bytes
+== b137h_augmentin_list (out/02_b137h_augmentin_list.png)
+   texts: Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Human medicines | Augmentin | Powder for Oral Suspension | 169 | EGP | Amoxicillin | Clavulanic acid potassium clavulanate | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 03_b137h_yasmin_list 190727 bytes
+== b137h_yasmin_list (out/03_b137h_yasmin_list.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Human medicines | Yasmin | Tablet | 205 | EGP | Ethinyl Estradiol | Drospirenone | Cosmetics | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  exact cand Yasmin [276, 1539, 429, 1631]
+  [tap miss exact] b137h_yasmin_en 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137h_yasmin_en 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137h_yasmin_en 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137h_yasmin_en 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  exact row opened at 352 1585 box [276, 1539, 429, 1631]
+SHOT 04_b137h_leaflet_en 138325 bytes
+== b137h_leaflet_en (out/04_b137h_leaflet_en.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Tablet | Bayer | Yasmin | 0.03/3 mg | Tablet | Active ingredients | Ethinyl Estradiol | Drospirenone | Strength in the data: 0.03/3 mg | Dosage form | Tablet | 205.00 | EGP | Pharmacy prices
+  prefs written: False 
+  arabic ok at home_before_yasmin : ع | الأدوية البشرية | مستحضرات التجميل و | المبيدات والمطهرات | المستحضرات الحيوية
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 05_b137h_yasmin_list_ar 191059 bytes
+== b137h_yasmin_list_ar (out/05_b137h_yasmin_list_ar.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Human medicines | Yasmin | Tablet | 205 | EGP | Ethinyl Estradiol | Drospirenone | Cosmetics | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  exact cand Yasmin [276, 1539, 429, 1631]
+  [tap miss exact] b137h_yasmin_ar 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137h_yasmin_ar 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137h_yasmin_ar 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b137h_yasmin_ar 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  exact row opened at 352 1585 box [276, 1539, 429, 1631]
+SHOT 06_b137h_leaflet_ar 160110 bytes
+== b137h_leaflet_ar (out/06_b137h_leaflet_ar.png)
+   texts: Contraindications | Warnings & Precautions | Adverse Effects | Drug Interactions | Pregnancy & Lactation | Overdose Management | Storage & Shelf Life | Driving & Using Machines | Pharmacological Properties | ATC Classification | EDA Registration
+  SUMMARY b137h {"aug_text": "Back | ypharma | ع | Augmentin | Clear | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | Augmentin | All | Human Medicines | Cosmetics | Biocides | Human medicines | Augmentin | Powder for Oral Suspension | 169 | EGP | Amoxicillin | Clavulanic acid potassium clavulanate | Medicines | Reminders | Talk | 1 | Notifications | Settings", "aug_has_mg": false, "yas_en_opened": true, "yas_en_text": "Back | Drug details | ع | Save drug | DRUG | Tablet | Bayer | Yasmin | 0.03/3 mg | Tablet | Active ingredients | Ethinyl Estradiol | Drospirenone | Strength in the data: 0.03/3 mg | Dosage form | Tablet | 205.00 | EGP | Pharmacy prices", "yas_ar_opened": false, "yas_ar_text": "Contraindications | Warnings & Precautions | Adverse Effects | Drug Interactions | Pregnancy & Lactation | Overdose Management | Storage & Shelf Life | Driving & Using Machines | Pharmacological Properties | ATC Classification | EDA Registration"}
