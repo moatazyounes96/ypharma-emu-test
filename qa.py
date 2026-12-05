@@ -4199,6 +4199,57 @@ def suite_b137i():
     log('  SUMMARY b137i', json.dumps(res, ensure_ascii=False))
 
 
-if SUITE in ('b137c', 'b137e', 'b137g', 'b137h', 'b137i'):
-    guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g,
-           'b137h': suite_b137h, 'b137i': suite_b137i}[SUITE], SUITE)
+def _scroll_tap(pat, tag, tries=9):
+    """Swipe down the detail page until a node whose text matches pat is on screen, then tap it.
+    b137i tapped a 'Dosage form' tile instead of the leaflet header because it matched too early."""
+    for _ in range(tries):
+        ns = dump()
+        h = [x for x in ns if re.search(pat, (x['text'] or ''))]
+        if h:
+            tapxy(h[0]['cx'], h[0]['cy'], wait=3)
+            log('  tapped', tag, h[0]['text'][:30], h[0]['cx'], h[0]['cy'])
+            return True
+        swipe_up(0.4); time.sleep(1.2)
+    log('  [not found]', tag, pat); return False
+
+
+def suite_b137j():
+    """Leaflet padding pair on 1.0.142: open Yasmin, expand Contraindications in English, capture it,
+    then switch to Arabic with the in-app toggle and expand the same section again."""
+    res = {}
+    if not launch():
+        log('!! launch failed'); return
+    if not login_qa():
+        log('!! login failed'); return
+    ensure(); time.sleep(2)
+    if not type_in_search('Yasmin'):
+        log('!! type failed'); return
+    time.sleep(2); key(4); time.sleep(2)
+    if not open_row_exact('Yasmin', 'b137j_yasmin_en', expect=r'Yasmin'):
+        log('  [detail did not open]'); return
+    time.sleep(5)
+    if _scroll_tap(r'^Contraindications$', 'section_en'):
+        time.sleep(2)
+        step('b137j_leaflet_en_top')
+        swipe_up(0.35); time.sleep(2)
+        ns = step('b137j_leaflet_en_scrolled')
+        res['en'] = ' | '.join(texts(ns))[:400]
+    scroll_to_top(6); time.sleep(2)
+    if _scroll_tap(r'^ع$', 'lang_toggle', tries=3):
+        time.sleep(3)
+        ns = step('b137j_detail_ar')
+        res['ar_ui'] = ' | '.join(texts(ns))[:300]
+        if _scroll_tap(r'موانع الاستعمال', 'section_ar'):
+            time.sleep(2)
+            step('b137j_leaflet_ar_top')
+            swipe_up(0.35); time.sleep(2)
+            ns = step('b137j_leaflet_ar_scrolled')
+            res['ar'] = ' | '.join(texts(ns))[:400]
+    else:
+        log('  [language toggle not found]')
+    log('  SUMMARY b137j', json.dumps(res, ensure_ascii=False))
+
+
+if SUITE in ('b137c', 'b137e', 'b137g', 'b137h', 'b137i', 'b137j'):
+    guard({'b137c': suite_b137c, 'b137e': suite_b137e, 'b137g': suite_b137g, 'b137h': suite_b137h,
+           'b137i': suite_b137i, 'b137j': suite_b137j}[SUITE], SUITE)
