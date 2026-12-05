@@ -1,0 +1,54 @@
+DONE
+SHOT 01_qa_login_screen 719141 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 02_b139c_en_reminders 123750 bytes
+== b139c_en_reminders (out/02_b139c_en_reminders.png)
+   texts: Today's Doses | Today · Saturday, 5 December | Thu 3 | Yesterday | Today | Tomorrow | Mon 7 | + | Record New Dose | Linked to official medicines database | No doses scheduled for this day | Tap the (+) button to add medication and schedule reminders | Medicines | Reminders | Talk | 1 | Notifications | Settings | +
+SHOT 03_b139c_en_reminder_form 132022 bytes
+== b139c_en_reminder_form (out/03_b139c_en_reminder_form.png)
+   texts: Medical Disclaimer | This app is for reminders only and is not a substitute for professional medical or pharmaceutical advice. | Medication Name | Search catalog or enter custom name... | Strength (optional) | e.g. 500 mg, 10 mg/ml | Dosage Form | Tablet | Syrup | Injection | Drops | Cream | Inhaler | Sachet | Other | Dose Amount | 1.0 | Unit | Tablet | Meal Instructions | Before meals | After meals | With meals | Anytime / Irrelevant | Add Medication
+SHOT 04_b139c_en_notifications 180974 bytes
+== b139c_en_notifications (out/04_b139c_en_notifications.png)
+   texts: New update | 3 h ago | Version 1.0.142 is available. | New update | 7 h ago | Version 1.0.133 is available. | New update | 8 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 05_b139c_en_talk 266999 bytes
+== b139c_en_talk (out/05_b139c_en_talk.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | Dr. Samar Mohamed | Pharmacist · 1d ago | بجرب | 2 | 0 | 0 | Yasmine Reda | User · 1d ago | What is the minimum routine you would keep? Mine is cleanser, moisturizer, sunscreen. Anything I am missing? | 13 | 0 | 0 | Youssef Nabil | User · 1d ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 06_b139c_en_talk_scrolled 260205 bytes
+== b139c_en_talk_scrolled (out/06_b139c_en_talk_scrolled.png)
+   texts: For you | Following | Trending | Share a thought, a discussion, or a poll in Talk... | All | #اسعار_الادوية | #العناية_بالبشرة | #تذكير_الدواء | What is the minimum routine you would keep? Mine is cleanser, moisturizer, sunscreen. Anything I am missing? | 13 | 0 | 0 | Youssef Nabil | User · 1d ago | ليه نفس الدوا سعره بيختلف من صيدلية للتانية احيانا؟ فرق الخصم ولا في حاجة تانية؟ | 9 | 0 | 0 | Khaled Ramadan | User · 1d ago | بقالي شهرين بمشي نص ساعة كل يوم. حاسس بفرق في الطاقة. تجربة شخصية مش اكتر. | 2 | 0 | 0 | Aya Mohamed | User · 1d ago | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 07_b139c_en_settings 197212 bytes
+== b139c_en_settings (out/07_b139c_en_settings.png)
+   texts: Settings | moatazyounes96+ypqa3 | moatazyounes96+ypqa3@gmail.com | Verified account | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 08_b139c_en_settings_scrolled 177068 bytes
+== b139c_en_settings_scrolled (out/08_b139c_en_settings_scrolled.png)
+   texts: Settings | Public profile | Handle, location, bio and specialties | APPEARANCE & THEMES | Style | Standard | Glass | Theme Mode | Auto | Light | Dark | Background Style | Mesh | Silk | Dots | Plain | Accent Color | USER TIER & SEARCH QUOTA | 50 / 50 left | Database protected with rate limits and daily query tiers to prevent scraping. | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 09_b139c_en_profile 88247 bytes
+== b139c_en_profile (out/09_b139c_en_profile.png)
+   texts: Edit account | Upload a photo from files | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | Name (English) | Phone | Save details
+SHOT 10_b139c_en_profile_scrolled 98831 bytes
+== b139c_en_profile_scrolled (out/10_b139c_en_profile_scrolled.png)
+   texts: Edit account | JPG, PNG or WebP, up to 5 MB. | Personal details | Name (Arabic) | Name (English) | Phone | Save details | Public profile | This is what other members see in Talk. | Username | qafree93828 | Available.
+SHOT 11_b139c_en_home 194530 bytes
+== b139c_en_home (out/11_b139c_en_home.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | QUICK TOOLS | Dose calc | حاسبة الجرعات | Interactions | التداخلات | Medicines | Reminders | Talk | Notifications | Settings
+  tapped lang_toggle ع 985 207
+  tapped lang_toggle ع 985 207
+SHOT 12_b139c_ar_home 152236 bytes
+== b139c_ar_home (out/12_b139c_ar_home.png)
+   texts: ypharma | EN | عن ماذا تبحث؟ | اسم الدواء، المادة الفعالة، أو الاسم التجاري... | الأقسام المعتمدة (EDA) | قاعدة البيانات السحابية | 23,740 | الأدوية البشرية | 54,713 | مستحضرات التجميل والعناية | 1,121 | المبيدات والمطهرات الحيوية | 818 | المستحضرات الحيوية واللقاحات | الأدوات السريعة | حاسبة الجرعات | التداخلات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 13_b139c_ar_search_suggest 179096 bytes
+== b139c_ar_search_suggest (out/13_b139c_ar_search_suggest.png)
+   texts: Back | ypharma | EN | Yasmin | Clear | ياسمين | ياسمين | ياسمينا بيوبوينت مقشر الجسم | ياسمينا بيوبوينت فيكساتيور لهير سترايتينير | ياسمينا بيوبوينت كريم الشعر | ياسمينا بيوبوينت هير سترايتينير كريم | الكل | أدوية بشرية | مستحضرات تجميل | مبيدات ومطهرات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات
+SHOT 14_b139c_ar_search_cards 167327 bytes
+== b139c_ar_search_cards (out/14_b139c_ar_search_cards.png)
+   texts: Back | ypharma | EN | Yasmin | Clear | ياسمين | ياسمين | ياسمينا بيوبوينت مقشر الجسم | ياسمينا بيوبوينت فيكساتيور لهير سترايتينير | ياسمينا بيوبوينت كريم الشعر | ياسمينا بيوبوينت هير سترايتينير كريم | الكل | أدوية بشرية | مستحضرات تجميل | مبيدات ومطهرات | أدوية بشرية | ياسمين | 0.030 مجم | أقراص مغلفة | 205 | جنيه | إثينيليستراديول | دروسبيرينون | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات
+  exact cand Yasmin [182, 276, 920, 408]
+  [tap miss exact] b139c_ar_detail 0 551 342 |  |  |  |  |  |  |  |  |  |  | EN | Yasmin |  |  |  |  | ياسمين |  | يا
+  [tap miss exact] b139c_ar_detail 0 551 372 |  |  |  |  |  |  |  |  |  |  | EN | Yasmin |  |  |  |  | ياسمين |  | يا
+  [no exact row] b139c_ar_detail round 1
+  [no exact row] b139c_ar_detail round 2
+  SUMMARY b139c {"miss": ["ar_detail"], "failed": [], "ar_switched": true, "ar_home": "        EN عن ماذا تبحث؟  اسم الدواء، المادة الفعالة، أو الاسم التجاري...  الأقسام المعتمدة (EDA) قاعدة البيانات السحابية  23,740 الأدوية البشرية  54,713 مستحضرات التجميل والعناية  1,121 المبيدات والم"}
