@@ -1,0 +1,75 @@
+DONE
+SHOT 01_qa_login_screen 719421 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Yasmin' wanted 'Yasmin'
+  typed ok: True Yasmin
+SHOT 02_b139b_en_search_suggest 201014 bytes
+== b139b_en_search_suggest (out/02_b139b_en_search_suggest.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 03_b139b_en_search_cards 201180 bytes
+== b139b_en_search_cards (out/03_b139b_en_search_cards.png)
+   texts: Back | ypharma | ع | Yasmin | Clear | Yasmin | Yasmin | Yasmina Biopoint Body Scrub | Yasmina Biopoint Fixateur For Hair Straightener | Yasmina Biopoint Hair Cream | Yasmina Biopoint Hair Straightener Cream | All | Human Medicines | Cosmetics | Biocides | Human medicines | Yasmin | 0.030 mg | Film Coated Tablets, oral | 205 | EGP | Ethinylestradiol | Drospirenone | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Yasmin [150, 453, 268, 525]
+  exact cand Yasmin [150, 581, 268, 653]
+  exact cand Yasmin [276, 1539, 429, 1631]
+  [tap miss exact] b139b_en_detail 0 209 617 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139b_en_detail 0 209 647 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139b_en_detail 0 209 489 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  [tap miss exact] b139b_en_detail 0 209 519 |  |  |  |  |  |  |  |  |  |  | ع | Yasmin |  |  |  |  | Yasmin |  | Yas
+  exact row opened at 352 1585 box [276, 1539, 429, 1631]
+SHOT 04_b139b_en_detail_top 152055 bytes
+== b139b_en_detail_top (out/04_b139b_en_detail_top.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet · Oral | Bayer | Yasmin | 0.030 mg | Film-coated tablet | Active ingredients | Ethinylestradiol | Drospirenone | Strength in the data: 0.030 mg · 3 mg · 46 mg · 48.17 mg | Route | Oral | Dosage form | Film-coated tablet | 205.00 | EGP | Pharmacy prices
+  tapped b139b_en_his_line_hdr Contraindications 261 2045
+SHOT 05_b139b_en_his_line_top 194097 bytes
+== b139b_en_his_line_top (out/05_b139b_en_his_line_top.png)
+   texts: Pharmacy prices | Alternatives | No alternatives | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications
+SHOT 06_b139b_en_his_line_scrolled 188361 bytes
+== b139b_en_his_line_scrolled (out/06_b139b_en_his_line_scrolled.png)
+   texts: Manufacturer | Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Do not use combined hormonal contraceptives (CHCs) in these conditions: | Stop immediately if any condition first appears during CHC use. | Current or past venous thromboembolism (VTE), such as DVT or PE, or anticoagulant use for VTE.
+SHOT 07_b139b_en_reminders 188361 bytes
+== b139b_en_reminders (out/07_b139b_en_reminders.png)
+   texts: Manufacturer | Bayer | Imported | Bayer | REGISTRATION | EDA registration no. | 22642 | Valid | LEAFLET | Composition & Strength | Indications | Dosage & Administration | Contraindications | Do not use combined hormonal contraceptives (CHCs) in these conditions: | Stop immediately if any condition first appears during CHC use. | Current or past venous thromboembolism (VTE), such as DVT or PE, or anticoagulant use for VTE.
+  [tap miss] (Add reminder|Add|New reminder|إضافة|^\+$)
+SHOT 08_b139b_en_notifications 226830 bytes
+== b139b_en_notifications (out/08_b139b_en_notifications.png)
+   texts: Stop immediately if any condition first appears during CHC use. | Current or past venous thromboembolism (VTE), such as DVT or PE, or anticoagulant use for VTE. | Hereditary or acquired VTE predisposition (APC resistance, Factor V Leiden, antithrombin-III, protein C, or protein S deficiency). | Major surgery with prolonged immobilisation, or high VTE risk from multiple risk factors. | Current or past arterial thromboembolism (ATE), such as myocardial infarction, angina, stroke, or TIA. | Hereditary or acquired ATE predisposition (hyperhomocysteinaemia, antiphospholipid antibodies, anticardiolipin antibodies, lupus anticoagulant). | History of migraine with focal neurological symptoms. | High ATE risk from multiple risk factors, or one serious factor: diabetes with vascular symptoms, severe hypertension, or severe dyslipoproteinaemia. | Current or past severe liver disease until liver fun
+SHOT 09_b139b_en_talk 226830 bytes
+== b139b_en_talk (out/09_b139b_en_talk.png)
+   texts: Stop immediately if any condition first appears during CHC use. | Current or past venous thromboembolism (VTE), such as DVT or PE, or anticoagulant use for VTE. | Hereditary or acquired VTE predisposition (APC resistance, Factor V Leiden, antithrombin-III, protein C, or protein S deficiency). | Major surgery with prolonged immobilisation, or high VTE risk from multiple risk factors. | Current or past arterial thromboembolism (ATE), such as myocardial infarction, angina, stroke, or TIA. | Hereditary or acquired ATE predisposition (hyperhomocysteinaemia, antiphospholipid antibodies, anticardiolipin antibodies, lupus anticoagulant). | History of migraine with focal neurological symptoms. | High ATE risk from multiple risk factors, or one serious factor: diabetes with vascular symptoms, severe hypertension, or severe dyslipoproteinaemia. | Current or past severe liver disease until liver fun
+SHOT 10_b139b_en_talk_scrolled 278520 bytes
+== b139b_en_talk_scrolled (out/10_b139b_en_talk_scrolled.png)
+   texts: Current or past arterial thromboembolism (ATE), such as myocardial infarction, angina, stroke, or TIA. | Hereditary or acquired ATE predisposition (hyperhomocysteinaemia, antiphospholipid antibodies, anticardiolipin antibodies, lupus anticoagulant). | History of migraine with focal neurological symptoms. | High ATE risk from multiple risk factors, or one serious factor: diabetes with vascular symptoms, severe hypertension, or severe dyslipoproteinaemia. | Current or past severe liver disease until liver function normalises. | Severe renal insufficiency or acute renal failure. | Current or past benign or malignant liver tumours. | Known or suspected sex-steroid influenced malignancies (genital organs or breast). | Undiagnosed vaginal bleeding. | Allergy to active substances or excipients. | Concomitant use with ombitasvir/paritaprevir/ritonavir and dasabuvir, or glecaprevir/pibrentasvir. 
+SHOT 11_b139b_en_settings 275882 bytes
+== b139b_en_settings (out/11_b139b_en_settings.png)
+   texts: Current or past arterial thromboembolism (ATE), such as myocardial infarction, angina, stroke, or TIA. | Hereditary or acquired ATE predisposition (hyperhomocysteinaemia, antiphospholipid antibodies, anticardiolipin antibodies, lupus anticoagulant). | History of migraine with focal neurological symptoms. | High ATE risk from multiple risk factors, or one serious factor: diabetes with vascular symptoms, severe hypertension, or severe dyslipoproteinaemia. | Current or past severe liver disease until liver function normalises. | Severe renal insufficiency or acute renal failure. | Current or past benign or malignant liver tumours. | Known or suspected sex-steroid influenced malignancies (genital organs or breast). | Undiagnosed vaginal bleeding. | Allergy to active substances or excipients. | Concomitant use with ombitasvir/paritaprevir/ritonavir and dasabuvir, or glecaprevir/pibrentasvir. 
+  [tap miss] (حسابي|My account|Profile|Dr\. QA Test|moatazyounes96)
+SHOT 12_b139b_en_home 312288 bytes
+== b139b_en_home (out/12_b139b_en_home.png)
+   texts: General: if any condition or risk factor below is present, discuss suitability of Yasmin with the woman; if one worsens or first appears, she should contact her doctor about discontinuing. In suspected or confirmed VTE/ATE stop the CHC; if anticoagulant therapy (coumarins, teratogenic) is started, use adequate alternative contraception. | Venous thromboembolism (VTE): any combined hormonal contraceptive (CHC) increases VTE risk vs no use. Lowest risk: levonorgestrel, norgestimate, norethisterone products; Yasmin may have up to twice that risk. Use anything other than a lowest-risk product only after discussing Yasmin's VTE risk, her risk factors, and that risk is highest in the first year of use (also possibly when restarting after a break of 4 weeks or more). Per 10,000 women per year: non-CHC users about 2 VTE; levonorgestrel CHC about 6-7; drospirenone CHC 9-12 (table: 2 / 7 / 12). Al
+  typed field = 'Raid' wanted 'Raid'
+  typed ok: True Raid
+SHOT 13_b139b_en_raid_search_suggest 213067 bytes
+== b139b_en_raid_search_suggest (out/13_b139b_en_raid_search_suggest.png)
+   texts: Back | ypharma | ع | Raid | Clear | Raid Flying Insect Killer - Eucalyptus Scent | Raid Flying Insect Killer Aerosol | Raid Odorless Flying Insect Killer | Raid Crawling Insect Killer | Raid Roach And Crawling Insect Killer | Raid Flying insect killer | All | Human Medicines | Cosmetics | Biocides | Medicines | Reminders | Talk | 1 | Notifications | Settings
+SHOT 14_b139b_en_raid_search_cards 207985 bytes
+== b139b_en_raid_search_cards (out/14_b139b_en_raid_search_cards.png)
+   texts: Back | ypharma | ع | Raid | Clear | Raid Flying Insect Killer - Eucalyptus Scent | Raid Flying Insect Killer Aerosol | Raid Odorless Flying Insect Killer | Raid Crawling Insect Killer | Raid Roach And Crawling Insect Killer | Raid Flying insect killer | All | Human Medicines | Cosmetics | Biocides | Pesticides and disinfectants | Raid Flying Insect Killer - Eucalyptus Scent | 0.0109 % | Aerosol | Etoc | Sumithrin | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  exact cand Raid Flying Insect Kille [150, 581, 652, 653]
+  [tap miss exact] b139b_en_raid 0 401 617 |  |  |  |  |  |  |  |  |  |  | ع | Raid Flying Insect Killer Aerosol | 
+  [tap miss exact] b139b_en_raid 0 401 647 |  |  |  |  |  |  |  |  |  |  | ع | Raid Flying Insect Killer Aerosol | 
+  exact cand Raid Flying Insect Kille [276, 754, 942, 846]
+  exact row opened at 609 800 box [276, 754, 942, 846]
+SHOT 15_b139b_en_raid_top 162150 bytes
+== b139b_en_raid_top (out/15_b139b_en_raid_top.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Aerosol · Inhalation | Raid Flying Insect Killer Aerosol | 0.136 % | Aerosol | Active ingredients | 0.136 % | Sumithrin | 0.109 % | Etoc | Route | Inhalation | Dosage form | Aerosol | Pharmacy prices
+SHOT 16_b139b_en_raid_tiles 143934 bytes
+== b139b_en_raid_tiles (out/16_b139b_en_raid_tiles.png)
+   texts: Raid Flying Insect Killer Aerosol | 0.136 % | Aerosol | Active ingredients | 0.136 % | Sumithrin | 0.109 % | Etoc | Route | Inhalation | Dosage form | Aerosol | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 1627/2022 | Valid
+SHOT 17_b139b_ar_before 143934 bytes
+== b139b_ar_before (out/17_b139b_ar_before.png)
+   texts: Raid Flying Insect Killer Aerosol | 0.136 % | Aerosol | Active ingredients | 0.136 % | Sumithrin | 0.109 % | Etoc | Route | Inhalation | Dosage form | Aerosol | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 1627/2022 | Valid
+  [not found] lang_toggle ^ع$
+  SUMMARY b139b {"miss": ["en_reminder_form", "en_profile", "ar_toggle"], "failed": []}
