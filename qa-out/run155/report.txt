@@ -1,0 +1,139 @@
+DONE
+SHOT 01_qa_login_screen 720061 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+  typed field = 'Kafrosol 2020 Aerosol' wanted 'Kafrosol 2020 Aerosol'
+  typed ok: True Kafrosol 2020 Aerosol
+  cand Kafrosol 2020 Aeroso [150, 453, 505, 525] -
+  cand Kafrosol 2020 Aeroso [276, 899, 745, 991] -
+  row opened at 510 945 box [276, 899, 745, 991]
+SHOT 02_b137_biocide_detail 146646 bytes
+== b137_biocide_detail (out/02_b137_biocide_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Kafrosol 2020 Aerosol | 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalation | Pharmacy prices | Alternatives | Availability | Remind me
+SHOT 03_b137_biocide_detail_scroll1 154358 bytes
+   scroll1 texts: 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalation | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 1868 | Valid
+  typed field = 'Panadol Extra' wanted 'Panadol Extra'
+  typed ok: True Panadol Extra
+  cand Panadol Extra [150, 453, 372, 525] -
+  cand Panadol extra with o [150, 581, 786, 653] -
+  cand Panadol Extra Optizo [150, 709, 517, 781] -
+  cand Panadol Extra [276, 1155, 573, 1247] -
+  [tap miss] b137_medicine_detail 468 617 |  |  |  |  |  |  |  |  |  |  | ع | Panadol extra with optizorb formulat
+  [tap miss] b137_medicine_detail 468 647 |  |  |  |  |  |  |  |  |  |  | ع | Panadol extra with optizorb formulat
+  [b137_medicine_detail] detail did not open
+  typed field = 'Hyseac' wanted 'Hyseac'
+  typed ok: True Hyseac
+  cand Hyseac [150, 453, 268, 525] -
+  cand Hyseac [150, 581, 268, 653] -
+  cand Hyseac [150, 709, 268, 781] -
+  cand Hyseac 3-Regul + Soi [150, 965, 934, 1037] -
+  cand Hyseac 3-Regul Soin  [150, 1093, 812, 1165] -
+  [tap miss] b137_cosmetics_detail 542 1001 |  |  |  |  |  |  |  |  |  |  | ع | Hyseac 3-Regul + Soin Global Anti-Im
+  row opened at 542 1031 box [150, 965, 934, 1037]
+SHOT 04_b137_cosmetics_detail 260528 bytes
+== b137_cosmetics_detail (out/04_b137_cosmetics_detail.png)
+   texts: Back | Drug details | ع | Save drug | COSMETIC | Cream · Topical | Uriage Dermatological Laboratories | Hyseac 3-Regul + Soin Global Anti-Imperfections | About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | Pharmacy prices | Same brand | 3 found | Availability | In prices | Remind me | Set reminder | Manufacturer | Uriage Dermatological Laboratories | Imported | Uriage Dermatological Laboratories
+SHOT 05_b137_cosmetics_detail_scroll1 266568 bytes
+   scroll1 texts: Uriage Dermatological Laboratories | Hyseac 3-Regul + Soin Global Anti-Imperfections | About | The catalog has no description for this cosmetic yet. We show what the pharmacies carry and other products from the same brand. | Pharmacy prices | Same brand | 3 found | Availability | In prices | Remind me | Set reminder | Manufacturer | Uriage Dermatological Laboratories | Imported | Uriage Dermatological Laboratories | REGISTRATION | EDA registration no. | COSMREC23108356 | Valid
+  SUMMARY b137 {"b137_biocide_detail_typed": true, "b137_biocide_detail_text": "Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Kafrosol 2020 Aerosol | 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalation | Pharmacy prices", "b137_medicine_detail_typed": true, "b137_cosmetics_detail_typed": true, "b137_cosmetics_detail_text": "Back | Drug details | ع | Save drug | COSMETIC | Cream · Topical | Uriage Dermatological Laboratories | Hyseac 3-Regul + Soin Global Anti-Imperfections | About | The catalog has no description for this cosmetic yet. We s"}
+SHOT 06_qa_login_screen 198690 bytes
+== qa_login_screen (out/06_qa_login_screen.png)
+   texts: ypharma | ع | What are you looking for? | Trade name, active substance or Arabic name... | OFFICIAL EDA CATEGORIES | Cloud database | 23,740 | Human Medications | الأدوية البشرية | 54,713 | Cosmetics & Personal Care | مستحضرات التجميل والعناية | 1,121 | Biocides & Disinfectants | المبيدات والمطهرات الحيوية | 818 | Biological Products | المستحضرات الحيوية واللقاحات | RECENT SEARCHES | Clear | Hyseac 3-Regul + Soin Global Anti-Imperfections | Kafrosol 2020 Aerosol | Medicines | Reminders | Talk | 1 | Notifications | Settings
+  already signed in
+  typed field = 'Kafrosol 2020 Aerosol' wanted 'Kafrosol 2020 Aerosol'
+  typed ok: True Kafrosol 2020 Aerosol
+SHOT 07_b135_aerosol_kafrosol_detail 147301 bytes
+== b135_aerosol_kafrosol_detail (out/07_b135_aerosol_kafrosol_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Kafrosol 2020 Aerosol | 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalation | Pharmacy prices | Alternatives | Availability | Remind me
+SHOT 08_b135_aerosol_kafrosol_detail_scroll1 132022 bytes
+   scroll1 texts: 0.15 % | Inhalation | Active ingredients | 0.15 % | D- phenothrin | 0.3 % | D-tetramethrin | Dosage form | Inhalation | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 1868 | Valid
+  typed field = 'Raid Flying Insect Killer Aerosol' wanted 'Raid Flying Insect Killer Aerosol'
+  typed ok: True Raid Flying Insect Killer Aerosol
+SHOT 09_b135_aerosol_raid_detail 150043 bytes
+== b135_aerosol_raid_detail (out/09_b135_aerosol_raid_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Raid Flying Insect Killer Aerosol | 0.136 % | Inhalation | Active ingredients | 0.136 % | Sumithrin | 0.109 % | Etoc | Dosage form | Inhalation | Pharmacy prices
+SHOT 10_b135_aerosol_raid_detail_scroll1 130043 bytes
+   scroll1 texts: Inhalation | Active ingredients | 0.136 % | Sumithrin | 0.109 % | Etoc | Dosage form | Inhalation | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 1627/2022 | Valid
+  typed field = 'Panadol Extra' wanted 'Panadol Extra'
+  typed ok: True Panadol Extra
+  [result tap did not open] b135_not_aerosol |  |  |  |  |  |  |  |  |  |  | ع | Panadol Extra Optizorb |  |  |  |  |  | All |  | Human Medicines |  | Cosmetics |  | B
+SHOT 11_b135_not_aerosol_detail 150655 bytes
+== b135_not_aerosol_detail (out/11_b135_not_aerosol_detail.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Film-coated tablet | Alexandria | Panadol Extra Optizorb | 500 mg | Film-coated tablet | Active ingredients | 500 mg | Caffeine | 65 mg | Paracetamol(acetaminophen) | Dosage form | Film-coated tablet | 116.00 | EGP | Pharmacy prices
+SHOT 12_b135_not_aerosol_detail_scroll1 186681 bytes
+   scroll1 texts: 500 mg | Film-coated tablet | Active ingredients | 500 mg | Caffeine | 65 mg | Paracetamol(acetaminophen) | Dosage form | Film-coated tablet | Pharmacy prices | Alternatives | 3 found | Availability | Not checked yet | Remind me | Set reminder | Manufacturer | Alexandria | Alexandria | LEAFLET
+  typed field = 'Betadine Antiseptic' wanted 'Betadine Antiseptic'
+  typed ok: True Betadine Antiseptic
+  cand Betadine Antiseptic [150, 453, 463, 525] -
+  cand Betadine Antiseptic [150, 581, 463, 653] -
+  cand Betadine Antiseptic  [150, 709, 543, 781] -
+  cand Betadine Antiseptic  [150, 837, 543, 909] -
+  [tap miss] b135_betadine 346 745 |  |  |  |  |  |  |  |  |  |  | ع | Betadine Antiseptic Litre |  |  |  |
+  row opened at 346 775 box [150, 709, 543, 781]
+SHOT 13_b135_betadine_detail 149714 bytes
+== b135_betadine_detail (out/13_b135_betadine_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Solution · Topical | Betadine Antiseptic Litre | 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone- Iodine | Route | Topical | Dosage form | Solution | 1600.00 | EGP | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder
+SHOT 14_b135_betadine_detail_scroll1 132709 bytes
+   scroll1 texts: 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone- Iodine | Route | Topical | Dosage form | Solution | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 0002 / 2011 | Valid | LEAFLET
+  [tap miss] (?i)^(price|\u0627\u0644\u0633\u0639\u0631)$
+  cache files/detail_cache files: 5
+  cache files/image_cache files: 1
+  network -> off
+  typed field = 'Betadine Antiseptic' wanted 'Betadine Antiseptic'
+  typed ok: True Betadine Antiseptic
+  cand Betadine Antiseptic [150, 453, 463, 525] -
+  cand Betadine Antiseptic [150, 581, 463, 653] -
+  cand Betadine Antiseptic  [150, 709, 543, 781] -
+  cand Betadine Antiseptic  [150, 837, 543, 909] -
+  [tap miss] b135_cache_offline 346 745 |  |  |  |  |  |  |  |  |  |  | ع | Betadine Antiseptic Litre |  |  |  |
+  row opened at 346 775 box [150, 709, 543, 781]
+SHOT 15_b135_cache_offline_detail 150462 bytes
+== b135_cache_offline_detail (out/15_b135_cache_offline_detail.png)
+   texts: Back | Drug details | ع | Save drug | BIOCIDE | Solution · Topical | Betadine Antiseptic Litre | 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone- Iodine | Route | Topical | Dosage form | Solution | 1600.00 | EGP | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder
+SHOT 16_b135_cache_offline_detail_scroll1 133329 bytes
+   scroll1 texts: 10 g | Solution | Active ingredient | 10 g + 100ml + 000 g | Povidone- Iodine | Route | Topical | Dosage form | Solution | Pharmacy prices | Alternatives | Not listed for this category | Availability | Not checked yet | Remind me | Set reminder | REGISTRATION | EDA registration no. | 0002 / 2011 | Valid | LEAFLET
+  network -> on
+SHOT 17_b135_notifications 181980 bytes
+== b135_notifications (out/17_b135_notifications.png)
+   texts: New update | 3 h ago | Version 1.0.133 is available. | New update | 4 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+SHOT 18_b135_notifications_scroll1 174835 bytes
+   scroll1 texts: Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Version 1.0.118 is available. | بحبك | Yesterday | معتز بيحب سمر | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings
+  b135_notifications texts: New update | 3 h ago | Version 1.0.133 is available. | New update | 4 h ago | Version 1.0.131 is available. | New update | Yesterday | Version 1.0.126 is available. | New update | Yesterday | Version 1.0.124 is available. | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Back | Notifications | Delete all | Medicines | Reminders | Talk | Notifications | Settings | New update | Yesterday | Version 1.0.120 is available. | New update | Yesterday | Version 1.0.119 is available. | New update | Yesterday | Version 1.0.118 is available. | بحبك | Yesterday | معتز بيحب سمر | New update | Yesterday | Version 1.0.114 is available. | New update | Yesterday | Version 1.0.111 is available. | New update | 3 Dec 2026 | Version 1.0.104 is available. | Back | Notifications | Delete all | Medicines | Reminders | Talk 
+  language control tapped: True
+SHOT 19_b116_lang_after_tap 173905 bytes
+== b116_lang_after_tap (out/19_b116_lang_after_tap.png)
+   texts: الإعدادات والمظهر | ألوان ناعمة | خطوط انسيابية | نقاط | بسيط | اللون المميز (Accent Color) | تصنيف المستخدم وحد الاستعلام | متبقي 43 من 50 | حماية قاعدة البيانات ضد السحب الشامل (Scraping Guard) مع حد استعلام يومي. | مجاني (50) | تقدر تغيّر الباقة من لوحة الإدارة أو بكود دعوة. | عندك كود دعوة؟ | PRO-XXXX-XXXX | تفعيل | اللغة والأرقام | English | عربي | الأرقام العربية المشرقية (١٢٣) | عرض الأسعار والتواريخ بصيغة ١٢٣ | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات
+SHOT 20_b135_notifications_ar 105722 bytes
+== b135_notifications_ar (out/20_b135_notifications_ar.png)
+   texts: جرعات اليوم | اليوم · السبت, ٥ ديسمبر | الخميس ٣ | أمس | اليوم | غداً | الاثنين ٧ | + | تسجيل جرعة جديدة | ربط مباشر بقاعدة بيانات الأدوية الرسمية | لا توجد جرعات مجدولة لهذا اليوم | اضغط على زر (+) لإضافة دواء وتحديد مواعيد الجرعات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات | +
+SHOT 21_b135_notifications_ar_scroll1 105722 bytes
+   scroll1 texts: جرعات اليوم | اليوم · السبت, ٥ ديسمبر | الخميس ٣ | أمس | اليوم | غداً | الاثنين ٧ | + | تسجيل جرعة جديدة | ربط مباشر بقاعدة بيانات الأدوية الرسمية | لا توجد جرعات مجدولة لهذا اليوم | اضغط على زر (+) لإضافة دواء وتحديد مواعيد الجرعات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات | +
+  b135_notifications_ar texts: جرعات اليوم | اليوم · السبت, ٥ ديسمبر | الخميس ٣ | أمس | اليوم | غداً | الاثنين ٧ | + | تسجيل جرعة جديدة | ربط مباشر بقاعدة بيانات الأدوية الرسمية | لا توجد جرعات مجدولة لهذا اليوم | اضغط على زر (+) لإضافة دواء وتحديد مواعيد الجرعات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات | + | جرعات اليوم | اليوم · السبت, ٥ ديسمبر | الخميس ٣ | أمس | اليوم | غداً | الاثنين ٧ | + | تسجيل جرعة جديدة | ربط مباشر بقاعدة بيانات الأدوية الرسمية | لا توجد جرعات مجدولة لهذا اليوم | اضغط على زر (+) لإضافة دواء وتحديد مواعيد الجرعات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات | + | جرعات اليوم | اليوم · السبت, ٥ ديسمبر | الخميس ٣ | أمس | اليوم | غداً | الاثنين ٧ | + | تسجيل جرعة جديدة | ربط مباشر بقاعدة بيانات الأدوية الرسمية | لا توجد جرعات مجدولة لهذا اليوم | اضغط على زر (+) لإضافة دواء وتحديد مواعيد الجرعات | الأدوية | التنبيهات | توك | الإشعارات | الإعدادات | + | جرعات اليوم | اليوم · السبت
+  logcat b135: 41335 lines, 845 fatal-ish
+  LC 12-05 10:35:17.819   858   858 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 10:35:17.879   869   869 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 10:50:57.153 21068 21068 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 10:50:58.168 21068 21068 D AndroidRuntime: Shutting down VM
+  LC 12-05 10:50:58.622 21086 21086 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 10:50:58.623 21086 21086 I AndroidRuntime: Using default boot image
+  LC 12-05 10:50:58.623 21086 21086 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 10:50:58.666 21086 21086 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 10:50:59.075 21086 21086 D AndroidRuntime: Shutting down VM
+  LC 12-05 10:51:01.798 21104 21104 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 10:51:01.799 21104 21104 I AndroidRuntime: Using default boot image
+  LC 12-05 10:51:01.799 21104 21104 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 10:51:01.842 21104 21104 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 10:51:01.847 21104 21104 D AndroidRuntime: Shutting down VM
+  LC 12-05 10:51:03.793 21122 21122 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 10:51:03.795 21122 21122 I AndroidRuntime: Using default boot image
+  LC 12-05 10:51:03.795 21122 21122 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 10:51:03.836 21122 21122 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 10:51:03.839 21122 21122 D AndroidRuntime: Shutting down VM
+  LC 12-05 10:51:06.936   718   718 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 10:51:09.419 21256 21256 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 10:51:09.420 21256 21256 I AndroidRuntime: Using default boot image
+  LC 12-05 10:51:09.420 21256 21256 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 10:51:09.470 21256 21256 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 10:51:10.489 21256 21256 D AndroidRuntime: Shutting down VM
+  SUMMARY {"b135_aerosol_kafrosol_typed": true, "b135_aerosol_kafrosol_name": "Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Kafrosol 2020 Aeros", "b135_aerosol_kafrosol_no_error": true, "b135_aerosol_raid_typed": true, "b135_aerosol_raid_name": "Back | Drug details | ع | Save drug | BIOCIDE | Inhalation | Raid Flying Insect ", "b135_aerosol_raid_no_error": true, "b135_not_aerosol_typed": true, "b135_not_aerosol_name": "Back | Drug details | ع | Save drug | DRUG | Film-coated tablet | Alexandria | P", "b135_not_aerosol_no_error": true, "b135_betadine_typed": true, "b135_betadine_name": true, "b135_price_tile": false, "b135_offline_typed": true, "b135_offline_name": true, "b135_offline_no_error": true, "notif_relative": ["3 h ago", "4 h ago", "Yesterday", "Yesterday", "Yesterday", "Yesterday"], "notif_dates": ["3 Dec 2026", "3 Dec 2026", "3 Dec 2026", "3 Dec 2026", "3 Dec 2026", "3 Dec 2026"], "notif_has_time": true, "notif_no_iso": true, "arabic_switch": true, "notif_ar_arabic_ui": true, "notif_ar_relative": ["أمس", "أمس", "أمس", "أمس", "أمس"], "notif_ar_dates": [], "notif_ar_has_time": true}
