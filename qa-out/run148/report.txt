@@ -1,0 +1,52 @@
+DONE
+SHOT 01_qa_login_screen 719395 bytes
+== qa_login_screen (out/01_qa_login_screen.png)
+   texts: ypharma | Sign In | Create Account | Email | name@example.com | Password | Enter your password | Remember me | Forgot password? | Sign In to ypharma | Biometric Quick Sign In | Continue as Guest / Offline Browse → | For medication reminder only. Consult your physician or pharmacist. | ع
+  pw dots 16 expected 16
+SHOT 02_b130_search_open 127146 bytes
+== b130_search_open (out/02_b130_search_open.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Search the official catalog | Type medicine name or active substance above to browse registered drugs. | Medicines | Reminders | Talk | 13 | Notifications | Settings
+SHOT 03_b130_cat_list 214600 bytes
+== b130_cat_list (out/03_b130_cat_list.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Human medicines | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Medicines | Reminders | Talk | 13 | Notifications | Settings
+  PREFS before_open 
+  PREFS_ERR before_open cat: /data/data/com.ypharma.app/shared_prefs/yp_recents.xml: No such file or directory
+
+  opened at 358 1686 same_drug= True
+SHOT 04_b130_detail 150826 bytes
+== b130_detail (out/04_b130_detail.png)
+   texts: Back | Drug details | ع | Save drug | DRUG | Tablet · Oral | Egypt Otsuka | Samsca | 30 mg | Tablet | Active ingredient | 30 mg + 15 mg | Tolvaptan | Route | Oral | Dosage form | Tablet | 3500.00 | EGP | Pharmacy prices | Alternatives | Availability | Remind me
+  PREFS after_open <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <string name="yp_recents">[{&quot;t&quot;:&quot;market_item&quot;,&quot;i&quot;:4,&quot;n&quot;:&quot;Samsca&quot;,&quot;s&quot;:&quot;drugs&quot;,&quot;v&quot;:&quot;&quot;,&quot;na&quot;:&quot;سامسكا&quot;}]</string>     <string name="yp_saved">[]</string>     <string name="yp_queries">[]</string> </map> 
+  PREFS_ERR after_open 
+SHOT 05_b130_after 214722 bytes
+== b130_after (out/05_b130_after.png)
+   texts: Back | ypharma | ع | All | Human Medicines | Cosmetics | Biocides | Human medicines | Samsca | 30 mg | Tablets, oral | 3,500 | EGP | Tolvaptan | Tenotens | 50 mg | Film Coated Tablets, oral | 8 | EGP | Atenolol | Nebilet Plus | 5 mg | Film Coated Tablets, oral | 101 | EGP | Nebivolol | Medicines | Reminders | Talk | 13 | Notifications | Settings
+  PREFS after_back <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <string name="yp_recents">[{&quot;t&quot;:&quot;market_item&quot;,&quot;i&quot;:4,&quot;n&quot;:&quot;Samsca&quot;,&quot;s&quot;:&quot;drugs&quot;,&quot;v&quot;:&quot;&quot;,&quot;na&quot;:&quot;سامسكا&quot;}]</string>     <string name="yp_saved">[]</string>     <string name="yp_queries">[]</string> </map> 
+  PREFS_ERR after_back 
+  logcat b130: 39036 lines, 1221 fatal-ish
+  LC 12-05 06:31:03.877   287   287 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 06:31:03.954   287   287 I AndroidRuntime: Using default boot image
+  LC 12-05 06:31:03.954   287   287 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 06:31:04.017   288   288 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+  LC 12-05 06:31:04.060   288   288 I AndroidRuntime: Using default boot image
+  LC 12-05 06:31:04.060   288   288 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 06:31:10.885   848   848 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 06:31:10.902   854   854 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+  LC 12-05 06:31:17.060  1485  1485 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 06:31:17.192  1485  1485 I AndroidRuntime: Using default boot image
+  LC 12-05 06:31:17.192  1485  1485 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 06:31:18.080  1485  1485 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+  LC 12-05 06:31:21.696  1485  1485 D AndroidRuntime: Shutting down VM
+  LC 12-05 06:31:34.528  3676  3676 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 06:31:34.555  3676  3676 I AndroidRuntime: Using default boot image
+  LC 12-05 06:31:34.555  3676  3676 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 06:31:34.920  3676  3676 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+  LC 12-05 06:31:35.059  3676  3676 I AndroidRuntime: VM exiting with result code 0.
+  LC 12-05 06:31:35.620  3781  3781 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 06:31:35.636  3781  3781 I AndroidRuntime: Using default boot image
+  LC 12-05 06:31:35.636  3781  3781 I AndroidRuntime: Leaving lock profiling enabled
+  LC 12-05 06:31:36.796  3781  3781 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+  LC 12-05 06:31:39.338  3781  3781 D AndroidRuntime: Shutting down VM
+  LC 12-05 06:31:43.198  4215  4215 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+  LC 12-05 06:31:43.203  4215  4215 I AndroidRuntime: Using default boot image
+  SUMMARY {"before": "Tenotens | Nebilet Plus | Samsca", "target": "Samsca", "opened": true, "after": "Samsca | Tenotens | Nebilet Plus", "cat_kept": true, "leads": true}
